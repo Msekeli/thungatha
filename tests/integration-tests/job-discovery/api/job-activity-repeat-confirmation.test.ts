@@ -3,11 +3,16 @@ import { POST } from "@/app/api/jobs/[id]/activity/route";
 import { resolveJobDiscoveryUser } from "@/thungatha-features/job-discovery/server/job-discovery-identity";
 import { createAuthenticatedSupabaseClient } from "@/lib/supabase/server";
 import { scoutVacancyRecord } from "@/tests/test-support/job-discovery-api-mocks";
-import { createRepeatConfirmationQueries } from "@/tests/test-support/job-activity-repeat-fixtures";
+import {
+  createRepeatConfirmationQueries,
+} from "@/tests/test-support/job-activity-repeat-fixtures";
 
-vi.mock("@/thungatha-features/job-discovery/server/job-discovery-identity", () => ({
-  resolveJobDiscoveryUser: vi.fn(),
-}));
+vi.mock(
+  "@/thungatha-features/job-discovery/server/job-discovery-identity",
+  () => ({
+    resolveJobDiscoveryUser: vi.fn(),
+  }),
+);
 vi.mock("@/lib/supabase/server", () => ({
   createAuthenticatedSupabaseClient: vi.fn(),
   SupabaseConfigurationError: class SupabaseConfigurationError extends Error {},
