@@ -1,4 +1,5 @@
 import { jobDescriptionToText } from "./job-description-html";
+export { jobDescriptionToText } from "./job-description-html";
 
 const HTML_TAG = /<\/?[a-z][^>]*>/i;
 
