@@ -42,7 +42,8 @@ describe("job advert extraction", () => {
     const html =
       '<html><head><meta property="og:title" content="Frontend Developer" />' +
       '<meta property="og:site_name" content="Example Careers" />' +
-      '<meta name="description" content="Build web applications." /></head></html>';
+      '<meta name="description" content="Build web applications." />' +
+      "</head></html>";
 
     expect(
       extractJobPage(html, "https://careers.example.com/jobs/1"),
@@ -56,7 +57,7 @@ describe("job advert extraction", () => {
 
   it("uses PNet page title when structured data is absent", () => {
     const html = `<html><head><title>
-      Junior - Intermediate FullStack Developer - Job with Elite Search &amp; Selection in Century City
+      Junior - Intermediate FullStack Developer - Job with Elite Search &amp; Selection\n      in Century City
       </title></head><body>
       <div class="job-description">
         <p>Build <strong>React</strong> apps.</p>
