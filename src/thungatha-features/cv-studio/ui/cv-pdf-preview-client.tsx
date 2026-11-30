@@ -29,7 +29,11 @@ export function CvPdfPreviewClient({
     zoom,
   );
   const pdfError = generationError ?? renderingError;
-  const fileName = `${content.fullName.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "candidate"}-cv.pdf`;
+  const safeName = content.fullName
+    .trim()
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-|-$/g, "") || "candidate";
+  const fileName = `${safeName}-cv.pdf`;
 
 
   function downloadPdf() {
