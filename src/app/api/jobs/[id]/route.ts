@@ -1,11 +1,8 @@
 import { createHash } from "node:crypto";
 import { idSchema } from "./job-route-schemas";
-import {
-  getAuthenticatedIdentity,
-  hasClerkConfiguration,
-} from "@/thungatha-features/authentication/server/identity";
+import { resolveOptionalJobIdentity } from "./resolve-optional-job-identity";
 import { apiError, apiFailure } from "@/lib/http/api-response";
-import { connection, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import {
   createAuthenticatedSupabaseClient,
   createPublicSupabaseClient,
@@ -19,15 +16,8 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
-  await connection();
-  let identity: Awaited<ReturnType<typeof getAuthenticatedIdentity>> = null;
-  if (hasClerkConfiguration()) {
-    try {
-      identity = await getAuthenticatedIdentity();
-    } catch {
-      return apiError("Authentication could not be verified", 503);
-    }
-  }
+  const { identity, response } = await resolveOptionalJobIdentity();
+  if (response) return response;
 
   const { id } = await context.params;
   if (!idSchema.safeParse(id).success) return apiError("Invalid job ID", 400);
