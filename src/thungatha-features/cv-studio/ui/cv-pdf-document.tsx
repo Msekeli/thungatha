@@ -2,30 +2,7 @@
 
 import { Document, Page, Text, View } from "@react-pdf/renderer";
 import { Section, styles } from "./cv-pdf-document-styles";
-
-export type CvPdfContent = {
-  fullName: string;
-  headline: string | null;
-  email: string;
-  phone: string | null;
-  location: string | null;
-  professionalSummary: string;
-  workExperience: Array<{
-    sourceId: string;
-    jobTitle: string;
-    employer: string;
-    startDate: string;
-    endDate: string | null;
-    isCurrent: boolean;
-    description: string | null;
-    achievements: string[];
-  }>;
-  projects: Array<{ sourceId: string; name: string; role: string | null; description: string | null }>;
-  technicalSkills: string[];
-  education: Array<{ sourceId: string; qualification: string; institution: string; fieldOfStudy: string | null }>;
-  certifications: Array<{ sourceId: string; name: string; issuer: string | null }>;
-  languages: string[];
-};
+import type { CvPdfContent } from "./cv-pdf-content";
 
 export function CvPdfDocument({ content, accent = "#0F766E" }: { content: CvPdfContent; accent?: string }) {
   const contact = [content.email, content.phone, content.location].filter(Boolean).join(" · ");
