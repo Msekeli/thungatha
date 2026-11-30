@@ -26,7 +26,12 @@ export function useRecordApplicationForm(
   }
 
   function applyExtraction(job: ExtractedJob) {
-    setValues((current) => ({ ...current, ...job, applicationDate: applicationDateToday(), status: "Draft" }));
+    setValues((current) => ({
+      ...current,
+      ...job,
+      applicationDate: applicationDateToday(),
+      status: "Draft",
+    }));
     setShowFields(true);
   }
 
