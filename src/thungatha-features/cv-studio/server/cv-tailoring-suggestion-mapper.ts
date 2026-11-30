@@ -1,5 +1,6 @@
 import { cvSuggestionSchema, type CvSuggestion } from "./cv-studio-schema";
 import type { CvTailoringEvidence } from "./cv-tailoring-evidence";
+import { buildTailoringSuggestionEvidence } from "./cv-tailoring-suggestion-evidence";
 import {
   createTailoringEvidenceMap,
   type TailoringEvidenceMap,
@@ -83,7 +84,10 @@ export function mapTailoringSuggestion(
     );
   }
 
-  const evidenceRefs = [...item.profileEvidenceRefs, ...item.jobEvidenceRefs];
+  const { evidenceRefs, evidence } = buildTailoringSuggestionEvidence(
+    item,
+    evidenceMap,
+  );
   return cvSuggestionSchema.parse({
     id: crypto.randomUUID(),
     targetPath: item.targetPath,
@@ -91,12 +95,7 @@ export function mapTailoringSuggestion(
     proposedText: item.proposedText,
     reason: item.reason,
     evidenceRefs,
-    evidence: evidenceRefs.map((ref) => {
-      const evidence = evidenceMap.get(ref);
-      if (!evidence)
-        throw new Error("AI returned an unknown evidence reference.");
-      return { ref, ...evidence };
-    }),
+    evidence,
     decision: "pending",
   });
 }
