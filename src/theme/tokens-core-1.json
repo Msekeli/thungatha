@@ -1,0 +1,74 @@
+{
+  "page": [
+    "#050a14",
+    "#cfe2f6"
+  ],
+  "detail": [
+    "#050a14",
+    "#e4effb"
+  ],
+  "nav": [
+    "#070d18",
+    "#0b3a66"
+  ],
+  "panel": [
+    "#0b1220",
+    "#f4f9ff"
+  ],
+  "panel-2": [
+    "#0f1a2e",
+    "#dceafa"
+  ],
+  "line": [
+    "#1b2740",
+    "#8fb3da"
+  ],
+  "fg": [
+    "#e9f6ff",
+    "#08192e"
+  ],
+  "fg-muted": [
+    "#8fa9be",
+    "#2f4b68"
+  ],
+  "brand": [
+    "#e9f6ff",
+    "#ffffff"
+  ],
+  "nav-text": [
+    "#8fa9be",
+    "#bbd4ee"
+  ],
+  "nav-active-bg": [
+    "rgba(56, 189, 248, 0.14)",
+    "rgba(255, 255, 255, 0.18)"
+  ],
+  "nav-active-fg": [
+    "#38bdf8",
+    "#ffffff"
+  ],
+  "accent": [
+    "#38bdf8",
+    "#0369a1"
+  ],
+  "accent-text": [
+    "#38bdf8",
+    "#09578b"
+  ],
+  "accent-bg": [
+    "rgba(56, 189, 248, 0.14)",
+    "#a9cfee"
+  ],
+  "selected": [
+    "rgba(56, 189, 248, 0.14)",
+    "#bcd8f3"
+  ],
+  "btn": [
+    "#38bdf8",
+    "#0369a1"
+  ],
+  "btn-fg": [
+    "#02121f",
+    "#ffffff"
+  ]
+}
