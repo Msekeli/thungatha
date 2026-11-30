@@ -1,5 +1,5 @@
 import { request } from "node:https";
-import type { PublicAddress } from "./validate-public-job-url";
+import type { PublicAddress } from "./public-job-url";
 
 type JobPageResponse = {
   status: number;
