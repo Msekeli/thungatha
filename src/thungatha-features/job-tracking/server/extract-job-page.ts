@@ -19,10 +19,8 @@ export function extractJobPage(html: string, sourceUrl: string) {
   const rawTitle =
     structured?.title || metaContent(root, "og:title") || documentTitle;
   const host = new URL(sourceUrl).hostname.replace(/^www\./, "");
-  const pnetTitle = host.includes("pnet")
-    ? /^(.*?)\s*-\s*Job with\s+(.+?)\s+in\s+(.+)$/i.exec(documentTitle)
-    : null;
-  const title = structured?.title || pnetTitle?.[1] || rawTitle;
+  const pnetTitle = readPnetJobTitle(host, documentTitle);
+  const title = structured?.title || pnetTitle?.title || rawTitle;
   const descriptionNode =
     findNode(
       root,
