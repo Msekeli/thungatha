@@ -31,6 +31,12 @@ const patchReq = (body: unknown) =>
   });
 
 describe("profile API persistence and validation", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    configured.mockReturnValue(true);
+  });
+  afterEach(() => vi.restoreAllMocks());
+
   it("isolates profiles across users", async () => {
       const getToken = vi.fn().mockResolvedValue("jwt");
       identity
