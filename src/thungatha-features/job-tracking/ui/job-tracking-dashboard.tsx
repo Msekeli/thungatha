@@ -9,7 +9,6 @@ import {
   Trophy,
   Building2,
   ExternalLink,
-  Layers3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -126,35 +125,23 @@ export function JobTrackingDashboard() {
   ];
 
   return (
-    <div className="th-job-tracking-page flex h-full min-h-0 flex-col overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-5 px-1 pb-5 sm:gap-6">
-        <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-              <Layers3 aria-hidden="true" className="size-4" />
-              Application workspace
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              Job Tracking
-            </h1>
-            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-              Keep every application, status update and next step in one place.
-            </p>
-          </div>
+    <div className="th-job-tracking-page flex h-full min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="mx-auto flex h-full min-h-0 w-full max-w-[1440px] flex-1 flex-col gap-3 px-1 pb-3">
+        <div className="flex shrink-0 justify-end">
           <Button onClick={() => setDialogOpen(true)} className="w-full sm:w-auto">
             <Plus data-icon="inline-start" />
             Record an application
           </Button>
-        </header>
+        </div>
 
-        <section className="grid shrink-0 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Application overview">
+        <section className="grid shrink-0 gap-2 sm:grid-cols-2 xl:grid-cols-4" aria-label="Application overview">
           {stats.map((item) => (
             <ApplicationStatCard key={item.label} {...item} />
           ))}
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5" aria-labelledby="pipeline-overview-heading">
-          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <section className="shrink-0 rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4" aria-labelledby="pipeline-overview-heading">
+          <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 id="pipeline-overview-heading" className="font-semibold text-card-foreground">
                 Pipeline overview
@@ -216,7 +203,7 @@ export function JobTrackingDashboard() {
               </div>
             </>
           ) : (
-            <div className="rounded-lg border border-dashed border-border bg-muted/20 px-4 py-6 text-center">
+            <div className="rounded-lg border border-dashed border-border bg-muted/20 px-4 py-3 text-center">
               <p className="text-sm font-medium text-foreground">Your pipeline will appear here</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 Record an application to start seeing how your opportunities progress.
@@ -225,7 +212,7 @@ export function JobTrackingDashboard() {
           )}
         </section>
 
-        <section className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-5">
+        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4">
           <div className="mb-4 flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-semibold text-card-foreground">Your applications</h2>
@@ -274,8 +261,8 @@ export function JobTrackingDashboard() {
             )}
           </div>
         </section>
-        <p className="text-center text-xs text-muted-foreground">
-          Preview only — records are currently held in page memory and are cleared when the page session ends.
+        <p className="shrink-0 text-right text-[11px] text-muted-foreground">
+          Preview only · Records reset when this page session ends.
         </p>
       </div>
 
