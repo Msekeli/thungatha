@@ -1,6 +1,7 @@
 import { parse } from "parse5";
 import { jobDescriptionToText } from "@/lib/text/job-description";
 import { readStructuredJob } from "./read-structured-job";
+import { readPnetJobTitle } from "./read-pnet-job-title";
 import {
   findNode,
   metaContent,
@@ -50,7 +51,7 @@ export function extractJobPage(html: string, sourceUrl: string) {
   const company =
     structured?.hiringOrganization?.name ||
     metaContent(root, "author") ||
-    pnetTitle?.[2] ||
+    pnetTitle?.company ||
     (host.includes("pnet") || host.includes("linkedin")
       ? ""
       : metaContent(root, "og:site_name") || "");
@@ -64,7 +65,7 @@ export function extractJobPage(html: string, sourceUrl: string) {
       [location?.addressLocality, location?.addressRegion]
         .filter(Boolean)
         .join(", ") ||
-      pnetTitle?.[3] ||
+      pnetTitle?.location ||
       "",
     source: host.includes("pnet")
       ? "PNet"
