@@ -73,7 +73,7 @@ export function WorkspaceShell({
           {configured ? (
             <SignOutControl />
           ) : (
-            <Link className="th-workspace-sign-in" href="/sign-in">
+            <Link className="th-workspace-sign-in" href="/?auth=setup">
               Sign in
             </Link>
           )}
@@ -92,7 +92,11 @@ export function WorkspaceShell({
           <ThemeToggle className="th-workspace-theme-toggle shrink-0" />
         </header>
         <main className={pageContentClassName}>
-          {configured ? <WorkspaceAuthModalGate>{children}</WorkspaceAuthModalGate> : children}
+          {configured ? (
+            <WorkspaceAuthModalGate>{children}</WorkspaceAuthModalGate>
+          ) : (
+            children
+          )}
         </main>
       </div>
     </div>
