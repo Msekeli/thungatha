@@ -5,7 +5,7 @@ import { createAuthenticatedSupabaseClient } from "@/lib/supabase/server";
 import { scoutVacancyRecord } from "@/tests/test-support/job-discovery-api-mocks";
 import {
   createRepeatConfirmationQueries,
-} from "@/tests/test-support/job-activity-repeat-fixtures";
+} from "@/tests/test-support/activity-repeat-fixtures";
 
 vi.mock(
   "@/thungatha-features/job-discovery/server/job-discovery-identity",
