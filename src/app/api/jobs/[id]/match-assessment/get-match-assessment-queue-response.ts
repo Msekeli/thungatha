@@ -23,7 +23,7 @@ export async function getMatchAssessmentQueueResponse(input: {
     taskStatus = requeued ? "pending" : await getJobAiTaskStatus(taskInput);
   }
   if (!taskStatus) {
-    await enqueueVisibleJobAssessments(identity.userId, [id]);
+    await enqueueVisibleJobAssessments(input.userId, [input.jobId]);
     taskStatus = "pending";
   }
   if (taskStatus === "completed") taskStatus = "failed";
