@@ -1,47 +1,7 @@
-import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
 import { request } from "node:https";
+import { validatePublicJobUrl, type PublicAddress } from "./validate-public-job-url";
 
-type Address = { address: string; family: number };
-
-function isPublicAddress(address: string) {
-  if (isIP(address) === 4) {
-    const [a, b] = address.split(".").map(Number);
-    return !(
-      a === 0 || a === 10 || a === 127 || a >= 224 ||
-      (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) ||
-      (a === 198 && (b === 18 || b === 19))
-    );
-  }
-  return isIP(address) === 6 && /^[23]/i.test(address) && !/^2001:db8/i.test(address);
-}
-
-async function validatePublicUrl(value: string) {
-  const url = new URL(value);
-  if (
-    url.protocol !== "https:" ||
-    (url.port && url.port !== "443") ||
-    url.username ||
-    url.password ||
-    !url.hostname ||
-    url.hostname.endsWith(".local") ||
-    url.hostname === "localhost"
-  ) {
-    throw new Error("Use a public HTTPS job advert URL.");
-  }
-  const addresses: Address[] = isIP(url.hostname)
-    ? [{ address: url.hostname, family: isIP(url.hostname) }]
-    : await lookup(url.hostname, { all: true, verbatim: true });
-  if (!addresses.length || addresses.some(({ address }) => !isPublicAddress(address))) {
-    throw new Error("That website address is not publicly accessible.");
-  }
-  return { url, addresses };
-}
-
-function requestPage(url: URL, addresses: Address[]) {
+function requestPage(url: URL, addresses: PublicAddress[]) {
   return new Promise<{ status: number; location?: string; contentType: string; html: string }>(
     (resolve, reject) => {
       const chosen = addresses[0];
@@ -94,14 +54,14 @@ function requestPage(url: URL, addresses: Address[]) {
 }
 
 export async function fetchJobPage(value: string) {
-  let target = await validatePublicUrl(value);
+  let target = await validatePublicJobUrl(value);
   for (let redirects = 0; redirects <= 3; redirects++) {
     const response = await requestPage(target.url, target.addresses);
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       if (!response.location || redirects === 3) {
         throw new Error("The job advert redirected too many times.");
       }
-      target = await validatePublicUrl(new URL(response.location, target.url).toString());
+      target = await validatePublicJobUrl(new URL(response.location, target.url).toString());
       continue;
     }
     if (response.status < 200 || response.status >= 300) {
