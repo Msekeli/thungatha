@@ -22,7 +22,7 @@ function escapeHtml(value: string) {
 }
 
 export async function fetchPnetJobPage(url: URL) {
-  const endpoint = \`https://r.jina.ai/\${url.toString()}\`;
+  const endpoint = "https://r.jina.ai/" + url.toString();
   const response = await fetch(endpoint, {
     headers: { Accept: "application/json", "X-Respond-With": "html" },
     signal: AbortSignal.timeout(15000),
@@ -37,11 +37,16 @@ export async function fetchPnetJobPage(url: URL) {
   if (!title || !content) {
     throw new Error("PNet returned an incomplete job advert.");
   }
-  const html = /<html[\s>]/i.test(content)
-    ? content
-    : \`<html><head><title>\${escapeHtml(title)}</title></head><body><main><article>\${escapeHtml(jobDescriptionToText(content))}</article></main></body></html>\`;
-  if (!jobDescriptionToText(content)) {
+  const description = jobDescriptionToText(content);
+  if (!description) {
     throw new Error("No readable job description was found on this PNet advert.");
   }
+  const html = /<html[\s>]/i.test(content)
+    ? content
+    : "<html><head><title>" +
+      escapeHtml(title) +
+      "</title></head><body><main><article>" +
+      escapeHtml(description) +
+      "</article></main></body></html>";
   return { html, url: result.data?.url || url.toString() };
 }
