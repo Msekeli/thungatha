@@ -11,6 +11,8 @@ export type { JobMatchingContext } from "./job-ai-context";
 export {
   getConfirmedProfileVersion,
   getJobAiTaskStatus,
+} from "./job-ai-task-status";
+export {
   requeueCompletedJobAiTask,
   retryFailedJobAiTask,
-} from "./job-ai-task-status";
+} from "./job-ai-task-retries";
