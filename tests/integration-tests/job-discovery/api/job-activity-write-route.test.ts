@@ -24,7 +24,7 @@ const configured = vi.mocked(hasClerkConfiguration);
 const client = vi.mocked(createAuthenticatedSupabaseClient);
 const context = { params: Promise.resolve({ id: scoutVacancyRecord.id }) };
 
-describe("POST /api/jobs/[id]/activity", (, () => {
+describe("POST /api/jobs/[id]/activity", () => {
   it("records a visit using the direct application URL on the Scout vacancy", async () => {
       const vacancy = createQueryMock({
         data: {
