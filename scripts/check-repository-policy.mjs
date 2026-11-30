@@ -5,7 +5,7 @@ import {
   validateLineCount,
   validateNewPath,
 } from "./repository-policy.mjs";
-import { fileAt, git, treeDirectories } from "./repository-git.mjs";
+import { fileAt, git, treeDirectories, treeFiles } from "./repository-git.mjs";
 
 function report(errors, warnings) {
   warnings.forEach((message) => console.warn("WARN: " + message));
@@ -48,6 +48,13 @@ for (const directory of newDirs) {
   }
 }
 
+for (const filePath of treeFiles(head)) {
+  const current = fileAt(head, filePath) ?? "";
+  for (const result of validateLineCount(filePath, current)) {
+    (result.level === "error" ? errors : warnings).push(result.message);
+  }
+}
+
 for (const change of changes) {
   const [status, first, second] = change.split("\t");
   const filePath = status.startsWith("R") ? second : first;
@@ -61,9 +68,6 @@ for (const change of changes) {
         (message) => filePath + ": " + message,
       ),
     );
-  }
-  for (const result of validateLineCount(filePath, current, previous)) {
-    (result.level === "error" ? errors : warnings).push(result.message);
   }
   errors.push(
     ...validateImportBoundaries(filePath, current).map(
