@@ -68,3 +68,8 @@ export function findJobPosting(value: unknown): StructuredJob | undefined {
     }
   }
 }
+
+export function jobLocationAddress(location: StructuredJob["jobLocation"]) {
+  const value = Array.isArray(location) ? location[0] : location;
+  return value?.address;
+}
