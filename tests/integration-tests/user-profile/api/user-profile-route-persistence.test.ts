@@ -31,6 +31,12 @@ const patchReq = (body: unknown) =>
   });
 
 describe("profile API persistence and validation", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    configured.mockReturnValue(true);
+  });
+  afterEach(() => vi.restoreAllMocks());
+
   it("rejects client-supplied user ID", async () => {
       identity.mockResolvedValue({ userId: "u1", getToken: vi.fn() });
       const res = await PATCH(patchReq({ displayName: "A", userId: "u_other" }));
