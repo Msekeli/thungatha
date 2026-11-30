@@ -100,7 +100,7 @@ The following transition matrix is the initial workflow policy for M5-C01. It is
 
 Repeated interviews are recorded as interview activity, not duplicate status transitions. A user correcting an inaccurate status must provide a non-empty reason; the previous event remains in history and the correction is labelled separately. Correcting a Rejected or Withdrawn status never restores the deleted job-description snapshot. The user must provide the advert again if needed.
 
-This is an initial workflow decision implemented in the client lifecycle utility and the database status RPC. The ordinary transition matrix is enforced server-side; reasoned corrections are supported by the RPC and append-only history. The correction UI and user review of this workflow remain outstanding.
+This is an initial workflow decision implemented in the client lifecycle utility and the database status RPC. The ordinary transition matrix is enforced server-side; reasoned corrections are supported by the RPC and append-only history. The correction UI is implemented. User review of this workflow remains outstanding.
 
 ### M5-C02 — Application data model and persistence
 
@@ -254,5 +254,6 @@ This is an initial workflow decision implemented in the client lifecycle utility
 - Added the submitted CV version ID and version number as a composite user-owned reference; deleting that CV version is restricted while referenced.
 - Rejected and Withdrawn updates clear the current application description field while preserving the compact record and history.
 - Connected the Job Tracking screen to load and create persisted records.
+- Added authenticated persistence for application notes and planned next actions, including a dedicated database RPC and editable detail controls.
 
-**Outstanding before C01/C02 acceptance:** correction UI; persistence for editing notes and next actions; Discovery/CV Studio selection wiring; integration tests against the authenticated routes and actual Supabase schema; migration dry-run/application; verification of physical deletion, vacuum and backup-retention behaviour for cleared description content. The current SQL update clears the active row value; it does not by itself prove immediate physical erasure from database pages or backups. No migration has been applied to the cloud database in this work.
+**Outstanding before C01/C02 acceptance:** user review of the lifecycle policy; Discovery/CV Studio selection wiring; integration tests against the authenticated routes and actual Supabase schema; migration dry-run/application; verification of physical deletion, vacuum and backup-retention behaviour for cleared description content. The current SQL update clears the active row value; it does not by itself prove immediate physical erasure from database pages or backups. No migration has been applied to the cloud database in this work.
