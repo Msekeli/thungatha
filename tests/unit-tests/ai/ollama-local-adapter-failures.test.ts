@@ -16,7 +16,7 @@ function fetcher(body: unknown, status = 200, headers?: HeadersInit) {
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe("Ollama Local adapter", (, () => {
+describe("Ollama Local adapter", () => {
   it("preserves retry-after information for rate limits", async () => {
       const call = fetcher({}, 429, { "retry-after": "2" });
       await expect(
