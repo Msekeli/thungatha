@@ -7,7 +7,8 @@ export function readStructuredJob(root: JobPageNode) {
     if (
       node.tagName === "script" &&
       node.attrs?.some(
-        (attribute) => attribute.name === "type" && attribute.value.includes("ld+json"),
+        (attribute) =>
+          attribute.name === "type" && attribute.value.includes("ld+json"),
       )
     ) {
       scripts.push(node);
