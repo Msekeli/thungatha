@@ -24,7 +24,7 @@ export function RecordApplicationCoreFields({ values, update }: Props) {
       </label>
       <label className="space-y-1.5 text-sm font-medium">
         Application date
-        <Input type="date" value={values.applicationDate}
+        <Input required type="date" value={values.applicationDate}
           onChange={(event) => update("applicationDate", event.target.value)} />
       </label>
       <label className="space-y-1.5 text-sm font-medium">
