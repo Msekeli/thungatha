@@ -13,12 +13,14 @@ export function CvStudioTailoringWorkspace({
   jobContext,
   tailoredPreview,
   onContentChange,
+  onCancel,
 }: {
   masterVersionId: string;
   masterContent: CvContent;
   jobContext: JobContext;
   tailoredPreview: { content: CvPdfContent; accent: string } | null;
   onContentChange: (content: CvPdfContent, accent: string) => void;
+  onCancel: () => void;
 }) {
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
 
@@ -78,6 +80,7 @@ export function CvStudioTailoringWorkspace({
             jobContext={jobContext}
             initialContent={masterContent}
             startImmediately
+            onCancel={onCancel}
           />
         </div>
 
