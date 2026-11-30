@@ -16,10 +16,17 @@ export type StructuredJob = {
   identifier?: { value?: string };
 };
 
+const BLOCK_TAGS = new Set([
+  "article", "div", "li", "main", "ol", "p", "section", "ul",
+]);
+
 export function nodeText(node: JobPageNode): string {
-  return node.nodeName === "#text"
-    ? node.value ?? ""
-    : (node.childNodes ?? []).map(nodeText).join(" ");
+  if (node.nodeName === "#text") return node.value ?? "";
+  const separator = node.tagName === "li" ? "\\n• " : " ";
+  const content = (node.childNodes ?? []).map(nodeText).join(separator);
+  return node.tagName && BLOCK_TAGS.has(node.tagName)
+    ? `\\n${content}\\n`
+    : content;
 }
 
 export function findNode(
