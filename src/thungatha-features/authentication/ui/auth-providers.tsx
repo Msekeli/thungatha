@@ -14,8 +14,6 @@ export function AuthProviders({
   return configured ? (
     <ClerkProvider
       appearance={clerkAppearance}
-      signInUrl="/sign-in"
-      signUpUrl="/sign-up"
       afterSignOutUrl="/"
       afterMultiSessionSingleSignOutUrl="/"
     >
