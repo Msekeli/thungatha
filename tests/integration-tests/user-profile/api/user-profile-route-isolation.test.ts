@@ -30,7 +30,7 @@ const patchReq = (body: unknown) =>
     body: JSON.stringify(body),
   });
 
-describe("profile API persistence and validation", (, () => {
+describe("profile API persistence and validation", () => {
   it("isolates profiles across users", async () => {
       const getToken = vi.fn().mockResolvedValue("jwt");
       identity
