@@ -1,6 +1,5 @@
 import "server-only";
 import type { createJobAiClient, QueueTask } from "./job-ai-task-processor";
-import type { TaskRetryDetails } from "./job-ai-task-error-types";
 import { getTaskRetryDetails } from "./job-ai-task-error-details";
 
 type Database = ReturnType<typeof createJobAiClient>;
