@@ -46,14 +46,6 @@ const BLOCK_TAGS = new Set([
 ]);
 const IGNORED_TAGS = new Set(["script", "style", "template", "noscript"]);
 
-const BLOCK_TAGS = new Set([
-  "address", "article", "blockquote", "dd", "div", "dl", "dt", "fieldset",
-  "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5",
-  "h6", "header", "hr", "li", "main", "ol", "p", "pre", "section", "table",
-  "tbody", "td", "tfoot", "th", "thead", "tr", "ul",
-]);
-const IGNORED_TAGS = new Set(["script", "style", "template", "noscript"]);
-
 function normalizeText(value: string) {
   return value
     .replace(/\u00a0/g, " ")
