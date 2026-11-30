@@ -27,6 +27,7 @@ create table public.job_applications (
   next_action_date date,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  constraint job_applications_user_id_id_unique unique (user_id, id),
   constraint job_applications_cv_reference_pair check (
     (cv_version_id is null and cv_version_number is null)
     or (cv_version_id is not null and cv_version_number is not null)
