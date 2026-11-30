@@ -59,9 +59,8 @@ export function JobTrackingDashboard() {
           onClose={() => tracking.setSelectedApplication(null)}
           onStatusChange={(status) => tracking.updateStatus(selected.id, status)}
           onStatusCorrection={(status, reason) => tracking.correctStatus(selected.id, status, reason)}
-          onNextActionChange={(action, date) =>
-            tracking.updateNextAction(selected.id, action, date)
-          }
+          onNextActionChange={(action, date) => tracking.updateNextAction(selected.id, action, date)}
+          onNotesSave={(notes) => tracking.updateNotes(selected.id, notes)}
         />
       )}
     </div>
