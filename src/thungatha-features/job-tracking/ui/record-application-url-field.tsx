@@ -21,11 +21,8 @@ export function RecordApplicationUrlField({
     try {
       onExtracted(await requestJobExtraction(url));
     } catch (caught) {
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : "Extraction failed. You can enter the details manually.",
-      );
+      const message = caught instanceof Error ? caught.message : "Extraction failed.";
+      setError(message);
     } finally {
       setLoading(false);
     }
