@@ -7,7 +7,6 @@ import { ApplicationList } from "./application-list";
 type Props = {
   applications: ApplicationRecord[];
   filtered: ApplicationRecord[];
-  selectedFilter: string;
   onFilter: (value: string) => void;
   query: string;
   onQuery: (value: string) => void;
@@ -16,7 +15,7 @@ type Props = {
 };
 
 export function ApplicationsPanel(props: Props) {
-  const { applications, filtered, selectedFilter, onFilter, query, onQuery, onOpen, onRecord } = props;
+  const { applications, filtered, onFilter, query, onQuery, onOpen, onRecord } = props;
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4">
       <header className="mb-4 flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -27,7 +26,6 @@ export function ApplicationsPanel(props: Props) {
         <span className="text-xs text-muted-foreground">Showing {filtered.length} of {applications.length}</span>
       </header>
       <div className="shrink-0">
-        <p className="mb-2 text-xs font-medium text-muted-foreground">Filter applications by status</p>
         <ApplicationFilters selected={selectedFilter} onSelect={onFilter} query={query} onQueryChange={onQuery} />
       </div>
       <div className="mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
