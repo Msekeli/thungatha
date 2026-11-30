@@ -15,7 +15,8 @@ export function extractJobPage(html: string, sourceUrl: string) {
   const documentTitle = nodeText(
     findNode(root, (node) => node.tagName === "title") ?? { nodeName: "" },
   );
-  const rawTitle = structured?.title || metaContent(root, "og:title") || documentTitle;
+  const rawTitle =
+    structured?.title || metaContent(root, "og:title") || documentTitle;
   const host = new URL(sourceUrl).hostname.replace(/^www\./, "");
   const pnetTitle = host.includes("pnet")
     ? /^(.*?)\s*-\s*Job with\s+(.+?)\s+in\s+(.+)$/i.exec(documentTitle)
@@ -60,7 +61,9 @@ export function extractJobPage(html: string, sourceUrl: string) {
       .slice(0, 200),
     company,
     location:
-      [location?.addressLocality, location?.addressRegion].filter(Boolean).join(", ") ||
+      [location?.addressLocality, location?.addressRegion]
+        .filter(Boolean)
+        .join(", ") ||
       pnetTitle?.[3] ||
       "",
     source: host.includes("pnet")
