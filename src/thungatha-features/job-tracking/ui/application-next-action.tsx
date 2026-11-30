@@ -1,13 +1,19 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ApplicationRecord } from "../types/application";
 
 type Props = {
   application: ApplicationRecord;
-  onChange: (action: string, date: string) => void;
+  onSave: (action: string, date: string) => void;
 };
 
-export function ApplicationNextAction({ application, onChange }: Props) {
+export function ApplicationNextAction({ application, onSave }: Props) {
+  const [action, setAction] = useState(application.nextAction ?? "");
+  const [date, setDate] = useState(application.nextActionDate ?? "");
+  const changed = action !== (application.nextAction ?? "") || date !== (application.nextActionDate ?? "");
   return (
     <section className="space-y-3 rounded-xl border border-border bg-muted/20 p-4">
       <div>
@@ -16,15 +22,19 @@ export function ApplicationNextAction({ application, onChange }: Props) {
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="space-y-1.5 text-sm font-medium">Action
-          <Input value={application.nextAction ?? ""} onChange={(event) => onChange(event.target.value, application.nextActionDate ?? "")} placeholder="e.g. Follow up with recruiter" />
+          <Input value={action} onChange={(event) => setAction(event.target.value)}
+            maxLength={500} placeholder="e.g. Follow up with recruiter" />
         </label>
         <label className="space-y-1.5 text-sm font-medium">Due date
-          <Input type="date" value={application.nextActionDate ?? ""} onChange={(event) => onChange(application.nextAction ?? "", event.target.value)} />
+          <Input type="date" value={date} onChange={(event) => setDate(event.target.value)} />
         </label>
       </div>
-      {(application.nextAction || application.nextActionDate) && <div className="flex justify-end">
-        <Button type="button" size="sm" variant="outline" onClick={() => onChange("", "")}>Clear next action</Button>
-      </div>}
+      <div className="flex justify-end gap-2">
+        {(action || date) && <Button type="button" size="sm" variant="ghost"
+          onClick={() => { setAction(""); setDate(""); onSave("", ""); }}>Clear</Button>}
+        <Button type="button" size="sm" variant="outline" disabled={!changed}
+          onClick={() => onSave(action, date)}>Save next action</Button>
+      </div>
     </section>
   );
 }
