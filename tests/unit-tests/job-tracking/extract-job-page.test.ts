@@ -34,7 +34,7 @@ describe("job advert extraction", () => {
       company: "Elite Search & Selection",
       location: "Century City, Cape Town",
       source: "PNet",
-      jobDescription: "Build React applications.\\n• Use PostgreSQL",
+      jobDescription: "Build React applications.\n• Use PostgreSQL",
     });
   });
 
@@ -71,7 +71,7 @@ describe("job advert extraction", () => {
       company: "Elite Search & Selection",
       location: "Century City",
       source: "PNet",
-      jobDescription: "Build React apps.\\n• Use NestJS",
+      jobDescription: "Build React apps.\n• Use NestJS",
     });
   });
 });
