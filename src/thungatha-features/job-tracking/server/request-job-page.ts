@@ -21,7 +21,12 @@ export function requestJobPage(url: URL, addresses: PublicAddress[]) {
           "User-Agent": "ThungathaJobCapture/1.0",
         },
         lookup: (_hostname, options, callback) => {
-          if (options && typeof options === "object" && "all" in options && options.all) {
+          if (
+            options &&
+            typeof options === "object" &&
+            "all" in options &&
+            options.all
+          ) {
             callback(null, addresses);
           } else {
             callback(null, chosen.address, chosen.family);
