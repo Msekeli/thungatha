@@ -4,7 +4,7 @@ import { Link2, LoaderCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { RecordApplicationUrlFieldProps } from "./record-application-form";
-import { useJobAdvertExtraction } from "./use-job-advert-extraction";
+import { useJobAdvertExtraction } from "./job-advert-extraction";
 
 export function RecordApplicationUrlField({
   onExtracted,
