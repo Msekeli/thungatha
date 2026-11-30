@@ -34,6 +34,7 @@ export function RecordApplicationCoreFields({ values, update }: Props) {
           <option value="">Select a source</option>
           <option value="Company website">Company website</option>
           <option value="LinkedIn">LinkedIn</option>
+          <option value="Indeed">Indeed</option>
           <option value="PNet">PNet</option>
           <option value="Recruitment agency">Recruitment agency</option>
           <option value="Thungatha">Thungatha</option>
