@@ -42,10 +42,11 @@ export function extractJobPage(html: string, sourceUrl: string) {
     metaContent(root, "og:description") ||
     metaContent(root, "description") ||
     "";
-  const locationValue = Array.isArray(structured?.jobLocation)
-    ? structured.jobLocation[0]
-    : structured?.jobLocation;
-  const location = locationValue?.address;
+  const location = (
+    Array.isArray(structured?.jobLocation)
+      ? structured.jobLocation[0]
+      : structured?.jobLocation
+  )?.address;
   const company =
     structured?.hiringOrganization?.name ||
     metaContent(root, "author") ||
