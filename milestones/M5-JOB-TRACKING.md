@@ -83,6 +83,25 @@ Use only: **Not started**, **In progress**, **Blocked**, **In review**, **Accept
 - Opening an external job page cannot automatically create a submitted application.
 - Discovery state and application state are clearly separated.
 
+## Application lifecycle decisions
+
+The following transition matrix is the initial workflow policy for M5-C01. It is intentionally forward-only during ordinary status updates; a correction is a separate, reasoned history event.
+
+| Current status | Allowed next statuses |
+| --- | --- |
+| Draft | Submitted |
+| Submitted | Under review, Interview, Offer, Rejected, Withdrawn |
+| Under review | Interview, Offer, Rejected, Withdrawn |
+| Interview | Offer, Rejected, Withdrawn |
+| Offer | Accepted, Rejected, Withdrawn |
+| Accepted | None; correction required |
+| Rejected | None; correction required |
+| Withdrawn | None; correction required |
+
+Repeated interviews are recorded as interview activity, not duplicate status transitions. A user correcting an inaccurate status must provide a non-empty reason; the previous event remains in history and the correction is labelled separately. Correcting a Rejected or Withdrawn status never restores the deleted job-description snapshot. The user must provide the advert again if needed.
+
+This is a product workflow decision for review, not a claim that the server currently enforces it. The current lifecycle utility and UI preview enforce the ordinary transition matrix in client-side code. Durable server-side enforcement and correction persistence remain part of M5-C02/C06.
+
 ### M5-C02 — Application data model and persistence
 
 **Goal:** store an accurate, durable record of each application.
