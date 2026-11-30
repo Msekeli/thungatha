@@ -56,5 +56,13 @@ export function useRecordApplicationForm(
     }
   }
 
-  return { values, error, showFields, update, applyExtraction, enterManually, handleSubmit };
+  return {
+    values,
+    error,
+    showFields,
+    update,
+    applyExtraction,
+    enterManually,
+    handleSubmit,
+  };
 }
