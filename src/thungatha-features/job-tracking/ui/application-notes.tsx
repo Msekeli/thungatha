@@ -15,7 +15,7 @@ export function ApplicationNotes({ application, onSave }: Props) {
       <Textarea value={notes} onChange={(event) => setNotes(event.target.value)}
         maxLength={10000} placeholder="Add notes about this application..." />
       <div className="flex justify-end">
-        <Button type="button" size="sm" variant="outline"
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-8" variant="outline"
           disabled={notes === application.notes} onClick={() => onSave(notes)}>Save notes</Button>
       </div>
     </section>
