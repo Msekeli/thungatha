@@ -51,6 +51,8 @@ export function WorkspaceShell({
     "has-[.th-jobs-page]:p-0",
     "has-[.th-cv-studio-page]:flex has-[.th-cv-studio-page]:flex-col",
     "has-[.th-cv-studio-page]:p-0",
+    "has-[.th-job-tracking-page]:flex has-[.th-job-tracking-page]:flex-col",
+    "has-[.th-job-tracking-page]:p-0",
   ].join(" ");
 
   return (
