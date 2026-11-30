@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LoaderCircle } from "lucide-react";
 import { CvStudioTailoringWorkspace } from "./cv-studio-tailoring-workspace";
 import { CvStudioJobPreview } from "./cv-studio-job-preview";
 import { CvStudioJobDetailsPanel } from "./cv-studio-job-details-panel";
@@ -16,6 +17,8 @@ type MasterReadyViewProps = {
   workflowBusy: boolean;
   workflowError: string | null;
   workflow: ReturnType<typeof useCvStudioJobWorkflow>;
+  selectedJobId: string | null;
+  onRetryDiscoveryJob: () => void;
 };
 
 export function CvStudioMasterReadyView({
@@ -25,6 +28,8 @@ export function CvStudioMasterReadyView({
   workflowBusy,
   workflowError,
   workflow,
+  selectedJobId,
+  onRetryDiscoveryJob,
 }: MasterReadyViewProps) {
   const [mobileTab, setMobileTab] = useState<"details" | "preview">("details");
   const {
@@ -123,6 +128,35 @@ export function CvStudioMasterReadyView({
             </div>
           </div>
         </>
+      ) : selectedJobId ? (
+        <section
+          className="flex min-h-[280px] flex-1 flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-panel p-6 text-center text-fg"
+          aria-live="polite"
+        >
+          {workflowBusy ? (
+            <>
+              <LoaderCircle className="size-7 animate-spin text-accent" aria-hidden="true" />
+              <h2 className="text-lg font-semibold">Loading selected job</h2>
+              <p className="max-w-md text-sm text-fg-muted">
+                Retrieving the job description from Job Discovery and preparing your CV workspace.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 className="text-lg font-semibold">Could not load this Discovery job</h2>
+              <p className="max-w-md text-sm text-danger" role="alert">
+                {workflowError ?? "The selected job could not be loaded."}
+              </p>
+              <button
+                type="button"
+                onClick={onRetryDiscoveryJob}
+                className="rounded-lg bg-btn px-4 py-2 text-sm font-semibold text-btn-fg hover:opacity-90"
+              >
+                Try again
+              </button>
+            </>
+          )}
+        </section>
       ) : (
         <CvStudioJobEntryView
           masterContent={state.masterCv?.content ?? null}
