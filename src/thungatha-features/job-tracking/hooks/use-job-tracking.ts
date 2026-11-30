@@ -69,11 +69,22 @@ export function useJobTracking() {
     await refresh();
   }
 
-  async function updateNextAction(_id: string, _action: string, _date: string) {
-    void _id;
-    void _action;
-    void _date;
-    setError("Next-action persistence is not available yet.");
+  async function updateDetails(id: string, payload: Record<string, unknown>) {
+    const response = await fetch(`/api/applications/${id}/details`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) { setError("Application details could not be saved."); return; }
+    setError("");
+    await refresh();
+  }
+
+  async function updateNextAction(id: string, action: string, date: string) {
+    await updateDetails(id, { nextAction: action, nextActionDate: date || null });
+  }
+
+  async function updateNotes(id: string, notes: string) {
+    await updateDetails(id, { notes });
   }
 
   function countFor(status: ApplicationStatus) {
