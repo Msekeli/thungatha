@@ -1,7 +1,8 @@
 import { Building2, ExternalLink } from "lucide-react";
 import { NativeSelect } from "@/components/ui/native-select";
 import { ApplicationStatusBadge } from "./application-status-badge";
-import { applicationStatuses, type ApplicationRecord, type ApplicationStatus } from "../types/application";
+import type { ApplicationRecord, ApplicationStatus } from "../types/application";
+import { allowedApplicationTransitions } from "../server/application-lifecycle";
 
 type Props = {
   application: ApplicationRecord;
@@ -23,7 +24,7 @@ export function ApplicationDetailsSummary({ application, onStatusChange }: Props
           <label htmlFor="application-status" className="mb-1.5 block text-xs font-medium text-muted-foreground">Update application status</label>
           <NativeSelect id="application-status" value={application.status}
             onChange={(event) => onStatusChange(event.target.value as ApplicationStatus)}>
-            {applicationStatuses.map((status) => <option key={status} value={status}>{status}</option>)}
+            {[application.status, ...allowedApplicationTransitions(application.status)].map((status) => <option key={status} value={status}>{status}</option>)}
           </NativeSelect>
         </div>
       </div>
