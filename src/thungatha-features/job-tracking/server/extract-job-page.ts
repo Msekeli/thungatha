@@ -46,7 +46,7 @@ export function extractJobPage(html: string, sourceUrl: string) {
     title: jobDescriptionToText(title).replace(/\s*[|–-]\s*(PNet|Careers|Jobs).*$/i, "").slice(0, 200),
     company: structured?.hiringOrganization?.name || meta(root, "og:site_name") || "",
     location: [location?.addressLocality, location?.addressRegion].filter(Boolean).join(", "),
-    source: host.includes("pnet") ? "PNet" : host,
+    source: host.includes("pnet") ? "PNet" : host.includes("linkedin") ? "LinkedIn" : host.includes("career") ? "Company website" : "Other",
     url: sourceUrl,
     jobDescription: jobDescriptionToText(description).slice(0, 50000),
     requisitionReference: structured?.identifier?.value || "",
