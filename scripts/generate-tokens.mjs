@@ -3,7 +3,13 @@
 // Writes src/styles/tokens.css. Never edit that file by hand.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const tokenPairs = JSON.parse(readFileSync("src/theme/tokens.json", "utf8"));
+const { sources } = JSON.parse(readFileSync("src/theme/tokens.json", "utf8"));
+const tokenPairs = Object.assign(
+  {},
+  ...sources.map((file) =>
+    JSON.parse(readFileSync(`src/theme/${file}`, "utf8")),
+  ),
+);
 const themes = Object.fromEntries(
   ["dark", "light"].map((name, index) => [
     name,
