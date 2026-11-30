@@ -6,7 +6,7 @@ export default function Page() {
   const configured = hasClerkConfiguration();
   return (
     <WorkspaceShell active="/cv-studio" configured={configured}>
-      <CvStudioStart />
+      <CvStudioStart configured={configured} />
     </WorkspaceShell>
   );
 }
