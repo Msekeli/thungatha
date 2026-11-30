@@ -37,6 +37,7 @@ const pipelineStages: ApplicationStatus[] = [
 
 export function JobTrackingDashboard() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<"overview" | "applications">("overview");
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [applications, setApplications] = useState<ApplicationRecord[]>([]);
@@ -162,13 +163,39 @@ export function JobTrackingDashboard() {
   return (
     <div className="th-job-tracking-page flex h-full min-h-0 flex-1 flex-col overflow-hidden">
       <div className="mx-auto flex h-full min-h-0 w-full max-w-[1440px] flex-1 flex-col gap-3 px-1 pb-3">
-        <div className="flex shrink-0 justify-end">
+        <div className="flex shrink-0 flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="inline-flex w-full rounded-lg border border-border bg-muted/40 p-1 sm:w-auto" role="tablist" aria-label="Job Tracking views">
+            <button
+              id="job-tracking-overview-tab"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "overview"}
+              aria-controls="job-tracking-overview-panel"
+              onClick={() => setActiveTab("overview")}
+              className={`min-h-9 flex-1 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none ${activeTab === "overview" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              Overview
+            </button>
+            <button
+              id="job-tracking-applications-tab"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "applications"}
+              aria-controls="job-tracking-applications-panel"
+              onClick={() => setActiveTab("applications")}
+              className={`min-h-9 flex-1 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none ${activeTab === "applications" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              Applications <span className="ml-1 text-xs text-muted-foreground">({applications.length})</span>
+            </button>
+          </div>
           <Button onClick={() => setDialogOpen(true)} className="w-full sm:w-auto">
             <Plus data-icon="inline-start" />
             Record an application
           </Button>
         </div>
 
+        {activeTab === "overview" && (
+          <div id="job-tracking-overview-panel" role="tabpanel" aria-labelledby="job-tracking-overview-tab" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain pr-1">
         <section className="grid shrink-0 gap-2 sm:grid-cols-2 xl:grid-cols-4" aria-label="Application overview">
           {stats.map((item) => (
             <ApplicationStatCard key={item.label} {...item} />
@@ -216,7 +243,10 @@ export function JobTrackingDashboard() {
                   <button
                     key={status}
                     type="button"
-                    onClick={() => setSelectedFilter(status)}
+                    onClick={() => {
+                      setSelectedFilter(status);
+                      setActiveTab("applications");
+                    }}
                     className="group flex min-w-0 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     aria-label={`Filter by ${status}: ${countFor(status)} applications`}
                   >
@@ -304,7 +334,11 @@ export function JobTrackingDashboard() {
           )}
         </section>
 
-        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4">
+          </div>
+        )}
+
+        {activeTab === "applications" && (
+        <section id="job-tracking-applications-panel" role="tabpanel" aria-labelledby="job-tracking-applications-tab" className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4">
           <div className="mb-4 flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-semibold text-card-foreground">Your applications</h2>
@@ -317,6 +351,7 @@ export function JobTrackingDashboard() {
             </span>
           </div>
           <div className="shrink-0">
+            <p className="mb-2 text-xs font-medium text-muted-foreground">Filter applications by status</p>
             <ApplicationFilters
               selected={selectedFilter}
               onSelect={setSelectedFilter}
@@ -353,7 +388,8 @@ export function JobTrackingDashboard() {
             )}
           </div>
         </section>
-        <p className="shrink-0 text-right text-[11px] text-muted-foreground">
+        )}
+        <p className="shrink-0 pt-1 text-right text-[11px] text-muted-foreground">
           Preview only · Records reset when this page session ends.
         </p>
       </div>
