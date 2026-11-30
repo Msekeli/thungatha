@@ -9,34 +9,25 @@ export function countPhysicalLines(content) {
 /**
  * @param {string} filePath
  * @param {string} current
- * @param {string | null} previous
  */
-export function validateLineCount(filePath, current, _previous = null) {
+export function validateLineCount(filePath, current) {
   const generated =
     filePath === "src/styles/tokens.css" ||
     /(?:^|\/)(?:package-lock|.*\.generated)\./.test(filePath);
   if (!sourceExtensions.test(filePath) || generated) return [];
 
   const count = countPhysicalLines(current);
-
   if (count > 100) {
-    return [
-      {
-        level: "error",
-        message: filePath + " has " + count + " lines; maximum is 100",
-      },
-    ];
+    return [{
+      level: "error",
+      message: filePath + " has " + count + " lines; maximum is 100",
+    }];
   }
-
   if (count >= 80) {
-    return [
-      {
-        level: "warning",
-        message:
-          filePath + " has " + count + " lines; consider refactoring before it reaches 100",
-      },
-    ];
+    return [{
+      level: "warning",
+      message: filePath + " has " + count + " lines; consider refactoring before it reaches 100",
+    }];
   }
-
   return [];
 }
