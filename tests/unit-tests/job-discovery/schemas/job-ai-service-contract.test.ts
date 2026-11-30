@@ -1,10 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { createMatchAssessmentResponseSchema } from "@/thungatha-features/job-discovery/server/job-ai-schemas";
-import { context } from "./job-ai-service-fixtures";
-
-vi.mock("@/lib/ai/provider-router", () => ({
-  completeAiTask: vi.fn(),
-}));
 
 describe("candidate assessment response contract", () => {
   const contract = createMatchAssessmentResponseSchema(
