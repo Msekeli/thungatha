@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
+import { useMemo, useState } from "react";
 import { CvPdfDocument, type CvPdfContent } from "./cv-pdf-document";
 import { useCvPdfBlob } from "./use-cv-pdf-blob";
 import { useCvPdfPageRendering } from "./use-cv-pdf-page-rendering";
@@ -17,25 +17,7 @@ export function CvPdfPreviewClient({
   allowDownload?: boolean;
 }) {
   const [containerWidth, setContainerWidth] = useState(0);
-  const [zoomState, setZoomState] = useState({ content, accent, value: 100 });
-  const zoom =
-    zoomState.content === content && zoomState.accent === accent
-      ? zoomState.value
-      : 100;
-  const setZoom: Dispatch<SetStateAction<number>> = (nextZoom) => {
-    setZoomState((current) => {
-      const currentZoom =
-        current.content === content && current.accent === accent
-          ? current.value
-          : 100;
-      return {
-        content,
-        accent,
-        value:
-          typeof nextZoom === "function" ? nextZoom(currentZoom) : nextZoom,
-      };
-    });
-  };
+  const [zoom, setZoom] = useState(100);
   const document = useMemo(
     () => <CvPdfDocument content={content} accent={accent} />,
     [content, accent],
@@ -51,12 +33,12 @@ export function CvPdfPreviewClient({
     error: renderingError,
   } = useCvPdfPageRendering(pdfUrl, containerWidth, zoom);
   const pdfError = generationError ?? renderingError;
-  const fileName = `${
+  const safeName =
     content.fullName
       .trim()
       .replace(/[^a-z0-9]+/gi, "-")
-      .replace(/^-|-$/g, "") || "candidate"
-  }-cv.pdf`;
+      .replace(/^-|-$/g, "") || "candidate";
+  const fileName = `${safeName}-cv.pdf`;
 
   function downloadPdf() {
     if (!pdfUrl) return;
