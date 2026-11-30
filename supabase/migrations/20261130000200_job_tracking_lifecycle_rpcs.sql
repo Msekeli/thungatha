@@ -11,7 +11,7 @@ declare
   v_id uuid;
 begin
   if v_user_id is null then raise exception 'Authentication required'; end if;
-  if p_status not in ('Draft', 'Submitted') then
+  if p_status is null or p_status not in ('Draft', 'Submitted') then
     raise exception 'New applications must start as Draft or Submitted';
   end if;
   insert into public.job_applications (
@@ -48,7 +48,7 @@ begin
   select * into v_record from public.job_applications
     where id = p_application_id and user_id = v_user_id for update;
   if not found then raise exception 'Application not found'; end if;
-  if p_to_status not in ('Draft', 'Submitted', 'Under review', 'Interview',
+  if p_to_status is null or p_to_status not in ('Draft', 'Submitted', 'Under review', 'Interview',
     'Offer', 'Accepted', 'Rejected', 'Withdrawn') then
     raise exception 'Unknown application status';
   end if;
@@ -56,6 +56,9 @@ begin
   if p_event_type = 'correction' then
     if char_length(trim(coalesce(p_reason, ''))) = 0 then
       raise exception 'A correction reason is required';
+    end if;
+    if char_length(trim(p_reason)) > 1000 then
+      raise exception 'Correction reason exceeds the allowed length';
     end if;
     if v_record.status = p_to_status then raise exception 'Status is unchanged'; end if;
   elsif p_event_type = 'transition' then
