@@ -31,6 +31,10 @@ create table public.job_applications (
     (cv_version_id is null and cv_version_number is null)
     or (cv_version_id is not null and cv_version_number is not null)
   ),
+  constraint job_applications_source_reference_check check (
+    (source_kind = 'discovery' and discovery_job_id is not null)
+    or (source_kind = 'external' and discovery_job_id is null)
+  ),
   constraint job_applications_cv_version_fk
     foreign key (user_id, cv_version_id, cv_version_number)
     references public.cv_versions(user_id, id, version_number)
@@ -61,7 +65,7 @@ create table public.job_application_status_history (
   reason text,
   changed_at timestamptz not null default now(),
   constraint job_application_history_reason_check check (
-    (event_type = 'correction' and char_length(trim(coalesce(reason, ''))) > 0)
+    (event_type = 'correction' and char_length(trim(coalesce(reason, ''))) between 1 and 1000)
     or (event_type <> 'correction' and reason is null)
   ),
   constraint job_application_history_initial_check check (
