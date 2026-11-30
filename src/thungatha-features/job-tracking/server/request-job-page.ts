@@ -43,7 +43,9 @@ export function requestJobPage(url: URL, addresses: PublicAddress[]) {
           );
         },
       );
-      req.on("timeout", () => req.destroy(new Error("The job advert took too long to respond.")));
+      req.on("timeout", () =>
+        req.destroy(new Error("The job advert took too long to respond.")),
+      );
       req.on("error", reject);
       req.end();
     },
