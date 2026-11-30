@@ -1,7 +1,10 @@
 import type { ApplicationRecord } from "../types/application";
 
 export type ApplicationFormValues = Omit<ApplicationRecord, "id">;
-export type ExtractedJob = Pick<ApplicationFormValues, "company" | "jobTitle" | "url" | "source" | "jobDescription">;
+export type ExtractedJob = Pick<
+  ApplicationFormValues,
+  "company" | "jobTitle" | "url" | "source" | "jobDescription"
+>;
 export type ApplicationFormField = keyof ApplicationFormValues;
 export type UpdateApplicationField = <K extends ApplicationFormField>(
   key: K,
