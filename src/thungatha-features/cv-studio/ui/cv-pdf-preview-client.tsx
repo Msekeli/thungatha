@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CvPdfDocument, type CvPdfContent } from "./cv-pdf-document";
 import { useCvPdfBlob } from "./use-cv-pdf-blob";
 import { useCvPdfPageRendering } from "./use-cv-pdf-page-rendering";
@@ -31,9 +31,6 @@ export function CvPdfPreviewClient({
   const pdfError = generationError ?? renderingError;
   const fileName = `${content.fullName.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "candidate"}-cv.pdf`;
 
-  useEffect(() => {
-    setZoom(100);
-  }, [content, accent]);
 
   function downloadPdf() {
     if (!pdfUrl) return;
