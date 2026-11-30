@@ -39,7 +39,9 @@ export function requestJobPage(url: URL, addresses: PublicAddress[]) {
         response.on("data", (chunk: Buffer) => {
           size += chunk.length;
           if (size > 1_500_000) {
-            req.destroy(new Error("The job advert page is too large to process."));
+            req.destroy(
+                new Error("The job advert page is too large to process."),
+              );
           } else {
             chunks.push(chunk);
           }
