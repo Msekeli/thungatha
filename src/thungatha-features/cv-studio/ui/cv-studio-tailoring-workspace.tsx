@@ -5,6 +5,7 @@ import type { CvPdfContent } from "./cv-pdf-document";
 import type { CvContent } from "./cv-studio-content-types";
 import type { JobContext } from "./cv-studio-types";
 import { CvDraftEditor } from "./cv-draft-editor";
+import { CvStudioTailoringTabs } from "./cv-studio-tailoring-tabs";
 import { CvStudioPreviewPanel } from "./cv-studio-preview-panel";
 
 export function CvStudioTailoringWorkspace({
@@ -26,42 +27,7 @@ export function CvStudioTailoringWorkspace({
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col max-[700px]:flex-none">
-      <nav
-        className="mb-3 grid shrink-0 grid-cols-2 gap-2 rounded-xl bg-panel-2 p-1 lg:hidden"
-        aria-label="CV editor panels"
-        role="tablist"
-      >
-        <button
-          type="button"
-          id="cv-editor-tab-edit"
-          role="tab"
-          aria-selected={mobileTab === "edit"}
-          aria-controls="cv-editor-panel-edit"
-          onClick={() => setMobileTab("edit")}
-          className={
-            mobileTab === "edit"
-              ? "rounded-lg bg-panel px-3 py-2 text-sm font-semibold text-fg shadow-sm"
-              : "rounded-lg px-3 py-2 text-sm text-fg-muted"
-          }
-        >
-          Edit CV
-        </button>
-        <button
-          type="button"
-          id="cv-editor-tab-preview"
-          role="tab"
-          aria-selected={mobileTab === "preview"}
-          aria-controls="cv-editor-panel-preview"
-          onClick={() => setMobileTab("preview")}
-          className={
-            mobileTab === "preview"
-              ? "rounded-lg bg-panel px-3 py-2 text-sm font-semibold text-fg shadow-sm"
-              : "rounded-lg px-3 py-2 text-sm text-fg-muted"
-          }
-        >
-          Preview CV
-        </button>
-      </nav>
+      <CvStudioTailoringTabs mobileTab={mobileTab} setMobileTab={setMobileTab} />
 
       <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 gap-3 overflow-visible lg:h-full lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-3 lg:overflow-hidden">
         <div
