@@ -9,7 +9,6 @@ import {
   ProfileCvStagedUpload,
   type UploadedCv,
 } from "./profile-cv-staged-upload";
-const MAX_SIZE = 5 * 1024 * 1024;
 export function ProfileCvUpload({
   hasCurrentCv = false,
   onExtracted,
