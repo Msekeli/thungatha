@@ -11,7 +11,8 @@ type Props = {
   onClose: () => void;
   onStatusChange: (status: ApplicationStatus) => void;
   onStatusCorrection: (status: ApplicationStatus, reason: string) => void;
-  onNextActionChange: (action: string, date: string) => void;\n  onNotesSave: (notes: string) => void;
+  onNextActionChange: (action: string, date: string) => void;
+  onNotesSave: (notes: string) => void;
 };
 
 export function ApplicationDetailsModal({ application, onClose, onStatusChange, onStatusCorrection, onNextActionChange, onNotesSave }: Props) {
