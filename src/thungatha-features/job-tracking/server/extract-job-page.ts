@@ -1,7 +1,7 @@
 import { parse } from "parse5";
 import { jobDescriptionToText } from "@/lib/text/job-description";
 import { readStructuredJob } from "./read-structured-job";
-import { readPnetJobTitle } from "./read-pnet-job-title";
+import { readPnetJobTitle } from "./pnet-job-title";
 import {
   findNode,
   metaContent,
