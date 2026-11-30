@@ -12,9 +12,10 @@ export function useJobDiscoveryDialogAnchors(
   useEffect(() => {
     if (!showApplicationPrompt || state.applicationPromptAnchorEl?.isConnected)
       return;
-    const anchor = document.querySelector<HTMLElement>(
-      "[data-job-application-trigger]",
-    );
+    if (!state.selectedId) return;
+    const anchor = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-job-application-trigger]"),
+    ).find((element) => element.dataset.jobApplicationTrigger === state.selectedId);
     if (anchor) setApplicationPromptAnchorEl(anchor);
   }, [
     showApplicationPrompt,
