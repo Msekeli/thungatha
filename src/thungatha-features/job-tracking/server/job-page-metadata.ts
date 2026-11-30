@@ -5,13 +5,14 @@ export type JobPageNode = {
   attrs?: { name: string; value: string }[];
   childNodes?: JobPageNode[];
 };
+type JobAddress = { addressLocality?: string; addressRegion?: string };
+type JobLocation = { address?: JobAddress };
+
 export type StructuredJob = {
   title?: string;
   description?: string;
   hiringOrganization?: { name?: string };
-  jobLocation?:
-    | { address?: { addressLocality?: string; addressRegion?: string } }[]
-    | { address?: { addressLocality?: string; addressRegion?: string } };
+  jobLocation?: JobLocation[] | JobLocation;
   identifier?: { value?: string };
 };
 
