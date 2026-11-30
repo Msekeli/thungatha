@@ -1,5 +1,5 @@
 import { requestJobPage } from "./request-job-page";
-import { validatePublicJobUrl } from "./validate-public-job-url";
+import { validatePublicJobUrl } from "./public-job-url";
 
 export async function fetchJobPage(value: string) {
   let target = await validatePublicJobUrl(value);
