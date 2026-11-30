@@ -10,6 +10,8 @@ import {
   Trophy,
   Building2,
   ExternalLink,
+  ArrowUpRight,
+  Layers3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -20,6 +22,17 @@ import { ApplicationStatCard } from "./application-stat-card";
 import { ApplicationList } from "./application-list";
 import { RecordApplicationDialog } from "./record-application-dialog";
 import { applicationStatuses, type ApplicationRecord, type ApplicationStatus } from "../types/application";
+
+const pipelineStages: ApplicationStatus[] = [
+  "Draft",
+  "Submitted",
+  "Under review",
+  "Interview",
+  "Offer",
+  "Accepted",
+  "Rejected",
+  "Withdrawn",
+];
 
 export function JobTrackingDashboard() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -41,14 +54,13 @@ export function JobTrackingDashboard() {
     });
   }, [applications, query, selectedFilter]);
 
-  const activeCount = applications.filter((application) =>
-    ["Submitted", "Under review"].includes(application.status),
-  ).length;
-  const interviewCount = applications.filter(
-    (application) => application.status === "Interview",
-  ).length;
-  const offerCount = applications.filter(
-    (application) => application.status === "Offer",
+  const countFor = (status: ApplicationStatus) =>
+    applications.filter((application) => application.status === status).length;
+  const awaitingResponse = countFor("Submitted") + countFor("Under review");
+  const interviewCount = countFor("Interview");
+  const offerCount = countFor("Offer");
+  const activePipelineCount = applications.filter((application) =>
+    ["Submitted", "Under review", "Interview", "Offer"].includes(application.status),
   ).length;
 
   function updateApplicationStatus(id: string, status: ApplicationStatus) {
@@ -92,13 +104,13 @@ export function JobTrackingDashboard() {
     {
       label: "Total applications",
       value: applications.length,
-      description: "Roles recorded in this session",
+      description: "All roles you have recorded",
       icon: BriefcaseBusiness,
     },
     {
       label: "Awaiting response",
-      value: activeCount,
-      description: "Submitted and under review",
+      value: awaitingResponse,
+      description: "Submitted or under review",
       icon: Send,
     },
     {
@@ -110,36 +122,122 @@ export function JobTrackingDashboard() {
     {
       label: "Offers received",
       value: offerCount,
-      description: "Offers to review",
+      description: "Offers that need your attention",
       icon: Trophy,
     },
   ];
 
   return (
-    <div className="th-job-tracking-page flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col gap-3 overflow-hidden sm:gap-4">
-        <section className="flex shrink-0 justify-end">
-          <Button onClick={() => setDialogOpen(true)}>
+    <div className="th-job-tracking-page flex h-full min-h-0 flex-col overflow-y-auto">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-5 px-1 pb-5 sm:gap-6">
+        <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+              <Layers3 aria-hidden="true" className="size-4" />
+              Application workspace
+            </div>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              Job Tracking
+            </h1>
+            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+              Keep every application, status update and next step in one place.
+            </p>
+          </div>
+          <Button onClick={() => setDialogOpen(true)} className="w-full sm:w-auto">
             <Plus data-icon="inline-start" />
             Record an application
           </Button>
-        </section>
+        </header>
 
-        <section className="grid shrink-0 gap-2 sm:grid-cols-2 xl:grid-cols-4" aria-label="Application overview">
+        <section className="grid shrink-0 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Application overview">
           {stats.map((item) => (
             <ApplicationStatCard key={item.label} {...item} />
           ))}
         </section>
 
-        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 sm:p-4">
-          <div className="mb-2.5 flex shrink-0 items-center justify-between gap-3">
+        <section className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5" aria-labelledby="pipeline-overview-heading">
+          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-card-foreground">Application pipeline</h3>
+              <h2 id="pipeline-overview-heading" className="font-semibold text-card-foreground">
+                Pipeline overview
+              </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                A view of where each application stands.
+                A breakdown of the current stage of your recorded applications.
               </p>
             </div>
-            <CheckCircle2 aria-hidden="true" className="size-5 text-muted-foreground" />
+            <span className="text-xs text-muted-foreground">
+              {activePipelineCount} active {activePipelineCount === 1 ? "application" : "applications"}
+            </span>
+          </div>
+          {applications.length > 0 ? (
+            <>
+              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-muted" aria-label="Application status distribution">
+                {pipelineStages.map((status) => {
+                  const count = countFor(status);
+                  return count > 0 ? (
+                    <div
+                      key={status}
+                      title={`${status}: ${count}`}
+                      className={
+                        status === "Interview" ? "bg-violet-500" :
+                        status === "Offer" || status === "Accepted" ? "bg-emerald-500" :
+                        status === "Rejected" ? "bg-rose-500" :
+                        status === "Withdrawn" ? "bg-muted-foreground/50" :
+                        status === "Under review" ? "bg-amber-500" :
+                        status === "Submitted" ? "bg-sky-500" : "bg-primary/50"
+                      }
+                      style={{ width: `${(count / applications.length) * 100}%` }}
+                    />
+                  ) : null;
+                })}
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 xl:grid-cols-8">
+                {pipelineStages.map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setSelectedFilter(status)}
+                    className="group flex min-w-0 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    aria-label={`Filter by ${status}: ${countFor(status)} applications`}
+                  >
+                    <span className={
+                      "size-2.5 shrink-0 rounded-full " +
+                      (status === "Interview" ? "bg-violet-500" :
+                      status === "Offer" || status === "Accepted" ? "bg-emerald-500" :
+                      status === "Rejected" ? "bg-rose-500" :
+                      status === "Withdrawn" ? "bg-muted-foreground/50" :
+                      status === "Under review" ? "bg-amber-500" :
+                      status === "Submitted" ? "bg-sky-500" : "bg-primary/50")
+                    } />
+                    <span className="min-w-0">
+                      <span className="block truncate text-xs text-muted-foreground group-hover:text-foreground">{status}</span>
+                      <span className="block text-sm font-semibold tabular-nums text-foreground">{countFor(status)}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="rounded-lg border border-dashed border-border bg-muted/20 px-4 py-6 text-center">
+              <p className="text-sm font-medium text-foreground">Your pipeline will appear here</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Record an application to start seeing how your opportunities progress.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-5">
+          <div className="mb-4 flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-semibold text-card-foreground">Your applications</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Search, filter and open an application to review its details and history.
+              </p>
+            </div>
+            <span className="text-xs text-muted-foreground">
+              Showing {filteredApplications.length} of {applications.length}
+            </span>
           </div>
           <div className="shrink-0">
             <ApplicationFilters
@@ -149,7 +247,7 @@ export function JobTrackingDashboard() {
               onQueryChange={setQuery}
             />
           </div>
-          <div className="mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
+          <div className="mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
             {applications.length === 0 ? (
               <ApplicationEmptyState onRecord={() => setDialogOpen(true)} />
             ) : filteredApplications.length === 0 ? (
@@ -178,8 +276,8 @@ export function JobTrackingDashboard() {
             )}
           </div>
         </section>
-        <p className="shrink-0 text-center text-xs text-muted-foreground">
-          Preview only — records are cleared when this page session ends.
+        <p className="text-center text-xs text-muted-foreground">
+          Preview only — records are currently held in page memory and are cleared when the page session ends.
         </p>
       </div>
 
@@ -196,7 +294,7 @@ export function JobTrackingDashboard() {
           onClose={() => setSelectedApplication(null)}
         >
           <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Building2 aria-hidden="true" className="size-4" />
                 {selectedApplication.company}
@@ -214,7 +312,7 @@ export function JobTrackingDashboard() {
                 </NativeSelect>
               </div>
             </div>
-            <dl className="grid gap-4 rounded-lg border border-border p-4 sm:grid-cols-2">
+            <dl className="grid gap-4 rounded-lg border border-border bg-muted/20 p-4 sm:grid-cols-2">
               <div>
                 <dt className="text-xs text-muted-foreground">Application date</dt>
                 <dd className="mt-1 text-sm font-medium text-foreground">
@@ -237,6 +335,7 @@ export function JobTrackingDashboard() {
               >
                 Open application link
                 <ExternalLink aria-hidden="true" className="size-4" />
+                <ArrowUpRight aria-hidden="true" className="size-3" />
               </a>
             )}
             {(selectedApplication.status === "Rejected" || selectedApplication.status === "Withdrawn") && (
