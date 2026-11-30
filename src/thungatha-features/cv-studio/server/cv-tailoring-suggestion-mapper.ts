@@ -6,21 +6,8 @@ import {
   type TailoringEvidenceMap,
 } from "./cv-tailoring-evidence-map";
 
-export type TailoringSuggestionInput = {
-  targetPath: string;
-  originalText: string | null;
-  proposedText: string;
-  reason: string;
-  profileEvidenceRefs: string[];
-  requirementIds: string[];
-  jobEvidenceRefs: string[];
-};
-
-export type TailoringRequirement = {
-  id: string;
-  statement: string;
-  sourceEvidenceRefs?: string[];
-};
+export type { TailoringSuggestionInput, TailoringRequirement } from "./cv-tailoring-suggestion-types";
+import type { TailoringSuggestionInput, TailoringRequirement } from "./cv-tailoring-suggestion-types";
 
 export { createTailoringEvidenceMap };
 
