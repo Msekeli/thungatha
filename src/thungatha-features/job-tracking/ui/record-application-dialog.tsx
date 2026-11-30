@@ -4,10 +4,10 @@ import { ClipboardPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import type { ApplicationRecord } from "../types/application";
-import { RecordApplicationCoreFields } from "./record-application-core-fields";
-import { RecordApplicationExtraFields } from "./record-application-extra-fields";
-import { RecordApplicationUrlField } from "./record-application-url-field";
-import { useRecordApplicationForm } from "./use-record-application-form";
+import { RecordApplicationCoreFields } from "./application-core-fields";
+import { RecordApplicationExtraFields } from "./application-extra-fields";
+import { RecordApplicationUrlField } from "./application-url-field";
+import { useRecordApplicationForm } from "./application-form-state";
 
 type Props = {
   open: boolean;
