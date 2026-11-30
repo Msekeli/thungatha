@@ -1,16 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  jobUnderstandingSchema,
-  matchAssessmentInputSchema,
-} from "@/thungatha-features/job-discovery/server/job-ai-schemas";
-import {
-  AssessmentUnavailableError,
-  MATCH_CLASSIFICATION_POLICY_VERSION,
-  validateAndClassifyAssessment,
-} from "@/thungatha-features/job-discovery/server/job-ai-classification";
-
+import { jobUnderstandingSchema, matchAssessmentInputSchema } from "@/thungatha-features/job-discovery/server/job-ai-schemas";
+import { validateAndClassifyAssessment } from "@/thungatha-features/job-discovery/server/job-ai-classification";
 import { input, jobRefs, profileRefs, understanding } from "./job-ai-classification-fixtures";
-
 describe("AI assessment classification policy", () => {
   it("rejects a reference outside the supplied evidence", () => {
       const parsed = matchAssessmentInputSchema.parse(input);
