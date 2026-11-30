@@ -1,5 +1,3 @@
-// Run: node scripts/generate-tokens.mjs
-// Single source of truth for colour: src/theme/tokens.json.
 // Writes src/styles/tokens.css. Never edit that file by hand.
 import { writeFileSync } from "node:fs";
 import { loadTokenPairs } from "./token-source.mjs";
