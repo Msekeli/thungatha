@@ -17,6 +17,8 @@ export type ApplicationStatusHistoryEntry = {
   toStatus: ApplicationStatus;
   changedAt: string;
   actor: "user";
+  eventType?: "transition" | "correction";
+  reason?: string;
 };
 
 export type ApplicationRecord = {
