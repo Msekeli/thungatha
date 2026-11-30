@@ -23,7 +23,7 @@ export function applyJobStateLocally({
   setFeed: SetValue<Feed | null>;
   setDetail: SetValue<Job | null>;
   setSelectedId: SetValue<string | null>;
-  setUndoAction: SetValue<UndoAction | null>;
+  setUndoAction: (value: UndoAction | null) => void;
 }) {
 setFeed((current) => {
   if (!current) return current;
