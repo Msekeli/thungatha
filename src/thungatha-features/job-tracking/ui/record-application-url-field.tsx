@@ -43,6 +43,12 @@ export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
             type="url"
             value={url}
             onChange={(event) => setUrl(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                if (url.trim() && !loading) void extract();
+              }
+            }}
             placeholder="https://..."
             className="pl-9"
           />
