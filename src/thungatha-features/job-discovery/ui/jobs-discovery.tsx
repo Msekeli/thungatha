@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { JobsDiscoveryCore } from "./jobs-discovery-core";
+import { ClerkJobsDiscovery, JobsDiscoveryCore } from "./jobs-discovery-core";
 
 export default function JobsDiscovery({
   configured,
@@ -12,9 +12,20 @@ export default function JobsDiscovery({
   showProfileSetupPrompt?: boolean;
   workspaceLeadingColumn?: ReactNode;
 }) {
+  if (configured) {
+    return (
+      <ClerkJobsDiscovery
+        showProfileSetupPrompt={showProfileSetupPrompt}
+        workspaceLeadingColumn={workspaceLeadingColumn}
+      />
+    );
+  }
   return (
     <JobsDiscoveryCore
-      configured={configured}
+      configured={false}
+      isSignedIn={false}
+      userId={null}
+      authReady
       showProfileSetupPrompt={showProfileSetupPrompt}
       workspaceLeadingColumn={workspaceLeadingColumn}
     />
