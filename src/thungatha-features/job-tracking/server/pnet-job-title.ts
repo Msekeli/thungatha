@@ -1,7 +1,7 @@
 export function readPnetJobTitle(host: string, title: string) {
   if (!host.includes("pnet")) return null;
   const match =
-    /^([\\s\\S]*?)\\s*-\\s*Job with\\s+([\\s\\S]+?)\\s+in\\s+([\\s\\S]+)$/i.exec(
+    /^([\s\S]*?)\s*-\s*Job with\s+([\s\S]+?)\s+in\s+([\s\S]+)$/i.exec(
       title,
     );
   if (!match) return null;
