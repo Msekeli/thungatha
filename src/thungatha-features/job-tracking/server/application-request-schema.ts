@@ -20,6 +20,9 @@ export const createApplicationSchema = z.object({
   if (value.sourceKind === "discovery" && !value.discoveryJobId) {
     context.addIssue({ code: "custom", path: ["discoveryJobId"], message: "Discovery applications require a job reference." });
   }
+  if (value.sourceKind === "external" && value.discoveryJobId) {
+    context.addIssue({ code: "custom", path: ["discoveryJobId"], message: "External applications cannot reference a Discovery job." });
+  }
   if (Boolean(value.cvVersionId) !== Boolean(value.cvVersionNumber)) {
     context.addIssue({ code: "custom", path: ["cvVersionId"], message: "CV version ID and number must be supplied together." });
   }
