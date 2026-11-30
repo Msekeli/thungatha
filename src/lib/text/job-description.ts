@@ -8,14 +8,49 @@ type HtmlNode = {
 };
 
 const BLOCK_TAGS = new Set([
-  "address", "article", "blockquote", "dd", "div", "dl", "dt", "fieldset",
-  "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5",
-  "h6", "header", "hr", "li", "main", "ol", "p", "pre", "section", "table",
-  "tbody", "td", "tfoot", "th", "thead", "tr", "ul",
+  "address",
+  "article",
+  "blockquote",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "fieldset",
+  "figcaption",
+  "figure",
+  "footer",
+  "form",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "hr",
+  "li",
+  "main",
+  "ol",
+  "p",
+  "pre",
+  "section",
+  "table",
+  "tbody",
+  "td",
+  "tfoot",
+  "th",
+  "thead",
+  "tr",
+  "ul",
 ]);
 const IGNORED_TAGS = new Set(["script", "style", "template", "noscript"]);
 const ENTITIES: Record<string, string> = {
-  amp: "&", apos: "'", gt: ">", lt: "<", nbsp: " ", quot: '"',
+  amp: "&",
+  apos: "'",
+  gt: ">",
+  lt: "<",
+  nbsp: " ",
+  quot: '"',
 };
 
 function decodeExtraEntities(value: string) {
@@ -24,9 +59,18 @@ function decodeExtraEntities(value: string) {
     (match, reference: string) => {
       if (reference[0] !== "#") return ENTITIES[reference.toLowerCase()] ?? match;
       const hexadecimal = reference[1]?.toLowerCase() === "x";
-      const codePoint = Number.parseInt(reference.slice(hexadecimal ? 2 : 1), hexadecimal ? 16 : 10);
-      if (!Number.isFinite(codePoint) || codePoint <= 0 || codePoint > 0x10ffff ||
-        (codePoint >= 0xd800 && codePoint <= 0xdfff)) return "\uFFFD";
+      const codePoint = Number.parseInt(
+        reference.slice(hexadecimal ? 2 : 1),
+        hexadecimal ? 16 : 10,
+      );
+      if (
+        !Number.isFinite(codePoint) ||
+        codePoint <= 0 ||
+        codePoint > 0x10ffff ||
+        (codePoint >= 0xd800 && codePoint <= 0xdfff)
+      ) {
+        return "\uFFFD";
+      }
       return String.fromCodePoint(codePoint);
     },
   );
