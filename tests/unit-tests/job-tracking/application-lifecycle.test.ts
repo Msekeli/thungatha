@@ -4,7 +4,7 @@ import {
   allowedApplicationTransitions,
   applyApplicationStatusChange,
   correctApplicationStatus,
-} from "@/thungatha-features/job-tracking/server/application-lifecycle";
+} from "@/thungatha-features/job-tracking/domain/application-lifecycle";
 
 const record = (status: ApplicationRecord["status"]): ApplicationRecord => ({
   id: "app-1", company: "Acme", jobTitle: "Engineer",
