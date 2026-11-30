@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { ClipboardPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
-import type { ApplicationRecord } from "../types/application";
 import { RecordApplicationCoreFields } from "./record-application-core-fields";
 import { RecordApplicationExtraFields } from "./record-application-extra-fields";
 import { RecordApplicationUrlField } from "./record-application-url-field";
@@ -12,21 +11,14 @@ import {
   initialApplicationValues,
   type ApplicationFormValues,
   type ExtractedJob,
+  applicationDateToday,
 } from "./record-application-form";
+import { submitRecordedApplication } from "./submit-recorded-application";
 
 type Props = {
   open: boolean;
   onClose: () => void;
   onCreate: (application: Omit<ApplicationRecord, "id">) => Promise<void>;
-};
-
-const today = () => {
-  const date = new Date();
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
 };
 
 export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
@@ -43,14 +35,14 @@ export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
   }
 
   function applyExtraction(job: ExtractedJob) {
-    setValues((current) => ({ ...current, ...job, applicationDate: today(), status: "Draft" }));
+    setValues((current) => ({ ...current, ...job, applicationDate: applicationDateToday(), status: "Draft" }));
     setShowFields(true);
   }
 
   function enterManually() {
     setValues((current) => ({
       ...current,
-      applicationDate: current.applicationDate || today(),
+      applicationDate: current.applicationDate || applicationDateToday(),
     }));
     setShowFields(true);
   }
@@ -59,22 +51,7 @@ export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
     event.preventDefault();
     setError("");
     try {
-      await onCreate({
-        ...values,
-        company: values.company.trim(),
-        jobTitle: values.jobTitle.trim(),
-        url: values.url.trim(),
-        notes: values.notes.trim(),
-        statusHistory: [
-          {
-            id: crypto.randomUUID(),
-            fromStatus: null,
-            toStatus: values.status,
-            changedAt: new Date().toISOString(),
-            actor: "user",
-          },
-        ],
-      });
+      await submitRecordedApplication(values, onCreate);
       setValues(initialApplicationValues);
       setShowFields(false);
       onClose();
