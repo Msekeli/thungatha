@@ -19,7 +19,9 @@ export function JobTrackingDashboard() {
       <div className="mx-auto flex h-full min-h-0 w-full max-w-[1440px] flex-1 flex-col gap-3 px-1 pb-3">
         <JobTrackingHeader activeTab={activeTab} setActiveTab={setActiveTab}
           applicationCount={tracking.applications.length} onRecord={() => setDialogOpen(true)} />
-        {tracking.loading && <p className="px-3 py-2 text-sm text-muted-foreground">Loading your applications…</p>}\n        {tracking.error && <p role="alert" className="px-3 py-2 text-sm text-destructive">{tracking.error}</p>}\n        {activeTab === "overview" && (
+        {tracking.loading && <p className="px-3 py-2 text-sm text-muted-foreground">Loading your applications…</p>}
+        {tracking.error && <p role="alert" className="px-3 py-2 text-sm text-destructive">{tracking.error}</p>}
+        {activeTab === "overview" && (
           <ApplicationOverview
             applications={tracking.applications}
             countFor={tracking.countFor}
