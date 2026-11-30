@@ -133,7 +133,7 @@ export function CvStudioMasterReadyView({
           className="flex min-h-[280px] flex-1 flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-panel p-6 text-center text-fg"
           aria-live="polite"
         >
-          {workflowBusy ? (
+          {!workflowError ? (
             <>
               <LoaderCircle className="size-7 animate-spin text-accent" aria-hidden="true" />
               <h2 className="text-lg font-semibold">Loading selected job</h2>
