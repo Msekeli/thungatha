@@ -33,7 +33,7 @@ export function JobTrackingDashboard() {
           countFor={tracking.countFor} onFilter={(status) => { tracking.setSelectedFilter(status); setActiveTab("applications"); }}
           onOpen={tracking.setSelectedApplication} />}
         {activeTab === "applications" && <ApplicationsPanel applications={tracking.applications}
-          filtered={tracking.filteredApplications}
+          filtered={tracking.filteredApplications} selectedFilter={tracking.selectedFilter}
           onFilter={tracking.setSelectedFilter} query={tracking.query} onQuery={tracking.setQuery}
           onOpen={tracking.setSelectedApplication} onRecord={() => setDialogOpen(true)} />}
         <p className="shrink-0 pt-1 text-right text-[11px] text-muted-foreground">Preview only · Records reset when this page session ends.</p>
