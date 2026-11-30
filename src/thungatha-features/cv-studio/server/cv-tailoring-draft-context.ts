@@ -5,6 +5,7 @@ import { resolveProfileIdentity } from "@/thungatha-features/user-profile/server
 import { cvContentSchema, type CvContent } from "./cv-studio-schema";
 import { resolveCvJobContext } from "./job-context-service";
 import type { CvTailoringRequest } from "./cv-tailoring-request-schema";
+import { isCvDraftJobContextCurrent } from "./cv-tailoring-draft-job-check";
 import {
   readCvTailoringDraft,
   readCvTailoringMaster,
@@ -54,21 +55,7 @@ export async function prepareCvTailoringDraft(
   }
 
   const job = await resolveCvJobContext(identity.getToken, input.job);
-  const snapshot = draft.source_job_snapshot as {
-    title?: string;
-    company?: string | null;
-    location?: string | null;
-    descriptionFingerprint?: string;
-    jobId?: string | null;
-  } | null;
-  const jobMismatch =
-    snapshot?.descriptionFingerprint !== job.descriptionFingerprint ||
-    snapshot.title !== job.title ||
-    snapshot.company !== job.company ||
-    snapshot.location !== job.location ||
-    (job.jobId && draft.source_job_id !== job.jobId) ||
-    (snapshot?.jobId && snapshot.jobId !== job.jobId);
-  if (jobMismatch) {
+  if (!isCvDraftJobContextCurrent(draft, job)) {
     return {
       response: apiError("The job context does not match this CV draft.", 409),
     };
