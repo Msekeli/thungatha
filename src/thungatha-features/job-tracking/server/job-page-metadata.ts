@@ -5,8 +5,13 @@ export type JobPageNode = {
   attrs?: { name: string; value: string }[];
   childNodes?: JobPageNode[];
 };
-type JobAddress = { addressLocality?: string; addressRegion?: string };
-type JobLocation = { address?: JobAddress };
+type JobAddress = {
+  addressLocality?: string;
+  addressRegion?: string;
+};
+type JobLocation = {
+  address?: JobAddress;
+};
 
 export type StructuredJob = {
   title?: string;
@@ -17,7 +22,14 @@ export type StructuredJob = {
 };
 
 const BLOCK_TAGS = new Set([
-  "article", "div", "li", "main", "ol", "p", "section", "ul",
+  "article",
+  "div",
+  "li",
+  "main",
+  "ol",
+  "p",
+  "section",
+  "ul",
 ]);
 
 export function nodeText(node: JobPageNode): string {
