@@ -35,7 +35,11 @@ export function extractJobPage(html: string, sourceUrl: string) {
   collect(root);
   for (const script of scripts) { try { structured ??= jobPosting(JSON.parse(text(script))); } catch { /* Ignore malformed page metadata. */ } }
   const title = structured?.title || meta(root, "og:title") || text(find(root, (n) => n.tagName === "title") ?? { nodeName: "" });
-  const description = structured?.description || meta(root, "og:description") || meta(root, "description") || "";
+  const descriptionNode = find(root, (node) => node.tagName === "article" || node.tagName === "main" ||
+    (node.tagName === "div" && node.attrs?.some((attribute) =>
+      attribute.name === "class" && /job-description|description-content/i.test(attribute.value))));
+  const description = structured?.description || meta(root, "og:description") ||
+    meta(root, "description") || (descriptionNode ? text(descriptionNode) : "");
   const location = structured?.jobLocation?.[0]?.address;
   const host = new URL(sourceUrl).hostname.replace(/^www\./, "");
   return {
