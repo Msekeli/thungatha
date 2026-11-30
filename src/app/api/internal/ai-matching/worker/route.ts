@@ -66,4 +66,8 @@ export async function POST(request: Request) {
  * The worker remains safe for overlapping invocations because the database
  * claim function owns task locking.
  */
-export { handleCronWorker as GET } from "./worker-cron";
+import { handleCronWorker } from "./worker-cron";
+
+export async function GET(request: Request) {
+  return handleCronWorker(request);
+}
