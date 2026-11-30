@@ -2,6 +2,10 @@
 
 import { useMemo, useState } from "react";
 import type { ApplicationRecord, ApplicationStatus } from "../types/application";
+import {
+  applyApplicationStatusChange,
+  correctApplicationStatus,
+} from "../server/application-lifecycle";
 
 export function useJobTracking() {
   const [applications, setApplications] = useState<ApplicationRecord[]>([]);
@@ -18,22 +22,21 @@ export function useJobTracking() {
     });
   }, [applications, query, selectedFilter]);
 
-  function updateRecord(id: string, transform: (item: ApplicationRecord) => ApplicationRecord) {
-    setApplications((items) => items.map((item) => item.id === id ? transform(item) : item));
-    setSelectedApplication((item) => item?.id === id ? transform(item) : item);
+  function updateRecord(id: string, transform: (item: ApplicationRecord) => ApplicationRecord | null) {
+    setApplications((items) => items.map((item) => item.id === id ? transform(item) ?? item : item));
+    setSelectedApplication((item) => item?.id === id ? transform(item) ?? item : item);
   }
 
   function updateStatus(id: string, status: ApplicationStatus) {
     const changedAt = new Date().toISOString();
     const historyId = crypto.randomUUID();
-    updateRecord(id, (item) => item.status === status ? item : {
-      ...item, status,
-      jobDescription: status === "Rejected" || status === "Withdrawn" ? "" : item.jobDescription,
-      statusHistory: [...item.statusHistory, {
-        id: historyId, fromStatus: item.status, toStatus: status,
-        changedAt, actor: "user",
-      }],
-    });
+    updateRecord(id, (item) => applyApplicationStatusChange(item, status, changedAt, historyId));
+  }
+
+  function correctStatus(id: string, status: ApplicationStatus, reason: string) {
+    const changedAt = new Date().toISOString();
+    const historyId = crypto.randomUUID();
+    updateRecord(id, (item) => correctApplicationStatus(item, status, reason, changedAt, historyId));
   }
 
   function addApplication(application: Omit<ApplicationRecord, "id">) {
@@ -51,6 +54,6 @@ export function useJobTracking() {
   return {
     applications, selectedApplication, setSelectedApplication, selectedFilter,
     setSelectedFilter, query, setQuery, filteredApplications, updateStatus,
-    addApplication, updateNextAction, countFor,
+    correctStatus, addApplication, updateNextAction, countFor,
   };
 }
