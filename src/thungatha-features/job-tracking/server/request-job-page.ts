@@ -15,7 +15,7 @@ export function requestJobPage(url: URL, addresses: PublicAddress[]) {
       url,
       {
         method: "GET",
-        timeout: 10000,
+        timeout: 20000,
         headers: {
           Accept: "text/html,application/xhtml+xml",
           "User-Agent": "ThungathaJobCapture/1.0",
