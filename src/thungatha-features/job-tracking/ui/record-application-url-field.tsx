@@ -21,7 +21,8 @@ export function RecordApplicationUrlField({
     try {
       onExtracted(await requestJobExtraction(url));
     } catch (caught) {
-      const message = caught instanceof Error ? caught.message : "Extraction failed.";
+      const message =
+        caught instanceof Error ? caught.message : "Extraction failed.";
       setError(message);
     } finally {
       setLoading(false);
@@ -35,7 +36,9 @@ export function RecordApplicationUrlField({
       </label>
       <div className="flex gap-2">
         <div className="relative min-w-0 flex-1">
-          <Link2 className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Link2
+            className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             id="job-advert-url"
             type="url"
@@ -56,7 +59,11 @@ export function RecordApplicationUrlField({
           disabled={!url.trim() || loading}
           onClick={() => void extract()}
         >
-          {loading ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
+          {loading ? (
+            <LoaderCircle className="animate-spin" />
+          ) : (
+            <Sparkles />
+          )}
           {loading ? "Reading…" : "Extract"}
         </Button>
       </div>
