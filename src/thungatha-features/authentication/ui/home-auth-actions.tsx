@@ -1,7 +1,7 @@
 "use client";
 
 import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { HomeAuthFallbackActions } from "./home-auth-fallback-actions";
 import { SignOutControl } from "@/thungatha-features/authentication/ui/sign-out-control";
 
