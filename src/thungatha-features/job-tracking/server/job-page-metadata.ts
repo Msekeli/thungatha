@@ -68,20 +68,3 @@ export function metaContent(root: JobPageNode, key: string) {
   return node?.attrs?.find((attribute) => attribute.name === "content")?.value;
 }
 
-export function findJobPosting(value: unknown): StructuredJob | undefined {
-  if (!value || typeof value !== "object") return;
-  const item = value as Record<string, unknown>;
-  const types = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
-  if (types.includes("JobPosting")) return item as StructuredJob;
-  if (Array.isArray(item["@graph"])) {
-    for (const entry of item["@graph"]) {
-      const result = findJobPosting(entry);
-      if (result) return result;
-    }
-  }
-}
-
-export function jobLocationAddress(location: StructuredJob["jobLocation"]) {
-  const value = Array.isArray(location) ? location[0] : location;
-  return value?.address;
-}
