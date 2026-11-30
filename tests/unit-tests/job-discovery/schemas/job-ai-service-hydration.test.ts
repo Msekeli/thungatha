@@ -1,10 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { attachCanonicalRequirements } from "@/thungatha-features/job-discovery/server/job-ai-service";
-import { context } from "./job-ai-service-fixtures";
-
-vi.mock("@/lib/ai/provider-router", () => ({
-  completeAiTask: vi.fn(),
-}));
 
 describe("canonical requirement hydration", () => {
   it("attaches exact extracted wording and importance without asking the model to generate them", () => {
