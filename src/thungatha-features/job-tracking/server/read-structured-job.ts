@@ -1,4 +1,8 @@
-import { findJobPosting, nodeText, type JobPageNode } from "./job-page-metadata";
+import {
+  findJobPosting,
+  nodeText,
+  type JobPageNode,
+} from "./job-page-metadata";
 
 export function readStructuredJob(root: JobPageNode) {
   const scripts: JobPageNode[] = [];
@@ -8,7 +12,9 @@ export function readStructuredJob(root: JobPageNode) {
       node.attrs?.some(
         (attribute) => attribute.name === "type" && attribute.value.includes("ld+json"),
       )
-    ) scripts.push(node);
+    ) {
+      scripts.push(node);
+    }
     for (const child of node.childNodes ?? []) collect(child);
   };
   collect(root);
