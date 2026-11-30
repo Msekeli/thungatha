@@ -1,33 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { Link2, LoaderCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { requestJobExtraction } from "./request-job-extraction";
 import type { RecordApplicationUrlFieldProps } from "./record-application-form";
+import { useJobAdvertExtraction } from "./use-job-advert-extraction";
 
 export function RecordApplicationUrlField({
   onExtracted,
   onManual,
 }: RecordApplicationUrlFieldProps) {
-  const [url, setUrl] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function extract() {
-    setLoading(true);
-    setError("");
-    try {
-      onExtracted(await requestJobExtraction(url));
-    } catch (caught) {
-      const message =
-        caught instanceof Error ? caught.message : "Extraction failed.";
-      setError(message);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const { url, setUrl, error, loading, extract } = useJobAdvertExtraction(onExtracted);
 
   return (
     <div className="space-y-2">
