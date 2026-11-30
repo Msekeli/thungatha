@@ -68,7 +68,7 @@ export function useJobTracking() {
     await refresh();
   }
 
-  async function updateNextAction() {
+  async function updateNextAction(_id: string, _action: string, _date: string) {
     setError("Next-action persistence is not available yet.");
   }
 
