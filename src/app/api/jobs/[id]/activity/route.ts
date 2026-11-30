@@ -11,6 +11,7 @@ import {
   recordUserJobActivity,
 } from "@/thungatha-features/job-discovery/server/job-activity-repository";
 import { createApplication } from "@/thungatha-features/job-tracking/server/application-repository";
+import { jobDescriptionToText } from "@/lib/text/job-description";
 
 const idSchema = z.string().uuid();
 const bodySchema = z
@@ -98,7 +99,7 @@ export async function POST(
           notes: "",
           // Keep an immutable copy so Job Tracking remains useful if the
           // shared listing later expires or is removed.
-          jobDescriptionSnapshot: job.description ?? "",
+          jobDescriptionSnapshot: jobDescriptionToText(job.description ?? ""),
         });
       }
     }
