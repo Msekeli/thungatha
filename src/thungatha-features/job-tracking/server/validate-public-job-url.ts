@@ -41,7 +41,10 @@ export async function validatePublicJobUrl(value: string) {
   const addresses: PublicAddress[] = isIP(url.hostname)
     ? [{ address: url.hostname, family: isIP(url.hostname) }]
     : await lookup(url.hostname, { all: true, verbatim: true });
-  if (!addresses.length || addresses.some(({ address }) => !isPublicAddress(address))) {
+  if (
+    !addresses.length ||
+    addresses.some(({ address }) => !isPublicAddress(address))
+  ) {
     throw new Error("That website address is not publicly accessible.");
   }
   return { url, addresses };
