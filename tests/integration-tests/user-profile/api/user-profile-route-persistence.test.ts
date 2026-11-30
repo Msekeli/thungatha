@@ -30,7 +30,7 @@ const patchReq = (body: unknown) =>
     body: JSON.stringify(body),
   });
 
-describe("profile API persistence and validation", (, () => {
+describe("profile API persistence and validation", () => {
   it("rejects client-supplied user ID", async () => {
       identity.mockResolvedValue({ userId: "u1", getToken: vi.fn() });
       const res = await PATCH(patchReq({ displayName: "A", userId: "u_other" }));
