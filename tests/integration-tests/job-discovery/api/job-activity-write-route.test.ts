@@ -134,7 +134,7 @@ describe("POST /api/jobs/[id]/activity", () => {
       p_source_url: scoutVacancyRecord.application_url,
       p_discovery_job_id: scoutVacancyRecord.id,
       p_status: "Submitted",
-      p_job_description_snapshot: "Role\\nBuild software applications with the team.",
+      p_job_description_snapshot: "Role\nBuild software applications with the team.",
     }));
     expect(payload.applicationId).toBe("123e4567-e89b-42d3-a456-426614174099");
     expect(payload.activity.applied_at).toBe(savedActivity.applied_at);
