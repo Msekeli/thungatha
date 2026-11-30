@@ -2,7 +2,7 @@ import { parse } from "parse5";
 import { jobDescriptionToText } from "@/lib/text/job-description";
 
 type Node = { nodeName: string; tagName?: string; value?: string; attrs?: { name: string; value: string }[]; childNodes?: Node[] };
-type JobData = { title?: string; description?: string; hiringOrganization?: { name?: string }; jobLocation?: { address?: { addressLocality?: string; addressRegion?: string } }[]; identifier?: { value?: string } };
+type JobData = { title?: string; description?: string; hiringOrganization?: { name?: string }; jobLocation?: { address?: { addressLocality?: string; addressRegion?: string } }[] | { address?: { addressLocality?: string; addressRegion?: string } }; identifier?: { value?: string } };
 
 function text(node: Node): string {
   return node.nodeName === "#text" ? node.value ?? "" : (node.childNodes ?? []).map(text).join(" ");
@@ -40,7 +40,8 @@ export function extractJobPage(html: string, sourceUrl: string) {
       attribute.name === "class" && /job-description|description-content/i.test(attribute.value))));
   const description = structured?.description || meta(root, "og:description") ||
     meta(root, "description") || (descriptionNode ? text(descriptionNode) : "");
-  const location = structured?.jobLocation?.[0]?.address;
+  const locationValue = Array.isArray(structured?.jobLocation) ? structured.jobLocation[0] : structured?.jobLocation;
+  const location = locationValue?.address;
   const host = new URL(sourceUrl).hostname.replace(/^www\./, "");
   return {
     title: jobDescriptionToText(title).replace(/\s*[|–-]\s*(PNet|Careers|Jobs).*$/i, "").slice(0, 200),
