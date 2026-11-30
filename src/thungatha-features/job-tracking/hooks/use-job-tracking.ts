@@ -83,6 +83,6 @@ export function useJobTracking() {
   return {
     applications, selectedApplication, setSelectedApplication, selectedFilter,
     setSelectedFilter, query, setQuery, filteredApplications, updateStatus,
-    correctStatus, addApplication, updateNextAction, countFor, loading, error,
+    correctStatus, addApplication, updateNextAction, updateNotes, countFor, loading, error,
   };
 }
