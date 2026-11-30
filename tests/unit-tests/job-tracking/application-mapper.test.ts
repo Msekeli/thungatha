@@ -10,7 +10,7 @@ describe("persisted application mapper", () => {
       job_description_snapshot: "<h2>Role</h2><p>Ozow&amp;#x27;s team builds <strong>integrations</strong>.</p><ul><li>Support merchants</li></ul>",
       next_action: null, next_action_date: null,
     }], []);
-    expect(record.jobDescription).toBe("Role\\nOzow's team builds integrations.\\n• Support merchants");
+    expect(record.jobDescription).toBe("Role\nOzow's team builds integrations.\n• Support merchants");
   });
 
   it("maps database status history without losing correction reasons", () => {
