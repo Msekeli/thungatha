@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { FileText } from "lucide-react";
 import type { ExtractedCvFields } from "./profile-cv-extraction";
 import { ProfileCvDropzone } from "./profile-cv-dropzone";
+import { getProfileCvFileError } from "./profile-cv-file-validation";
 import {
   ProfileCvStagedUpload,
   type UploadedCv,
@@ -28,19 +29,10 @@ export function ProfileCvUpload({
       setFile(null);
       return;
     }
-    if (!/\.pdf$/i.test(next.name)) {
+    const validationError = getProfileCvFileError(next);
+    if (validationError) {
       setFile(null);
-      setError("Choose a PDF file.");
-      return;
-    }
-    if (!next.size) {
-      setFile(null);
-      setError("This file is empty.");
-      return;
-    }
-    if (next.size > MAX_SIZE) {
-      setFile(null);
-      setError("CV files must be 5 MB or smaller.");
+      setError(validationError);
       return;
     }
     setFile(next);
