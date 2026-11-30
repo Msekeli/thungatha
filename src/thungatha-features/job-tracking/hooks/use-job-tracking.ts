@@ -22,7 +22,8 @@ export function useJobTracking() {
   }, []);
 
   useEffect(() => {
-    refresh().catch(() => setError("Your application records could not be loaded."))
+    void Promise.resolve().then(refresh)
+      .catch(() => setError("Your application records could not be loaded."))
       .finally(() => setLoading(false));
   }, [refresh]);
 
@@ -69,6 +70,9 @@ export function useJobTracking() {
   }
 
   async function updateNextAction(_id: string, _action: string, _date: string) {
+    void _id;
+    void _action;
+    void _date;
     setError("Next-action persistence is not available yet.");
   }
 
