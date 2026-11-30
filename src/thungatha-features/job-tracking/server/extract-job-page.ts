@@ -4,12 +4,12 @@ import { readStructuredJob } from "./read-structured-job";
 import { readPnetJobTitle } from "./read-pnet-job-title";
 import {
   findNode,
-  jobLocationAddress,
   metaContent,
   nodeText,
   type JobPageNode,
   type StructuredJob,
 } from "./job-page-metadata";
+import { jobLocationAddress } from "./job-location-address";
 
 export function extractJobPage(html: string, sourceUrl: string) {
   const root = parse(html) as unknown as JobPageNode;
