@@ -3,20 +3,20 @@ import { validatePublicJobUrl } from "@/thungatha-features/job-tracking/server/v
 
 describe("public job advert URL validation", () => {
   it("rejects non-HTTPS URLs", async () => {
-    await expect(validatePublicJobUrl("http://example.com/job")).rejects.toThrow(
-      "Use a public HTTPS job advert URL.",
-    );
+    await expect(
+      validatePublicJobUrl("http://example.com/job"),
+    ).rejects.toThrow("Use a public HTTPS job advert URL.");
   });
 
   it("rejects localhost before attempting DNS resolution", async () => {
-    await expect(validatePublicJobUrl("https://localhost/job")).rejects.toThrow(
-      "Use a public HTTPS job advert URL.",
-    );
+    await expect(
+      validatePublicJobUrl("https://localhost/job"),
+    ).rejects.toThrow("Use a public HTTPS job advert URL.");
   });
 
   it("rejects non-standard ports", async () => {
-    await expect(validatePublicJobUrl("https://example.com:8443/job")).rejects.toThrow(
-      "Use a public HTTPS job advert URL.",
-    );
+    await expect(
+      validatePublicJobUrl("https://example.com:8443/job"),
+    ).rejects.toThrow("Use a public HTTPS job advert URL.");
   });
 });
