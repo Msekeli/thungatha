@@ -1,6 +1,6 @@
 import type { UserProfileDto } from "@/thungatha-features/user-profile/server/user-profile-schema";
 
-const profile = (overrides: Partial<UserProfileDto> = {}): UserProfileDto => ({
+export const profile = (overrides: Partial<UserProfileDto> = {}): UserProfileDto => ({
   displayName: "Candidate",
   nextRole: "Software Developer",
   personalDetails: {
