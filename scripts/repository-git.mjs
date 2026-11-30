@@ -19,10 +19,14 @@ export function fileAt(ref, filePath) {
   }
 }
 
-export function treeDirectories(ref) {
-  const files = git(["ls-tree", "-r", "--name-only", ref])
+export function treeFiles(ref) {
+  return git(["ls-tree", "-r", "--name-only", ref])
     .split("\n")
     .filter(Boolean);
+}
+
+export function treeDirectories(ref) {
+  const files = treeFiles(ref);
   const result = new Set();
   for (const file of files) {
     const parts = file.split("/");
