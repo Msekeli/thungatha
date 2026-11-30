@@ -13,27 +13,14 @@ describe("source file size policy", () => {
     const eighty = Array(80).fill("x").join("\n");
     const hundred = Array(100).fill("x").join("\n");
     const hundredOne = Array(101).fill("x").join("\n");
-    expect(validateLineCount("src/example.ts", eighty)[0].level).toBe(
-      "warning",
-    );
-    expect(validateLineCount("src/example.ts", hundred)[0].level).toBe(
-      "warning",
-    );
-    expect(validateLineCount("src/example.ts", hundredOne)[0].level).toBe(
-      "error",
-    );
+    expect(validateLineCount("src/example.ts", eighty)[0].level).toBe("warning");
+    expect(validateLineCount("src/example.ts", hundred)[0].level).toBe("warning");
+    expect(validateLineCount("src/example.ts", hundredOne)[0].level).toBe("error");
   });
 
-  it("allows an oversized legacy file only when the change reduces it", () => {
-    const before = Array(120).fill("x").join("\n");
+  it("rejects oversized files even when they are being reduced", () => {
     const reduced = Array(115).fill("x").join("\n");
-    const increased = Array(125).fill("x").join("\n");
-    expect(validateLineCount("src/example.ts", reduced, before)[0].level).toBe(
-      "warning",
-    );
-    expect(
-      validateLineCount("src/example.ts", increased, before)[0].level,
-    ).toBe("error");
+    expect(validateLineCount("src/example.ts", reduced)[0].level).toBe("error");
   });
 
   it("excludes generated token CSS from the source size limit", () => {
