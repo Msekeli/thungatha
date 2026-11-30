@@ -37,6 +37,12 @@ const configured = vi.mocked(hasClerkConfiguration);
 const client = vi.mocked(createAuthenticatedSupabaseClient);
 
 describe("GET /api/jobs user state feed", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    configured.mockReturnValue(true);
+    identity.mockResolvedValue({ userId: "alice", getToken: vi.fn() });
+  });
+
   it("requires identity for user-state cache requests", async () => {
       identity.mockResolvedValue(null);
       const response = await GET(
