@@ -1,15 +1,23 @@
+"use client";
+
+import { useState } from "react";
 import { Building2, ExternalLink } from "lucide-react";
 import { NativeSelect } from "@/components/ui/native-select";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { ApplicationStatusBadge } from "./application-status-badge";
-import type { ApplicationRecord, ApplicationStatus } from "../types/application";
+import { applicationStatuses, type ApplicationRecord, type ApplicationStatus } from "../types/application";
 import { allowedApplicationTransitions } from "../domain/application-lifecycle";
 
 type Props = {
   application: ApplicationRecord;
   onStatusChange: (status: ApplicationStatus) => void;
+  onStatusCorrection: (status: ApplicationStatus, reason: string) => void;
 };
 
-export function ApplicationDetailsSummary({ application, onStatusChange }: Props) {
+export function ApplicationDetailsSummary({ application, onStatusChange, onStatusCorrection }: Props) {
+  const [correctionStatus, setCorrectionStatus] = useState<ApplicationStatus>(application.status);
+  const [correctionReason, setCorrectionReason] = useState("");
   return (
     <section className="rounded-xl border border-border bg-muted/20 p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -28,6 +36,16 @@ export function ApplicationDetailsSummary({ application, onStatusChange }: Props
           </NativeSelect>
         </div>
       </div>
+      <details className="mt-4 border-t border-border pt-3">
+        <summary className="cursor-pointer text-xs font-medium text-muted-foreground">Correct an inaccurate status</summary>
+        <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1.5fr_auto]">
+          <NativeSelect value={correctionStatus} onChange={(event) => setCorrectionStatus(event.target.value as ApplicationStatus)}>
+            {applicationStatuses.map((status) => <option key={status} value={status}>{status}</option>)}
+          </NativeSelect>
+          <Input value={correctionReason} onChange={(event) => setCorrectionReason(event.target.value)} placeholder="Reason for correction" />
+          <Button size="sm" disabled={!correctionReason.trim() || correctionStatus === application.status} onClick={() => { onStatusCorrection(correctionStatus, correctionReason); setCorrectionReason(""); }}>Save correction</Button>
+        </div>
+      </details>
       <dl className="mt-4 grid gap-3 border-t border-border pt-3 sm:grid-cols-2">
         <div><dt className="text-xs text-muted-foreground">Application date</dt><dd className="mt-1 text-sm font-medium">{application.applicationDate || "Not provided"}</dd></div>
         <div><dt className="text-xs text-muted-foreground">Application source</dt><dd className="mt-1 text-sm font-medium">{application.source || "Not provided"}</dd></div>
