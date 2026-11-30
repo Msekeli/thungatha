@@ -279,96 +279,118 @@ export function JobTrackingDashboard() {
           onClose={() => setSelectedApplication(null)}
         >
           <div className="space-y-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <span className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Building2 aria-hidden="true" className="size-4" />
-                {selectedApplication.company}
-              </span>
-              <div className="min-w-40">
-                <label htmlFor="application-status" className="mb-1 block text-xs text-muted-foreground">Current status</label>
-                <NativeSelect
-                  id="application-status"
-                  value={selectedApplication.status}
-                  onChange={(event) => updateApplicationStatus(selectedApplication.id, event.target.value as ApplicationStatus)}
+            <section className="rounded-xl border border-border bg-muted/20 p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 space-y-2">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Building2 aria-hidden="true" className="size-4 shrink-0" />
+                    <span className="truncate">{selectedApplication.company}</span>
+                  </div>
+                  <ApplicationStatusBadge status={selectedApplication.status} />
+                </div>
+                <div className="w-full sm:max-w-48">
+                  <label htmlFor="application-status" className="mb-1.5 block text-xs font-medium text-muted-foreground">Update application status</label>
+                  <NativeSelect
+                    id="application-status"
+                    value={selectedApplication.status}
+                    onChange={(event) => updateApplicationStatus(selectedApplication.id, event.target.value as ApplicationStatus)}
+                  >
+                    {applicationStatuses.map((status) => (
+                      <option key={status} value={status}>{status}</option>
+                    ))}
+                  </NativeSelect>
+                </div>
+              </div>
+              <dl className="mt-4 grid gap-3 border-t border-border pt-3 sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-muted-foreground">Application date</dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">
+                    {selectedApplication.applicationDate || "Not provided"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Application source</dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">
+                    {selectedApplication.source || "Not provided"}
+                  </dd>
+                </div>
+              </dl>
+              {selectedApplication.url && (
+                <a
+                  href={selectedApplication.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
-                  {applicationStatuses.map((status) => (
-                    <option key={status} value={status}>{status}</option>
-                  ))}
-                </NativeSelect>
-              </div>
-            </div>
-            <dl className="grid gap-4 rounded-lg border border-border bg-muted/20 p-4 sm:grid-cols-2">
-              <div>
-                <dt className="text-xs text-muted-foreground">Application date</dt>
-                <dd className="mt-1 text-sm font-medium text-foreground">
-                  {selectedApplication.applicationDate || "Not provided"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Source</dt>
-                <dd className="mt-1 text-sm font-medium text-foreground">
-                  {selectedApplication.source || "Not provided"}
-                </dd>
-              </div>
-            </dl>
-            {selectedApplication.url && (
-              <a
-                href={selectedApplication.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-              >
-                Open application link
-                <ExternalLink aria-hidden="true" className="size-4" />
-              </a>
-            )}
+                  Open application destination
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+              )}
+            </section>
+
             {(selectedApplication.status === "Rejected" || selectedApplication.status === "Withdrawn") && (
-              <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                The full job description is cleared when an application is rejected or withdrawn. This preview applies that rule immediately.
-              </p>
-            )}
-            {selectedApplication.jobDescription && (
-              <div>
-                <h4 className="text-sm font-semibold text-foreground">Job description</h4>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
-                  {selectedApplication.jobDescription}
-                </p>
+              <div className="rounded-lg border border-border bg-muted/30 px-3 py-2.5 text-xs leading-5 text-muted-foreground">
+                The application is in a terminal status. Its full job-description snapshot is cleared in this UI preview; server-side permanent cleanup is not implemented yet.
               </div>
             )}
-            <section aria-labelledby="application-history-heading">
-              <div className="mb-3 flex items-center justify-between">
-                <h4 id="application-history-heading" className="text-sm font-semibold text-foreground">Status history</h4>
-                <span className="text-xs text-muted-foreground">{selectedApplication.statusHistory.length} {selectedApplication.statusHistory.length === 1 ? "event" : "events"}</span>
+
+            {selectedApplication.jobDescription && (
+              <section className="space-y-2" aria-labelledby="application-description-heading">
+                <h3 id="application-description-heading" className="text-sm font-semibold text-foreground">Job description snapshot</h3>
+                <div className="max-h-56 overflow-y-auto rounded-lg border border-border bg-card p-3">
+                  <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
+                    {selectedApplication.jobDescription}
+                  </p>
+                </div>
+              </section>
+            )}
+
+            <section className="space-y-3" aria-labelledby="application-history-heading">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 id="application-history-heading" className="text-sm font-semibold text-foreground">Application timeline</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">Recorded status changes for this application.</p>
+                </div>
+                <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                  {selectedApplication.statusHistory.length} {selectedApplication.statusHistory.length === 1 ? "event" : "events"}
+                </span>
               </div>
               {selectedApplication.statusHistory.length > 0 ? (
-                <ol className="space-y-3 border-l border-border pl-4">
+                <ol className="space-y-4 border-l border-border pl-4">
                   {[...selectedApplication.statusHistory].reverse().map((entry) => (
                     <li key={entry.id} className="relative">
-                      <span aria-hidden="true" className="absolute -left-[21px] top-1.5 size-2.5 rounded-full border-2 border-background bg-primary" />
+                      <span aria-hidden="true" className="absolute -left-[21px] top-1 size-2.5 rounded-full border-2 border-background bg-primary" />
                       <p className="text-sm font-medium text-foreground">
-                        {entry.fromStatus ? entry.fromStatus + " → " + entry.toStatus : "Application recorded as " + entry.toStatus}
+                        {entry.fromStatus ? entry.fromStatus + " → " + entry.toStatus : "Application recorded"}
                       </p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
-                        {new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(entry.changedAt))} · Updated by you
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(entry.changedAt))}
                       </p>
                     </li>
                   ))}
                 </ol>
               ) : (
-                <p className="text-sm text-muted-foreground">No status changes recorded.</p>
+                <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
+                  No status history has been recorded yet.
+                </p>
               )}
             </section>
-            {selectedApplication.notes && (
-              <div>
-                <h4 className="text-sm font-semibold text-foreground">Notes</h4>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
+
+            <section className="space-y-2" aria-labelledby="application-notes-heading">
+              <h3 id="application-notes-heading" className="text-sm font-semibold text-foreground">Notes</h3>
+              {selectedApplication.notes ? (
+                <p className="whitespace-pre-wrap rounded-lg border border-border bg-card p-3 text-sm leading-6 text-muted-foreground">
                   {selectedApplication.notes}
                 </p>
-              </div>
-            )}
+              ) : (
+                <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
+                  No notes have been added to this application.
+                </p>
+              )}
+            </section>
             <div className="flex justify-end border-t border-border pt-4">
               <Button variant="outline" onClick={() => setSelectedApplication(null)}>
-                Close
+                Close details
               </Button>
             </div>
           </div>
