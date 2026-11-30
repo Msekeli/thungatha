@@ -34,7 +34,7 @@ export function PublicAuthActions({
   ) : (
     <>
       <ButtonLink
-        href="/sign-in"
+        href="/?auth=setup"
         size="sm"
         variant="outline"
         onClick={onAction}
@@ -42,7 +42,7 @@ export function PublicAuthActions({
         Sign in
       </ButtonLink>
       <ButtonLink
-        href="/sign-up"
+        href="/?auth=setup"
         size="sm"
         variant="primary"
         onClick={onAction}
