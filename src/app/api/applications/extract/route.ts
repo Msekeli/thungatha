@@ -9,7 +9,8 @@ const requestSchema = z.object({ url: z.string().url().max(2000) }).strict();
 
 export async function POST(request: Request) {
   const { identity, response } = await resolveProfileIdentity();
-  if (response || !identity) return response;
+  if (response) return response;
+  if (!identity) return apiError("Authentication required", 401);
 
   let body: unknown;
   try {
