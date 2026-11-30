@@ -63,8 +63,6 @@ export function useJobTracking() {
         sourceLabel: application.source || "External", sourceUrl: application.url || null,
         status: application.status, notes: application.notes,
         jobDescriptionSnapshot: application.jobDescription,
-        nextAction: application.nextAction?.trim() || null,
-        nextActionDate: application.nextActionDate || null,
       }),
     });
     if (!response.ok) throw new Error("The application could not be saved.");
