@@ -28,7 +28,7 @@ async function validatePublicUrl(value: string) {
   return { url, addresses };
 }
 
-function requestPage(url: URL, addresses: Awaited<ReturnType<typeof lookup>>) {
+function requestPage(url: URL, addresses: { address: string; family: number }[]) {
   return new Promise<{ status: number; location?: string; contentType: string; html: string }>((resolve, reject) => {
     const chosen = addresses[0];
     const req = request(url, {
@@ -68,7 +68,7 @@ export async function fetchJobPage(value: string) {
       continue;
     }
     if (response.status < 200 || response.status >= 300) throw new Error("The job advert could not be retrieved.");
-    if (!response.contentType.includes("text/html")) throw new Error("This link does not point to an HTML job advert.");
+    if (!response.contentType.includes("text/html") && !response.contentType.includes("application/xhtml+xml")) throw new Error("This link does not point to an HTML job advert.");
     return { html: response.html, url: target.url.toString() };
   }
   throw new Error("The job advert could not be retrieved.");
