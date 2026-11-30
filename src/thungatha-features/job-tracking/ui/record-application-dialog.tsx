@@ -41,7 +41,9 @@ export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
             </div>
             <RecordApplicationExtraFields values={form.values} update={form.update} />
             {form.error && (
-              <p role="alert" className="text-sm text-destructive">{form.error}</p>
+              <p role="alert" className="text-sm text-destructive">
+                {form.error}
+              </p>
             )}
             <div className="flex justify-end gap-2 border-t border-border pt-3">
               <Button type="button" variant="outline" onClick={onClose}>
