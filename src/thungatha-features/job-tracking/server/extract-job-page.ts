@@ -7,6 +7,7 @@ import {
   metaContent,
   nodeText,
   type JobPageNode,
+  type StructuredJob,
 } from "./job-page-metadata";
 
 
