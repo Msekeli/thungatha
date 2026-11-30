@@ -2,14 +2,12 @@ import { parse } from "parse5";
 import { jobDescriptionToText } from "@/lib/text/job-description";
 import { readStructuredJob } from "./read-structured-job";
 import {
-  findJobPosting,
   findNode,
   metaContent,
   nodeText,
   type JobPageNode,
   type StructuredJob,
 } from "./job-page-metadata";
-
 
 export function extractJobPage(html: string, sourceUrl: string) {
   const root = parse(html) as unknown as JobPageNode;
