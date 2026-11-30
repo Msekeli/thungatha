@@ -13,6 +13,7 @@ type CvDraftEditorProps = {
   initialContent: unknown;
   startImmediately?: boolean;
   onContentChange?: (content: CvPdfContent, accent: string) => void;
+  onCancel: () => void;
 };
 
 export function CvDraftEditor(props: CvDraftEditorProps) {
@@ -26,6 +27,7 @@ export function CvDraftEditor(props: CvDraftEditorProps) {
       <CvDraftAcceptedView
         content={state.content as unknown as CvPdfContent}
         accent={CV_DRAFT_ACCENT_HEX[state.draft.accent_colour]}
+        onReturn={props.onCancel}
       />
     );
   }
