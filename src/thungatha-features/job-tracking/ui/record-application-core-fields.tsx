@@ -2,7 +2,7 @@
 
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
-import { applicationStatuses, type ApplicationRecord } from "../types/application";
+import type { ApplicationRecord } from "../types/application";
 import type { ApplicationFormValues, UpdateApplicationField } from "./record-application-form";
 
 type Props = { values: ApplicationFormValues; update: UpdateApplicationField };
@@ -43,7 +43,7 @@ export function RecordApplicationCoreFields({ values, update }: Props) {
         Current status
         <NativeSelect value={values.status}
           onChange={(event) => update("status", event.target.value as ApplicationRecord["status"])}>
-          {applicationStatuses.map((status) => <option key={status} value={status}>{status}</option>)}
+          {(["Draft", "Submitted"] as const).map((status) => <option key={status} value={status}>{status}</option>)}
         </NativeSelect>
         <span className="block text-xs font-normal text-muted-foreground">
           Choose Submitted only if you have actually sent the application.
