@@ -1,3 +1,5 @@
+import { jobUnderstandingSchema } from "@/thungatha-features/job-discovery/server/job-ai-schemas";
+
 export const jobRefs = new Set(["job:segment:1"]);
 export const profileRefs = new Set(["profile:skills[0].name"]);
 export const understanding = jobUnderstandingSchema.parse({
