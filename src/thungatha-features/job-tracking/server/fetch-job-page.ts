@@ -1,8 +1,12 @@
 import { requestJobPage } from "./request-job-page";
 import { validatePublicJobUrl } from "./public-job-url";
+import { fetchPnetJobPage } from "./fetch-pnet-job-page";
 
 export async function fetchJobPage(value: string) {
   let target = await validatePublicJobUrl(value);
+  if (target.url.hostname === "pnet.co.za" || target.url.hostname.endsWith(".pnet.co.za")) {
+    return fetchPnetJobPage(target.url);
+  }
   for (let redirects = 0; redirects <= 3; redirects++) {
     const response = await requestJobPage(target.url, target.addresses);
     if ([301, 302, 303, 307, 308].includes(response.status)) {
