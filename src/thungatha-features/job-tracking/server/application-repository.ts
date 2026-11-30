@@ -54,3 +54,20 @@ export async function changeApplicationStatus(
   if (error) throw error;
   return data;
 }
+
+
+export async function updateApplicationDetails(
+  db: Database, applicationId: string, input: Record<string, unknown>,
+) {
+  const { data, error } = await db.rpc("update_job_application_details", {
+    p_application_id: applicationId,
+    p_notes: input.notes ?? null,
+    p_next_action: input.nextAction ?? null,
+    p_next_action_date: input.nextActionDate ?? null,
+    p_update_notes: input.notes !== undefined,
+    p_update_next_action: input.nextAction !== undefined,
+    p_update_next_action_date: input.nextActionDate !== undefined,
+  });
+  if (error) throw error;
+  return data;
+}
