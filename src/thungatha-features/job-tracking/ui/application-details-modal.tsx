@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import type { ApplicationRecord, ApplicationStatus } from "../types/application";
 import { ApplicationDetailsSummary } from "./application-details-summary";
