@@ -5,14 +5,9 @@ import { Link2, LoaderCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { requestJobExtraction } from "./request-job-extraction";
-import type { ExtractedJob } from "./record-application-form";
+import type { RecordApplicationUrlFieldProps } from "./record-application-form";
 
-type Props = {
-  onExtracted: (job: ExtractedJob) => void;
-  onManual: () => void;
-};
-
-export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
+export function RecordApplicationUrlField({ onExtracted, onManual }: RecordApplicationUrlFieldProps) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
