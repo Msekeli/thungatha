@@ -4,13 +4,11 @@ import { useMemo, useState } from "react";
 import {
   BriefcaseBusiness,
   CalendarClock,
-  CheckCircle2,
   Plus,
   Send,
   Trophy,
   Building2,
   ExternalLink,
-  ArrowUpRight,
   Layers3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -335,7 +333,6 @@ export function JobTrackingDashboard() {
               >
                 Open application link
                 <ExternalLink aria-hidden="true" className="size-4" />
-                <ArrowUpRight aria-hidden="true" className="size-3" />
               </a>
             )}
             {(selectedApplication.status === "Rejected" || selectedApplication.status === "Withdrawn") && (
