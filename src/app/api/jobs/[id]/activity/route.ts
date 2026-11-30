@@ -78,6 +78,7 @@ export async function POST(
         .select("id")
         .eq("user_id", user!.userId)
         .eq("discovery_job_id", id)
+        .limit(1)
         .maybeSingle();
       if (existingError) throw existingError;
 
