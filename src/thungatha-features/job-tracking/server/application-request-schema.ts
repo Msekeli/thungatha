@@ -16,8 +16,6 @@ export const createApplicationSchema = z.object({
   status: z.enum(["Draft", "Submitted"]),
   notes: z.string().max(10000).default(""),
   jobDescriptionSnapshot: z.string().max(50000).default(""),
-  nextAction: z.string().trim().max(500).nullable().optional(),
-  nextActionDate: z.string().date().nullable().optional(),
 }).strict().superRefine((value, context) => {
   if (value.sourceKind === "discovery" && !value.discoveryJobId) {
     context.addIssue({ code: "custom", path: ["discoveryJobId"], message: "Discovery applications require a job reference." });
