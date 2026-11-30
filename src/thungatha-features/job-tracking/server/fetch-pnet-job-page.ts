@@ -1,5 +1,3 @@
-import { jobDescriptionToText } from "@/lib/text/job-description";
-
 type ReaderResponse = {
   data?: {
     title?: string;
@@ -32,21 +30,17 @@ export async function fetchPnetJobPage(url: URL) {
     throw new Error("PNet could not provide this job advert to the reader service.");
   }
   const result = (await response.json()) as ReaderResponse;
-  const title = result.data?.title?.trim();
-  const content = result.data?.content?.trim();
-  if (!title || !content) {
-    throw new Error("PNet returned an incomplete job advert.");
-  }
-  const description = jobDescriptionToText(content);
-  if (!description) {
-    throw new Error("No readable job description was found on this PNet advert.");
+  const title = result.data?.title?.trim() || "";
+  const content = result.data?.content?.trim() || "";
+  if (!title && !content) {
+    throw new Error("PNet did not return readable job details.");
   }
   const html = /<html[\s>]/i.test(content)
     ? content
     : "<html><head><title>" +
       escapeHtml(title) +
       "</title></head><body><main><article>" +
-      escapeHtml(description) +
+      escapeHtml(content) +
       "</article></main></body></html>";
   return { html, url: result.data?.url || url.toString() };
 }
