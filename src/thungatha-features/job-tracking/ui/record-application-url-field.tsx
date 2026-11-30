@@ -4,16 +4,10 @@ import { useState } from "react";
 import { Link2, LoaderCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { ApplicationFormValues } from "./record-application-form";
+import { requestJobExtraction } from "./request-job-extraction";
+import type { ExtractedJob } from "./record-application-form";
 
-type ExtractedJob = Pick<
-  ApplicationFormValues,
-  "company" | "jobTitle" | "url" | "source" | "jobDescription"
-> & { location: string };
-type Props = {
-  onExtracted: (job: ExtractedJob) => void;
-  onManual: () => void;
-};
+type Props = { onExtracted: (job: ExtractedJob) => void; onManual: () => void };
 
 export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
   const [url, setUrl] = useState("");
@@ -24,16 +18,7 @@ export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/applications/extract", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error ?? "Could not extract this advert.");
-      }
-      onExtracted(result);
+      onExtracted(await requestJobExtraction(url));
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -67,11 +52,7 @@ export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
           disabled={!url.trim() || loading}
           onClick={() => void extract()}
         >
-          {loading ? (
-            <LoaderCircle className="animate-spin" />
-          ) : (
-            <Sparkles />
-          )}
+          {loading ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
           {loading ? "Reading…" : "Extract"}
         </Button>
       </div>
