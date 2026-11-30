@@ -1,0 +1,66 @@
+{
+  "public-page-start": [
+    "#060E1B",
+    "#D4E3F5"
+  ],
+  "public-page-end": [
+    "#060E1B",
+    "#E4EEFA"
+  ],
+  "public-nav": [
+    "#081526",
+    "#0B1B33"
+  ],
+  "public-nav-border": [
+    "#1B2B47",
+    "#1B2B47"
+  ],
+  "public-hero-from": [
+    "#081526",
+    "#0B1B33"
+  ],
+  "public-hero-to": [
+    "#081526",
+    "#123766"
+  ],
+  "public-hero-text": [
+    "#F1F6FD",
+    "#F1F6FD"
+  ],
+  "public-hero-muted": [
+    "#B7C8DE",
+    "#B7C8DE"
+  ],
+  "public-search-bg": [
+    "#0D1A2E",
+    "#FFFFFF"
+  ],
+  "public-search-border": [
+    "#1B2B47",
+    "#CFDDF0"
+  ],
+  "public-search-text": [
+    "#9FB3CC",
+    "#4B5F7A"
+  ],
+  "public-chip-bg": [
+    "#0D1A2E",
+    "rgba(255,255,255,0.08)"
+  ],
+  "public-chip-border": [
+    "#1B2B47",
+    "rgba(160,190,225,0.35)"
+  ],
+  "public-chip-text": [
+    "#E6EEF8",
+    "#EAF2FC"
+  ],
+  "public-card-bg": [
+    "#0D1A2E",
+    "#FFFFFF"
+  ],
+  "public-card-border": [
+    "#1B2B47",
+    "#BCD0E8"
+  ]
+}
