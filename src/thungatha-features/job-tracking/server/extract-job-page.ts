@@ -21,25 +21,27 @@ export function extractJobPage(html: string, sourceUrl: string) {
     ? /^(.*?)\s*-\s*Job with\s+(.+?)\s+in\s+(.+)$/i.exec(documentTitle)
     : null;
   const title = structured?.title || pnetTitle?.[1] || rawTitle;
-  const descriptionNode = findNode(
-    root,
-    (node) =>
-      node.tagName === "article" ||
-      node.tagName === "main" ||
-      (node.tagName === "div" &&
+  const descriptionNode =
+    findNode(
+      root,
+      (node) =>
+        node.tagName === "div" &&
         Boolean(
           node.attrs?.some(
             (attribute) =>
               attribute.name === "class" &&
               /job-description|description-content/i.test(attribute.value),
           ),
-        )),
-  );
+        ),
+    ) ||
+    findNode(root, (node) => node.tagName === "article") ||
+    findNode(root, (node) => node.tagName === "main");
   const description =
     structured?.description ||
+    (descriptionNode ? nodeText(descriptionNode) : "") ||
     metaContent(root, "og:description") ||
     metaContent(root, "description") ||
-    (descriptionNode ? nodeText(descriptionNode) : "");
+    "";
   const locationValue = Array.isArray(structured?.jobLocation)
     ? structured.jobLocation[0]
     : structured?.jobLocation;
