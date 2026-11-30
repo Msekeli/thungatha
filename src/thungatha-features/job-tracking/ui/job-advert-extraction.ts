@@ -9,6 +9,7 @@ function sourceFromUrl(value: string) {
     const host = new URL(value).hostname.toLowerCase();
     if (host.includes("pnet")) return "PNet";
     if (host.includes("linkedin")) return "LinkedIn";
+    if (host.includes("indeed")) return "Indeed";
     return "Other";
   } catch {
     return "Other";
