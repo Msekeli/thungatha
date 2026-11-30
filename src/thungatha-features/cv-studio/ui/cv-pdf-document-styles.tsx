@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "@react-pdf/renderer";
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   page: {
     paddingTop: 42,
     paddingBottom: 54,
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   },
 });
 
-function Section({ title, accent, children }: { title: string; accent: string; children: React.ReactNode }) {
+export function Section({ title, accent, children }: { title: string; accent: string; children: React.ReactNode }) {
   return (
     <View style={styles.section} minPresenceAhead={24}>
       <Text style={[styles.sectionTitle, { color: accent }]}>{title}</Text>
