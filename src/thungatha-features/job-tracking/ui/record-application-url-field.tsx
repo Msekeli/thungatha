@@ -7,7 +7,10 @@ import { Input } from "@/components/ui/input";
 import { requestJobExtraction } from "./request-job-extraction";
 import type { RecordApplicationUrlFieldProps } from "./record-application-form";
 
-export function RecordApplicationUrlField({ onExtracted, onManual }: RecordApplicationUrlFieldProps) {
+export function RecordApplicationUrlField({
+  onExtracted,
+  onManual,
+}: RecordApplicationUrlFieldProps) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
