@@ -64,8 +64,8 @@ export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
             Preview only. Records reset when this page session ends.
           </p>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button type="submit"><ClipboardPlus data-icon="inline-start" />Save application</Button>
+            <Button type="button" variant="outline" className="min-h-11" onClick={onClose}>Cancel</Button>
+            <Button type="submit" className="min-h-11"><ClipboardPlus data-icon="inline-start" />Save application</Button>
           </div>
         </div>
       </form>
