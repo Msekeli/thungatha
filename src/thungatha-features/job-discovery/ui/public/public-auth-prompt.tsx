@@ -1,10 +1,10 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { SignInButton, SignUpButton } from "@clerk/nextjs";
 import { X } from "lucide-react";
 import { AnchoredPopover } from "@/components/ui/anchored-popover";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { PublicAuthActions } from "./public-auth-actions";
 
 type Props = {
   configured: boolean;
@@ -77,49 +77,8 @@ export function PublicAuthPrompt({
         >
           {description}
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {configured ? (
-            <>
-              <SignInButton mode="modal" fallbackRedirectUrl="/?welcome=1">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={handlePromptAction}
-                >
-                  Sign in
-                </Button>
-              </SignInButton>
-              <SignUpButton mode="modal" fallbackRedirectUrl="/?welcome=1">
-                <Button
-                  size="sm"
-                  variant="primary"
-                  onClick={handlePromptAction}
-                >
-                  Create free account
-                </Button>
-              </SignUpButton>
-            </>
-          ) : (
-            <>
-              <ButtonLink
-                href="/sign-in"
-                size="sm"
-                variant="outline"
-                onClick={handlePromptAction}
-              >
-                Sign in
-              </ButtonLink>
-              <ButtonLink
-                href="/sign-up"
-                size="sm"
-                variant="primary"
-                onClick={handlePromptAction}
-              >
-                Create free account
-              </ButtonLink>
-            </>
-          )}
-        </div>
+        <PublicAuthActions configured={configured} onAction={handlePromptAction} />
+
       </AnchoredPopover>
     </>
   );
