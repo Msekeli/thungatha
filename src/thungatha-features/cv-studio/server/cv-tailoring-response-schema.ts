@@ -51,6 +51,6 @@ export function createCvTailoringResponseSchema(
         allowedRequirementIds,
         requirementIds,
       ),
-    );;
+    );
   return { validator, responseSchema: toGeminiResponseSchema(validator) };
 }
