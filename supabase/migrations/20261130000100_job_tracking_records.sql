@@ -29,7 +29,7 @@ create table public.job_applications (
     or (cv_version_id is not null and cv_version_number is not null)
   ),
   constraint job_applications_cv_version_fk foreign key (user_id, cv_version_id)
-    references public.cv_versions(user_id, id) on delete set null (cv_version_id)
+    references public.cv_versions(user_id, id)
 );
 
 create index job_applications_user_status_date_idx
