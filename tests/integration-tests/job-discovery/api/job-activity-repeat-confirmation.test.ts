@@ -24,7 +24,7 @@ const configured = vi.mocked(hasClerkConfiguration);
 const client = vi.mocked(createAuthenticatedSupabaseClient);
 const context = { params: Promise.resolve({ id: scoutVacancyRecord.id }) };
 
-describe("POST /api/jobs/[id]/activity", (, () => {
+describe("POST /api/jobs/[id]/activity", () => {
   it("preserves an existing applied timestamp on repeat confirmation", async () => {
       const appliedAt = "2026-11-06T08:30:00Z";
       const vacancy = createQueryMock({
