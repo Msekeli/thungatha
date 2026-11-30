@@ -39,7 +39,14 @@ export async function createApplication(db: Database, input: Record<string, unkn
     p_requisition_reference: input.requisitionReference ?? null,
   });
   if (error) throw error;
-  return data as string;
+  const applicationId = data as string;
+  if (input.nextAction !== undefined || input.nextActionDate !== undefined) {
+    await updateApplicationDetails(db, applicationId, {
+      nextAction: input.nextAction ?? null,
+      nextActionDate: input.nextActionDate ?? null,
+    });
+  }
+  return applicationId;
 }
 
 export async function changeApplicationStatus(
