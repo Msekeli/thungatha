@@ -1,4 +1,3 @@
-// Writes src/styles/tokens.css. Never edit that file by hand.
 import { writeFileSync } from "node:fs";
 import { loadTokenPairs } from "./token-source.mjs";
 
