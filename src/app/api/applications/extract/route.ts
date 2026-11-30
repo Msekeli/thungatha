@@ -5,7 +5,6 @@ import { resolveProfileIdentity } from "@/thungatha-features/user-profile/server
 import { extractJobPage } from "@/thungatha-features/job-tracking/server/extract-job-page";
 import { fetchJobPage } from "@/thungatha-features/job-tracking/server/fetch-job-page";
 
-export const runtime = "nodejs";
 const requestSchema = z.object({ url: z.string().url().max(2000) }).strict();
 
 export async function POST(request: Request) {
