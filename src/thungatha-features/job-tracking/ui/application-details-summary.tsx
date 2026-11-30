@@ -2,7 +2,7 @@ import { Building2, ExternalLink } from "lucide-react";
 import { NativeSelect } from "@/components/ui/native-select";
 import { ApplicationStatusBadge } from "./application-status-badge";
 import type { ApplicationRecord, ApplicationStatus } from "../types/application";
-import { allowedApplicationTransitions } from "../server/application-lifecycle";
+import { allowedApplicationTransitions } from "../domain/application-lifecycle";
 
 type Props = {
   application: ApplicationRecord;
