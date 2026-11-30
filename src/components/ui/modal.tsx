@@ -8,7 +8,7 @@ type ModalProps = {
   labelledBy?: string;
   onClose: () => void;
   children: ReactNode;
-  variant?: "default" | "compact";
+  variant?: "default" | "compact" | "detail";
 };
 
 export function Modal({
@@ -22,6 +22,7 @@ export function Modal({
   const generatedTitleId = useId();
   const descriptionId = useId();
   const isCompact = variant === "compact";
+  const isDetail = variant === "detail";
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -38,19 +39,19 @@ export function Modal({
 
   return (
     <div
-      className={`fixed inset-0 z-[200] flex items-center justify-center p-4 ${isCompact ? "bg-black/25" : "bg-black/70 sm:p-6"}`}
+      className={`fixed inset-0 z-[200] flex items-center justify-center p-4 ${isCompact || isDetail ? "bg-black/25" : "bg-black/70 sm:p-6"}`}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <section
-        className={`flex min-h-0 w-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl ${isCompact ? "max-h-[calc(100dvh-2rem)] max-w-md" : "h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] max-w-2xl sm:h-auto sm:max-h-[calc(100dvh-3rem)]"}`}
+        className={`flex min-h-0 w-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl ${isCompact ? "max-h-[calc(100dvh-2rem)] max-w-md" : isDetail ? "max-h-[70dvh] max-w-3xl" : "h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] max-w-2xl sm:h-auto sm:max-h-[calc(100dvh-3rem)]"}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy ?? generatedTitleId}
         aria-describedby={description ? descriptionId : undefined}
       >
-        <header className={`flex shrink-0 items-start justify-between gap-4 border-b border-border ${isCompact ? "px-4 py-3" : "px-4 py-3 sm:px-6 sm:py-4"}`}>
+        <header className={`flex shrink-0 items-start justify-between gap-4 border-b border-border ${isCompact || isDetail ? "px-4 py-3" : "px-4 py-3 sm:px-6 sm:py-4"}`}>
           <div className="min-w-0">
             <h2
               id={labelledBy ?? generatedTitleId}
@@ -76,7 +77,7 @@ export function Modal({
             ×
           </button>
         </header>
-        <div className={`min-h-0 overflow-y-auto overscroll-contain ${isCompact ? "px-4 py-4" : "flex-1 px-4 py-4 sm:px-6 sm:py-5"}`}>
+        <div className={`min-h-0 overflow-y-auto overscroll-contain ${isCompact || isDetail ? "px-4 py-3" : "flex-1 px-4 py-4 sm:px-6 sm:py-5"}`}>
           {children}
         </div>
       </section>
