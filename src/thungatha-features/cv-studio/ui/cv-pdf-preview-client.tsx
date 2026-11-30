@@ -22,19 +22,23 @@ export function CvPdfPreviewClient({
     () => <CvPdfDocument content={content} accent={accent} />,
     [content, accent],
   );
-  const { pdfUrl, isPreparing, error: generationError } = useCvPdfBlob(document);
+  const {
+    pdfUrl,
+    isPreparing,
+    error: generationError,
+  } = useCvPdfBlob(document);
   const { pageCount, canvases, error: renderingError } = useCvPdfPageRendering(
     pdfUrl,
     containerWidth,
     zoom,
   );
   const pdfError = generationError ?? renderingError;
-  const safeName = content.fullName
-    .trim()
-    .replace(/[^a-z0-9]+/gi, "-")
-    .replace(/^-|-$/g, "") || "candidate";
+  const safeName =
+    content.fullName
+      .trim()
+      .replace(/[^a-z0-9]+/gi, "-")
+      .replace(/^-|-$/g, "") || "candidate";
   const fileName = `${safeName}-cv.pdf`;
-
 
   function downloadPdf() {
     if (!pdfUrl) return;
