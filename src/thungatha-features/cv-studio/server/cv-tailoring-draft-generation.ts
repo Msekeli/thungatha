@@ -1,8 +1,8 @@
 import "server-only";
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { apiError } from "@/lib/http/api-response";
-import { cvSuggestionSchema, type CvSuggestion } from "./cv-studio-schema";
+import type { CvSuggestion } from "./cv-studio-schema";
+import { mergeCvTailoringSuggestions } from "./cv-tailoring-suggestion-merge";
 import {
   generateCvTailoringSuggestions,
   generateCvWorkExperienceSuggestions,
@@ -60,24 +60,11 @@ export async function generateAndSaveCvTailoringDraft(
     };
   }
 
-  const existing = z
-    .array(cvSuggestionSchema)
-    .max(200)
-    .parse(context.draft.suggestions ?? []);
-  const prefix =
-    input.section === "workExperience"
-      ? `workExperience[${input.experienceSourceId}].`
-      : null;
-  const isTargeted = (path: string) =>
-    input.section === "professionalSummary"
-      ? path === "professionalSummary"
-      : Boolean(prefix && path.startsWith(prefix));
-  const merged = [
-    ...existing.filter(
-      (item) => !isTargeted(item.targetPath) || item.decision !== "pending",
-    ),
-    ...generatedSuggestions,
-  ];
+  const merged = mergeCvTailoringSuggestions(
+    context.draft.suggestions ?? [],
+    generatedSuggestions,
+    input,
+  );
   if (merged.length > 200) {
     return apiError(
       "This draft has reached its suggestion history limit. Start a new tailored draft to continue.",
