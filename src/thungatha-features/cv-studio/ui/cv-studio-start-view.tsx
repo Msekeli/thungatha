@@ -26,6 +26,8 @@ export function CvStudioStartView({
           workflowBusy={data.workflowBusy}
           workflowError={data.workflowError}
           workflow={workflow}
+          selectedJobId={data.jobId}
+          onRetryDiscoveryJob={data.retryDiscoveryJob}
         />
       )}
     </main>
