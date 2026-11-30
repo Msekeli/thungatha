@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Plus, Pencil, X } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { UserProfileDto } from "../server/user-profile-schema";
 import { ProfileCertificationForm } from "./profile-certification-form";
@@ -18,13 +18,6 @@ const blank = (): Entry => ({
   licenceNumber: null,
   endorsements: null,
 });
-const labels: Record<string, string> = {
-  "professional-certification": "Professional certification",
-  "occupational-certificate": "Occupational / trade certificate",
-  "professional-licence": "Professional registration",
-  "drivers-licence": "South African driver's licence",
-  other: "Other certificate",
-};
 export function ProfileCertificationsEditor({
   items,
   onChange,
