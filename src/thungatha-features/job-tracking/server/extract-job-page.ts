@@ -12,12 +12,15 @@ import {
 export function extractJobPage(html: string, sourceUrl: string) {
   const root = parse(html) as unknown as JobPageNode;
   const structured: StructuredJob | undefined = readStructuredJob(root);
-  const title =
-    structured?.title ||
-    metaContent(root, "og:title") ||
-    nodeText(
-      findNode(root, (node) => node.tagName === "title") ?? { nodeName: "" },
-    );
+  const documentTitle = nodeText(
+    findNode(root, (node) => node.tagName === "title") ?? { nodeName: "" },
+  );
+  const rawTitle = structured?.title || metaContent(root, "og:title") || documentTitle;
+  const host = new URL(sourceUrl).hostname.replace(/^www\\./, "");
+  const pnetTitle = host.includes("pnet")
+    ? /^(.*?)\\s*-\\s*Job with\\s+(.+?)\\s+in\\s+(.+)$/i.exec(documentTitle)
+    : null;
+  const title = structured?.title || pnetTitle?.[1] || rawTitle;
   const descriptionNode = findNode(
     root,
     (node) =>
@@ -54,9 +57,10 @@ export function extractJobPage(html: string, sourceUrl: string) {
       .replace(/\s*[|–-]\s*(PNet|Careers|Jobs).*$/i, "")
       .slice(0, 200),
     company,
-    location: [location?.addressLocality, location?.addressRegion]
-      .filter(Boolean)
-      .join(", "),
+    location:
+      [location?.addressLocality, location?.addressRegion].filter(Boolean).join(", ") ||
+      pnetTitle?.[3] ||
+      "",
     source: host.includes("pnet")
       ? "PNet"
       : host.includes("linkedin")
