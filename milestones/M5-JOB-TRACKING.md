@@ -257,3 +257,17 @@ This is an initial workflow decision implemented in the client lifecycle utility
 - Added authenticated persistence for application notes and planned next actions, including a dedicated database RPC and editable detail controls.
 
 **Outstanding before C01/C02 acceptance:** user review of the lifecycle policy; Discovery/CV Studio selection wiring; integration tests against the authenticated routes and actual Supabase schema; migration dry-run/application; verification of physical deletion, vacuum and backup-retention behaviour for cleared description content. The current SQL update clears the active row value; it does not by itself prove immediate physical erasure from database pages or backups. No migration has been applied to the cloud database in this work.
+
+
+## Migration compatibility audit — 2026-11-30
+
+Reviewed the three Job Tracking migrations against the existing version-controlled schema migrations:
+
+- `profiles.user_id` is `text`, matching the application and history ownership references.
+- `jobs.id` is `uuid`, matching the optional Discovery job reference.
+- `cv_versions` contains `user_id text`, `id uuid` and `version_number bigint`. The Job Tracking migration adds the composite unique index required by its three-column CV-version foreign key.
+- The existing JWT-subject ownership convention matches the new RLS policies and SECURITY DEFINER RPC ownership checks.
+
+The audit also found that the request schema required a Discovery job ID for Discovery records but did not reject a Discovery ID on an external record. The API schema and application table now enforce mutually consistent source/reference values. Database-level status validation now rejects a null initial/target status, and correction reasons are capped at the same 1,000-character limit enforced by the request schema.
+
+**Verification boundary:** this was a source-migration comparison, not a live database inspection. No Supabase connection was available in this work, so the actual linked project's migration history and deployed schema remain to be confirmed with `npx supabase migration list --linked` and `npx supabase db push --dry-run`. No migration was applied. Automated tests, SQL execution and authenticated integration tests were not run in this remote-editing session.
