@@ -16,7 +16,7 @@ function fetcher(body: unknown, status = 200, headers?: HeadersInit) {
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe("Ollama Local adapter", (, () => {
+describe("Ollama Local adapter", () => {
   it("does not force a reasoning setting when the task has no preference", async () => {
       const call = fetcher({
         model: "qwen3.5:4b",
