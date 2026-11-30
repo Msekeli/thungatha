@@ -1,6 +1,5 @@
-import { nodeText,
-  type JobPageNode,
-} from "./job-page-metadata";
+import { nodeText, type JobPageNode } from "./job-page-metadata";
+import { findJobPosting } from "./find-job-posting";
 
 export function readStructuredJob(root: JobPageNode) {
   const scripts: JobPageNode[] = [];
