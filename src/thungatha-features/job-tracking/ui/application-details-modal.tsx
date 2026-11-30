@@ -11,10 +11,10 @@ type Props = {
   onClose: () => void;
   onStatusChange: (status: ApplicationStatus) => void;
   onStatusCorrection: (status: ApplicationStatus, reason: string) => void;
-  onNextActionChange: (action: string, date: string) => void;
+  onNextActionChange: (action: string, date: string) => void;\n  onNotesSave: (notes: string) => void;
 };
 
-export function ApplicationDetailsModal({ application, onClose, onStatusChange, onStatusCorrection, onNextActionChange }: Props) {
+export function ApplicationDetailsModal({ application, onClose, onStatusChange, onStatusCorrection, onNextActionChange, onNotesSave }: Props) {
   const terminal = application.status === "Rejected" || application.status === "Withdrawn";
   return (
     <Modal title={application.jobTitle} description={application.company} onClose={onClose}>
@@ -29,9 +29,9 @@ export function ApplicationDetailsModal({ application, onClose, onStatusChange, 
             <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{application.jobDescription}</p>
           </div>
         </section>}
-        <ApplicationNextAction application={application} onChange={onNextActionChange} />
+        <ApplicationNextAction application={application} onSave={onNextActionChange} />
         <ApplicationHistory application={application} />
-        <ApplicationNotes application={application} />
+        <ApplicationNotes application={application} onSave={onNotesSave} />
         <div className="flex justify-end border-t border-border pt-4">
           <Button variant="outline" onClick={onClose}>Close details</Button>
         </div>
