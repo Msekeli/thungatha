@@ -42,6 +42,7 @@ declare
   v_user_id text := auth.jwt() ->> 'sub';
   v_record public.job_applications;
   v_allowed boolean := false;
+  v_from_status text;
 begin
   if v_user_id is null then raise exception 'Authentication required'; end if;
   select * into v_record from public.job_applications
@@ -51,6 +52,7 @@ begin
     'Offer', 'Accepted', 'Rejected', 'Withdrawn') then
     raise exception 'Unknown application status';
   end if;
+  v_from_status := v_record.status;
   if p_event_type = 'correction' then
     if char_length(trim(coalesce(p_reason, ''))) = 0 then
       raise exception 'A correction reason is required';
@@ -76,7 +78,7 @@ begin
     returning * into v_record;
   insert into public.job_application_status_history (
     application_id, user_id, from_status, to_status, event_type, reason
-  ) values (p_application_id, v_user_id, v_record.status, p_to_status,
+  ) values (p_application_id, v_user_id, v_from_status, p_to_status,
     p_event_type, case when p_event_type = 'correction' then trim(p_reason) else null end);
   return v_record;
 end;
