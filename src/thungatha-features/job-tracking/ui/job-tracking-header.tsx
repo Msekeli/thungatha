@@ -51,7 +51,7 @@ export function JobTrackingHeader({
       </span>
     </button>
   </div>
-  <Button onClick={() => onRecord()} className="w-full sm:w-auto">
+  <Button onClick={() => onRecord()} className="min-h-11 w-full sm:w-auto">
     <Plus data-icon="inline-start" />
     Record an application
   </Button>
