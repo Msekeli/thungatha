@@ -271,3 +271,23 @@ Reviewed the three Job Tracking migrations against the existing version-controll
 The audit also found that the request schema required a Discovery job ID for Discovery records but did not reject a Discovery ID on an external record. The API schema and application table now enforce mutually consistent source/reference values. Database-level status validation now rejects a null initial/target status, and correction reasons are capped at the same 1,000-character limit enforced by the request schema.
 
 **Verification boundary:** this was a source-migration comparison, not a live database inspection. No Supabase connection was available in this work, so the actual linked project's migration history and deployed schema remain to be confirmed with `npx supabase migration list --linked` and `npx supabase db push --dry-run`. No migration was applied. Automated tests, SQL execution and authenticated integration tests were not run in this remote-editing session.
+
+## Responsive UI audit — 2026-11-30
+
+Reviewed the Job Tracking dashboard, application list, filters, record form, details view, shared modal and workspace mobile navigation on `feat/job-tracking`.
+
+**Existing responsive behaviour confirmed by source inspection:**
+- Application rows switch from a desktop grid to a stacked mobile layout.
+- Overview cards use responsive grid breakpoints.
+- Search and status filters reflow; status chips are horizontally scrollable.
+- The workspace has a dedicated mobile header/navigation menu.
+- Application detail and record forms use responsive field/action layouts.
+
+**Changes made during this audit:**
+- Replaced the shared modal's unverified styling hooks with explicit responsive layout, surface, scrolling and accessible title/description styles. On small screens it uses the available viewport height with an independently scrollable body.
+- Increased touch targets for status filters, next-action controls, notes save, status correction, the record-application action and form actions.
+- Corrected the Record an application footer text: records are persisted to the user's account and are not session-only.
+
+**Verification boundary:** this is a source-level responsive audit only. No browser viewport test, device emulation, Playwright run, build or lint command was executed in this remote-editing session. The current Playwright configuration contains a desktop Chromium project only, and the existing end-to-end suite does not cover Job Tracking. Mobile compatibility is therefore improved but not yet verified or accepted.
+
+**Remaining mobile acceptance work:** add authenticated Job Tracking end-to-end coverage and run it at 375px, 390px, 430px and 768px, plus desktop. Verify no horizontal overflow, keyboard/focus usability, modal open/close/scroll behaviour, form submission, status updates and next-action/notes editing.
