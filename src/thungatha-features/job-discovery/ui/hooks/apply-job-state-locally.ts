@@ -11,6 +11,13 @@ type UndoAction = {
   nextState: "saved" | "dismissed" | null;
 };
 
+function normalizeEmployerName(value: string | null | undefined) {
+  return (value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "");
+}
+
 export function applyJobStateLocally({
   job,
   nextState,
@@ -36,30 +43,22 @@ export function applyJobStateLocally({
     if (!current) return current;
 
     if (nextState === "dismissed") {
-      const employerKey = (value: string | null | undefined) =>
-        (value ?? "")
-          .trim()
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "");
-
       const jobs = current.jobs.filter((item) => {
         if (dismissalScope === "employer") {
           return (
-            employerKey(item.employer_name) !==
-            employerKey(job.employer_name)
+            normalizeEmployerName(item.employer_name) !==
+            normalizeEmployerName(job.employer_name)
           );
         }
         return item.id !== job.id;
       });
-
       const removedCount = current.jobs.length - jobs.length;
+      const remainingTotal = Math.max(0, current.total - removedCount);
       return {
         ...current,
         jobs,
-        total: Math.max(0, current.total - removedCount),
-        totalPages: Math.ceil(
-          Math.max(0, current.total - removedCount) / current.pageSize,
-        ),
+        total: remainingTotal,
+        totalPages: Math.ceil(remainingTotal / current.pageSize),
       };
     }
 
