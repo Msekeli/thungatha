@@ -50,6 +50,7 @@ export function CvAiSuggestions({
         disabled={disabled}
         onAccept={onAccept}
         onReject={onReject}
+        onOpenChange={onOpenChange}
       />
       <CvAiSuggestionContent
         proposal={proposal}
