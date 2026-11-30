@@ -35,7 +35,7 @@ export function CvStudioJobDescriptionPanel({
           size="sm"
           onClick={onClose}
         >
-          Close job
+          Change job
         </Button>
       </div>
       <div className="mt-5 border-t border-line pt-4">
