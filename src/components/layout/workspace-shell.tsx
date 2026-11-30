@@ -14,6 +14,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { MobileWorkspaceNav } from "@/components/layout/mobile-workspace-nav";
 import { WorkspaceSidebarNav } from "@/components/layout/workspace-sidebar-nav";
 import { resolveWorkspacePage } from "./workspace-page-config";
+import { WorkspaceAuthModalGate } from "./workspace-auth-modal-gate";
 
 export function WorkspaceShell({
   active,
@@ -90,7 +91,9 @@ export function WorkspaceShell({
           </div>
           <ThemeToggle className="th-workspace-theme-toggle shrink-0" />
         </header>
-        <main className={pageContentClassName}>{children}</main>
+        <main className={pageContentClassName}>
+          {configured ? <WorkspaceAuthModalGate>{children}</WorkspaceAuthModalGate> : children}
+        </main>
       </div>
     </div>
   );
