@@ -67,4 +67,3 @@ export function metaContent(root: JobPageNode, key: string) {
   );
   return node?.attrs?.find((attribute) => attribute.name === "content")?.value;
 }
-
