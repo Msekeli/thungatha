@@ -34,7 +34,8 @@ const BLOCK_TAGS = new Set([
 
 export function nodeText(node: JobPageNode): string {
   if (node.nodeName === "#text") return node.value ?? "";
-  const content = (node.childNodes ?? []).map(nodeText).join(" ");
+  const separator = node.tagName && BLOCK_TAGS.has(node.tagName) ? "" : " ";
+  const content = (node.childNodes ?? []).map(nodeText).join(separator);
   if (node.tagName === "li") return `\n• ${content}\n`;
   return node.tagName && BLOCK_TAGS.has(node.tagName)
     ? `\n${content}\n`
