@@ -16,7 +16,7 @@ function getSafeErrorDetails(error: unknown) {
   const errorMessage = error.message
     .replace(/\b(?:sk|pk)_[A-Za-z0-9_-]+\b/g, "[REDACTED_KEY]")
     .replace(/\bBearer\s+\S+/gi, "Bearer [REDACTED]")
-    .replace(/\b(?:secret|publishable|authorization|token)\s*[:=]\s*\S+/gi, "$1=[REDACTED]")
+    .replace(/\b(secret|publishable|authorization|token)\s*[:=]\s*\S+/gi, "$1=[REDACTED]")
     .slice(0, 300);
 
   return {
