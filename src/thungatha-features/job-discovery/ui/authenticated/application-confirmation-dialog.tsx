@@ -61,11 +61,13 @@ export function ApplicationConfirmationDialog({
           </Button>
         </div>
         <aside className="mt-4 rounded-lg bg-[var(--th-tag-bg)] p-3 text-sm leading-relaxed text-fg-muted">
-          This will be recorded in your{" "}
-          <Link className="text-accent underline" href="/tracking">
+          Confirming creates a Submitted record in{" "}
+          <Link className="text-accent underline" href="/job-tracking">
             Job Tracking
-          </Link>{" "}
-          so you can follow up later.
+          </Link>
+          , including a saved copy of the job description so you can refer to
+          it if the listing is removed. The description is cleared if you later
+          mark the application Rejected or Withdrawn.
         </aside>
       </div>
     </AnchoredPopover>
