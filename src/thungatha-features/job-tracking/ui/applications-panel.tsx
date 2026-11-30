@@ -7,6 +7,7 @@ import { ApplicationList } from "./application-list";
 type Props = {
   applications: ApplicationRecord[];
   filtered: ApplicationRecord[];
+  selectedFilter: string;
   onFilter: (value: string) => void;
   query: string;
   onQuery: (value: string) => void;
@@ -15,7 +16,7 @@ type Props = {
 };
 
 export function ApplicationsPanel(props: Props) {
-  const { applications, filtered, onFilter, query, onQuery, onOpen, onRecord } = props;
+  const { applications, filtered, selectedFilter, onFilter, query, onQuery, onOpen, onRecord } = props;
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4">
       <header className="mb-4 flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
