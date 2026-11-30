@@ -8,7 +8,7 @@ import { useJobDiscoveryState } from "./hooks/use-job-discovery-state";
 import { useJobDiscoveryController } from "./hooks/use-job-discovery-controller";
 import { JobDiscoveryScreen } from "./shared/job-discovery-screen";
 
-function ClerkJobsDiscovery({
+export function ClerkJobsDiscovery({
   showProfileSetupPrompt,
   workspaceLeadingColumn,
 }: {
