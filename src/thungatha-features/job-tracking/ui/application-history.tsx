@@ -16,6 +16,7 @@ export function ApplicationHistory({ application }: { application: ApplicationRe
         {[...application.statusHistory].reverse().map((entry) => <li key={entry.id} className="relative">
           <span aria-hidden="true" className="absolute -left-[21px] top-1 size-2.5 rounded-full border-2 border-background bg-primary" />
           <p className="text-sm font-medium">{entry.eventType === "correction" ? "Status corrected: " + entry.toStatus : entry.fromStatus ? entry.fromStatus + " → " + entry.toStatus : "Application recorded"}</p>
+          {entry.reason && <p className="mt-1 text-xs text-muted-foreground">Reason: {entry.reason}</p>}
           <p className="mt-1 text-xs text-muted-foreground">{new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(entry.changedAt))}</p>
         </li>)}
       </ol> : <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">No status history has been recorded yet.</p>}
