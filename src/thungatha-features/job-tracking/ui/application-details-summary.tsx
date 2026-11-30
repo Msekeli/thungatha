@@ -43,7 +43,7 @@ export function ApplicationDetailsSummary({ application, onStatusChange, onStatu
             {applicationStatuses.map((status) => <option key={status} value={status}>{status}</option>)}
           </NativeSelect>
           <Input value={correctionReason} onChange={(event) => setCorrectionReason(event.target.value)} placeholder="Reason for correction" />
-          <Button size="sm" disabled={!correctionReason.trim() || correctionStatus === application.status} onClick={() => { onStatusCorrection(correctionStatus, correctionReason); setCorrectionReason(""); }}>Save correction</Button>
+          <Button size="sm" className="min-h-11 sm:min-h-8" disabled={!correctionReason.trim() || correctionStatus === application.status} onClick={() => { onStatusCorrection(correctionStatus, correctionReason); setCorrectionReason(""); }}>Save correction</Button>
         </div>
       </details>
       <dl className="mt-4 grid gap-3 border-t border-border pt-3 sm:grid-cols-2">
