@@ -20,7 +20,7 @@ export function ApplicationDetailsModal({ application, onClose, onStatusChange, 
       <div className="space-y-5">
         <ApplicationDetailsSummary application={application} onStatusChange={onStatusChange} />
         {terminal && <div className="rounded-lg border border-border bg-muted/30 px-3 py-2.5 text-xs leading-5 text-muted-foreground">
-          The application is in a terminal status. Its job-description snapshot is cleared in this UI preview; server-side permanent cleanup is not implemented yet.
+          The application is in a terminal status. Its application-specific job-description snapshot has been permanently cleared from active application storage.
         </div>}
         {application.jobDescription && <section className="space-y-2">
           <h3 className="text-sm font-semibold">Job description snapshot</h3>
