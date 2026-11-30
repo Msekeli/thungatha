@@ -4,6 +4,7 @@ import { FileText } from "lucide-react";
 import type { ExtractedCvFields } from "./profile-cv-extraction";
 import { ProfileCvDropzone } from "./profile-cv-dropzone";
 import { getProfileCvFileError } from "./profile-cv-file-validation";
+import { uploadProfileCv } from "./profile-cv-upload-request";
 import {
   ProfileCvStagedUpload,
   type UploadedCv,
@@ -42,23 +43,10 @@ export function ProfileCvUpload({
     setBusy(true);
     setError("");
     try {
-      const form = new FormData();
-      form.set("file", file);
-      const response = await fetch("/api/profile/cv-upload", {
-        method: "POST",
-        body: form,
-      });
-      const body = await response.json();
-      if (!response.ok)
-        throw new Error(body.error || "Upload failed. Please try again.");
-      setUploaded(body.upload as UploadedCv);
+      setUploaded(await uploadProfileCv(file));
       setFile(null);
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Upload failed. Please try again.",
-      );
+      setError(cause instanceof Error ? cause.message : "Upload failed. Please try again.");
     } finally {
       setBusy(false);
     }
