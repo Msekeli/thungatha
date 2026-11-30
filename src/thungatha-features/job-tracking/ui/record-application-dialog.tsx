@@ -61,7 +61,7 @@ export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <div className="flex flex-col-reverse justify-between gap-3 border-t border-border pt-4 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
-            Preview only. Records reset when this page session ends.
+            Saved applications are stored in your account.
           </p>
           <div className="flex gap-2">
             <Button type="button" variant="outline" className="min-h-11" onClick={onClose}>Cancel</Button>
