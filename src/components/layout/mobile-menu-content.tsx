@@ -71,7 +71,7 @@ function UnconfiguredAuthActions({ onClose }: { onClose: () => void }) {
   return (
     <>
       <ButtonLink
-        href="/sign-in"
+        href="/?auth=setup"
         variant="secondary"
         size="md"
         onClick={onClose}
@@ -79,7 +79,7 @@ function UnconfiguredAuthActions({ onClose }: { onClose: () => void }) {
         <LogIn size={17} />
         Sign in
       </ButtonLink>
-      <ButtonLink href="/sign-up" variant="primary" size="md" onClick={onClose}>
+      <ButtonLink href="/?auth=setup" variant="primary" size="md" onClick={onClose}>
         <UserRoundPlus size={17} />
         Create account
       </ButtonLink>
