@@ -27,13 +27,13 @@ describe("fetchPnetJobPage", () => {
     expect(fetchMock).toHaveBeenCalledWith(
       "https://r.jina.ai/https://www.pnet.co.za/jobs/4313921",
       expect.objectContaining({
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", "X-Respond-With": "html" },
         cache: "no-store",
       }),
     );
     expect(result.html).toContain("<title>");
     expect(result.html).toContain("Junior - Intermediate FullStack Developer");
-    expect(result.html).toContain("Build React applications.");
+    expect(result.html).toContain("<article>Build React applications.</article>");
     expect(result.url).toBe("https://www.pnet.co.za/jobs/4313921");
   });
 
