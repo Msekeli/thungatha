@@ -8,7 +8,7 @@ import {
   requirements,
 } from "./cv-tailoring-test-fixtures";
 
-describe("CV tailoring output mapper", (, () => {
+describe("CV tailoring output mapper", () => {
   it("validates mapped suggestions with the persisted CV suggestion schema", () => {
       const evidence = createEvidence();
       const parsed = createSchema(evidence).validator.parse({
