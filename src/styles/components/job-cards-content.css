@@ -1,0 +1,84 @@
+@layer components {
+.th-job-card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--th-on-band);
+    font-size: var(--text-card-title);
+    font-weight: var(--text-card-title--font-weight);
+    line-height: var(--text-card-title--line-height);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+.th-job-card__employer {
+    display: block;
+    overflow: hidden;
+    margin-top: 2px;
+    color: var(--th-on-band-muted);
+    font-size: var(--text-card-company);
+    line-height: var(--text-card-company--line-height);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+.th-job-card__external {
+    flex: 0 0 auto;
+    color: var(--th-accent-on-navy);
+  }
+
+.th-job-card__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 16px 12px;
+    pointer-events: none;
+  }
+
+.th-job-card__metadata {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+.th-job-card__location {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: var(--th-radius-tag);
+    background: var(--th-public-location-bg);
+    color: var(--th-public-location-text);
+    font-size: var(--text-card-meta);
+    line-height: var(--text-card-meta--line-height);
+    overflow-wrap: anywhere;
+  }
+
+.th-job-card__location svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-top: 2px;
+  }
+
+.th-job-card__footer {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--th-public-card-border);
+    pointer-events: auto;
+  }
+}
