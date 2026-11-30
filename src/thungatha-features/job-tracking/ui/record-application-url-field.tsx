@@ -7,7 +7,10 @@ import { Input } from "@/components/ui/input";
 import { requestJobExtraction } from "./request-job-extraction";
 import type { ExtractedJob } from "./record-application-form";
 
-type Props = { onExtracted: (job: ExtractedJob) => void; onManual: () => void };
+type Props = {
+  onExtracted: (job: ExtractedJob) => void;
+  onManual: () => void;
+};
 
 export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
   const [url, setUrl] = useState("");
@@ -62,7 +65,11 @@ export function RecordApplicationUrlField({ onExtracted, onManual }: Props) {
           {loading ? "Reading…" : "Extract"}
         </Button>
       </div>
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <button
         type="button"
         onClick={onManual}
