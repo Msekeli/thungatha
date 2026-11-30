@@ -229,6 +229,8 @@ Scope includes:
 - Providing application lists and detailed records.
 - Providing a quick-recall view of what was submitted, what happened and what action is next.
 - Linking relevant Discovery jobs and CV Studio versions without confusing discovery with application submission.
+- Permanently removing application-specific full job descriptions when an application is Rejected or Withdrawn while preserving its compact identity and tracking history.
+- Keeping shared Discovery listings independent of per-user dismiss/unsave actions; purging stale descriptions only after retention and dependency checks.
 
 An application record is created when the user confirms a submission or explicitly records an application they already made. Discovering, saving or dismissing a job does not itself create an application record.
 
