@@ -41,7 +41,7 @@ export function metaContent(root: JobPageNode, key: string) {
         (attribute) =>
           ["property", "name"].includes(attribute.name) &&
           attribute.value.toLowerCase() === key,
-      ),
+      ) ?? false,
   );
   return node?.attrs?.find((attribute) => attribute.name === "content")?.value;
 }
