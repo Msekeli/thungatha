@@ -60,8 +60,6 @@ for (const change of changes) {
   const filePath = status.startsWith("R") ? second : first;
   if (status.startsWith("D")) continue;
   const current = fileAt(head, filePath) ?? "";
-  const previousPath = status.startsWith("R") ? first : filePath;
-  const previous = status.startsWith("A") ? null : fileAt(base, previousPath);
   if (status.startsWith("A") || status.startsWith("R")) {
     errors.push(
       ...validateNewPath(filePath, "file").map(
