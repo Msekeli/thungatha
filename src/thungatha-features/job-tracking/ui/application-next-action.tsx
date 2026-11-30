@@ -30,9 +30,9 @@ export function ApplicationNextAction({ application, onSave }: Props) {
         </label>
       </div>
       <div className="flex justify-end gap-2">
-        {(action || date) && <Button type="button" size="sm" variant="ghost"
+        {(action || date) && <Button type="button" size="sm" className="min-h-11 sm:min-h-8" variant="ghost"
           onClick={() => { setAction(""); setDate(""); onSave("", ""); }}>Clear</Button>}
-        <Button type="button" size="sm" variant="outline" disabled={!changed}
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-8" variant="outline" disabled={!changed}
           onClick={() => onSave(action, date)}>Save next action</Button>
       </div>
     </section>
