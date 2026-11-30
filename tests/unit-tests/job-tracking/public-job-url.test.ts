@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validatePublicJobUrl } from "@/thungatha-features/job-tracking/server/validate-public-job-url";
+import { validatePublicJobUrl } from "@/thungatha-features/job-tracking/server/public-job-url";
 
 describe("public job advert URL validation", () => {
   it("rejects non-HTTPS URLs", async () => {
