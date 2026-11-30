@@ -33,8 +33,13 @@ function decodeExtraEntities(value: string) {
 }
 
 function normalizeText(value: string) {
-  return value.replace(/\u00a0/g, " ").replace(/[\t\f\v ]+/g, " ")
-    .replace(/ *\n+ */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  return value
+    .replace(/\u00a0/g, " ")
+    .replace(/[\t\f\v ]+/g, " ")
+    .replace(/ *\n+ */g, "\n")
+    .replace(/\n{2,}(?=• )/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 /** Convert job-description HTML or plain text into readable, formatted text. */
