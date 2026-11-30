@@ -15,6 +15,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { NativeSelect } from "@/components/ui/native-select";
+import { Input } from "@/components/ui/input";
+import { ApplicationStatusBadge } from "./application-status-badge";
 import { ApplicationEmptyState } from "./application-empty-state";
 import { ApplicationFilters } from "./application-filters";
 import { ApplicationStatCard } from "./application-stat-card";
@@ -443,8 +445,7 @@ export function JobTrackingDashboard() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="space-y-1.5 text-sm font-medium">
                   Action
-                  <input
-                    className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  <Input
                     value={selectedApplication.nextAction ?? ""}
                     onChange={(event) => updateNextAction(selectedApplication.id, event.target.value, selectedApplication.nextActionDate ?? "")}
                     placeholder="e.g. Follow up with recruiter"
@@ -452,9 +453,8 @@ export function JobTrackingDashboard() {
                 </label>
                 <label className="space-y-1.5 text-sm font-medium">
                   Due date
-                  <input
+                  <Input
                     type="date"
-                    className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     value={selectedApplication.nextActionDate ?? ""}
                     onChange={(event) => updateNextAction(selectedApplication.id, selectedApplication.nextAction ?? "", event.target.value)}
                   />
