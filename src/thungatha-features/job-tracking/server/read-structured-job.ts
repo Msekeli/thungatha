@@ -1,6 +1,4 @@
-import {
-  findJobPosting,
-  nodeText,
+import { nodeText,
   type JobPageNode,
 } from "./job-page-metadata";
 
