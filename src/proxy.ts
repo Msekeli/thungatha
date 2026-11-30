@@ -5,25 +5,9 @@ import {
   type NextRequest,
 } from "next/server";
 
-const protectedPrefixes = [
-  "/jobs",
-  "/cv-studio",
-  "/applications",
-  "/job-tracking",
-  "/profile",
-  "/account",
-];
-
-function isProtectedPath(path: string) {
-  return protectedPrefixes.some(
-    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
-  );
-}
-
 const clerkHandler = clerkMiddleware();
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
-  const path = request.nextUrl.pathname;
   const configured = Boolean(
     process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
     process.env.CLERK_SECRET_KEY,
@@ -44,8 +28,6 @@ export const config = {
     "/applications/:path*",
     "/profile/:path*",
     "/account/:path*",
-    "/sign-in/:path*",
-    "/sign-up/:path*",
     "/api/profile/:path*",
     "/api/applications/:path*",
     "/api/jobs/:path*",
