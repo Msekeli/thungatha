@@ -30,4 +30,6 @@ export type ApplicationRecord = {
   statusHistory: ApplicationStatusHistoryEntry[];
   notes: string;
   jobDescription: string;
+  nextAction?: string;
+  nextActionDate?: string;
 };
