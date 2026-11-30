@@ -25,6 +25,8 @@ const initialValues: Omit<ApplicationRecord, "id"> = {
   statusHistory: [],
   notes: "",
   jobDescription: "",
+  nextAction: "",
+  nextActionDate: "",
 };
 
 export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
@@ -131,6 +133,25 @@ export function RecordApplicationDialog({ open, onClose, onCreate }: Props) {
             onChange={(event) => update("url", event.target.value)}
             placeholder="https://..."
           />
+        </label>
+        <label className="block space-y-1.5 text-sm font-medium">
+          Next action <span className="font-normal text-muted-foreground">(optional)</span>
+          <Input
+            value={values.nextAction}
+            onChange={(event) => update("nextAction", event.target.value)}
+            placeholder="e.g. Follow up with recruiter"
+          />
+        </label>
+        <label className="block space-y-1.5 text-sm font-medium">
+          Next action date <span className="font-normal text-muted-foreground">(optional)</span>
+          <Input
+            type="date"
+            value={values.nextActionDate}
+            onChange={(event) => update("nextActionDate", event.target.value)}
+          />
+          <span className="block text-xs font-normal text-muted-foreground">
+            This records your intended next step. It does not send a reminder.
+          </span>
         </label>
         <label className="block space-y-1.5 text-sm font-medium">
           Notes <span className="font-normal text-muted-foreground">(optional)</span>
