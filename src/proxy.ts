@@ -9,6 +9,7 @@ const protectedPrefixes = [
   "/jobs",
   "/cv-studio",
   "/applications",
+  "/job-tracking",
   "/profile",
   "/account",
 ];
@@ -62,7 +63,9 @@ export const config = {
     "/sign-in/:path*",
     "/sign-up/:path*",
     "/api/profile/:path*",
+    "/api/applications/:path*",
     "/api/jobs/:path*",
+    "/job-tracking/:path*",
     "/api/cv-studio/:path*",
   ],
 };
