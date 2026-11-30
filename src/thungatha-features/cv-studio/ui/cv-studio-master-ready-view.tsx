@@ -59,6 +59,7 @@ export function CvStudioMasterReadyView({
           jobContext={jobContext}
           tailoredPreview={tailoredPreview}
           onContentChange={handleTailoredContentChange}
+          onCancel={() => setTailoringStarted(false)}
         />
       ) : jobContext && state.masterCv ? (
         <>
