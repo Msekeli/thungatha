@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { ProfileCvExtractionError } from "./profile-cv-extraction-error";
 import type { ExtractedCvFields } from "./profile-cv-types";
 export type { ExtractedCvFields } from "./profile-cv-types";
 
@@ -75,27 +75,15 @@ export function ProfileCvExtraction({
       </p>
     );
   return (
-    <div className="mt-3 rounded-lg border border-warn/40 p-3">
-      <p role="alert" className="text-sm text-warn">
-        {error}
-      </p>
-      {warnings.map((warning) => (
-        <p key={warning} className="mt-2 text-xs text-fg-muted">
-          {warning}
-        </p>
-      ))}
-      <Button
-        className="mt-3"
-        type="button"
-        onClick={() => {
-          setBusy(true);
-          setError("");
-          setWarnings([]);
-          void extract();
-        }}
-      >
-        Retry extraction
-      </Button>
-    </div>
+    <ProfileCvExtractionError
+      error={error}
+      warnings={warnings}
+      onRetry={() => {
+        setBusy(true);
+        setError("");
+        setWarnings([]);
+        void extract();
+      }}
+    />
   );
 }
