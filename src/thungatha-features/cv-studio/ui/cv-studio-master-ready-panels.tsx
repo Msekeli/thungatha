@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
 import { CvStudioJobPreview } from "./cv-studio-job-preview";
 import { CvStudioJobDetailsPanel } from "./cv-studio-job-details-panel";
 import type { JobContext, Suitability } from "./cv-studio-types";
@@ -12,9 +12,9 @@ type Props = {
   suitability: Suitability | null;
   workflowBusy: boolean;
   workflowError: string | null;
-  reusableCv: unknown;
-  masterContent: unknown;
-  tailoredPreview: unknown;
+  reusableCv: ComponentProps<typeof CvStudioJobDetailsPanel>["reusableCv"];
+  masterContent: ComponentProps<typeof CvStudioJobPreview>["masterContent"];
+  tailoredPreview: ComponentProps<typeof CvStudioJobPreview>["tailoredPreview"];
   onClose: () => void;
   onUseVersion: (versionId: string) => void;
   onStartTailoring: () => void;
