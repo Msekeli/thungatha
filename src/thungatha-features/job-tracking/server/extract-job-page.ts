@@ -16,9 +16,9 @@ export function extractJobPage(html: string, sourceUrl: string) {
     findNode(root, (node) => node.tagName === "title") ?? { nodeName: "" },
   );
   const rawTitle = structured?.title || metaContent(root, "og:title") || documentTitle;
-  const host = new URL(sourceUrl).hostname.replace(/^www\\./, "");
+  const host = new URL(sourceUrl).hostname.replace(/^www\./, "");
   const pnetTitle = host.includes("pnet")
-    ? /^(.*?)\\s*-\\s*Job with\\s+(.+?)\\s+in\\s+(.+)$/i.exec(documentTitle)
+    ? /^(.*?)\s*-\s*Job with\s+(.+?)\s+in\s+(.+)$/i.exec(documentTitle)
     : null;
   const title = structured?.title || pnetTitle?.[1] || rawTitle;
   const descriptionNode = findNode(
@@ -44,10 +44,10 @@ export function extractJobPage(html: string, sourceUrl: string) {
     ? structured.jobLocation[0]
     : structured?.jobLocation;
   const location = locationValue?.address;
-  const host = new URL(sourceUrl).hostname.replace(/^www\./, "");
   const company =
     structured?.hiringOrganization?.name ||
     metaContent(root, "author") ||
+    pnetTitle?.[2] ||
     (host.includes("pnet") || host.includes("linkedin")
       ? ""
       : metaContent(root, "og:site_name") || "");
