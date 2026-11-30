@@ -8,7 +8,7 @@ import {
   requirements,
 } from "./cv-tailoring-test-fixtures";
 
-describe("CV tailoring output mapper", (, () => {
+describe("CV tailoring output mapper", () => {
   it("rejects a valid but unrelated CV evidence reference for the edited field", () => {
       const evidence = createEvidence();
       const parsed = createSchema(evidence).validator.parse({
