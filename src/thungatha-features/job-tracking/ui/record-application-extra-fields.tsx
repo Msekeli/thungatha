@@ -42,7 +42,7 @@ export function RecordApplicationExtraFields({ values, update }: Props) {
             onChange={(event) => update("jobDescription", event.target.value)}
             placeholder="Paste the job advert if you need it alongside this application." />
           <p className="mt-2 text-xs text-muted-foreground">
-            Full job descriptions are subject to the product's retention rules.
+            Full job descriptions are subject to the product retention rules.
           </p>
         </div>
       </details>
