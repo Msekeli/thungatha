@@ -9,6 +9,8 @@ import {
   Trophy,
   Building2,
   ExternalLink,
+  Clock3,
+  AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -95,6 +97,37 @@ export function JobTrackingDashboard() {
       { ...application, id: crypto.randomUUID() },
       ...current,
     ]);
+  }
+
+  function updateNextAction(id: string, nextAction: string, nextActionDate: string) {
+    const updateRecord = (application: ApplicationRecord): ApplicationRecord =>
+      application.id === id
+        ? { ...application, nextAction, nextActionDate }
+        : application;
+    setApplications((current) => current.map(updateRecord));
+    setSelectedApplication((current) => current ? updateRecord(current) : current);
+  }
+
+  const today = (() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  })();
+
+  const upcomingActions = applications
+    .filter((application) =>
+      Boolean(application.nextAction?.trim() && application.nextActionDate),
+    )
+    .sort((a, b) => (a.nextActionDate ?? "").localeCompare(b.nextActionDate ?? ""));
+  const overdueActionCount = upcomingActions.filter(
+    (application) => (application.nextActionDate ?? "") < today,
+  ).length;
+
+  function formatActionDate(value: string) {
+    return new Intl.DateTimeFormat("en-ZA", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(`${value}T00:00:00`));
   }
 
   const stats = [
@@ -209,6 +242,63 @@ export function JobTrackingDashboard() {
                 Record an application to start seeing how your opportunities progress.
               </p>
             </div>
+          )}
+        </section>
+
+        <section className="shrink-0 rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4" aria-labelledby="upcoming-actions-heading">
+          <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="upcoming-actions-heading" className="font-semibold text-card-foreground">Upcoming actions</h2>
+              <p className="mt-1 text-xs text-muted-foreground">Your planned follow-ups and application next steps.</p>
+            </div>
+            <div className="flex items-center gap-3 text-xs">
+              <span className="text-muted-foreground">{upcomingActions.length} scheduled</span>
+              {overdueActionCount > 0 && (
+                <span className="inline-flex items-center gap-1 font-medium text-destructive">
+                  <AlertTriangle aria-hidden="true" className="size-3.5" />
+                  {overdueActionCount} overdue
+                </span>
+              )}
+            </div>
+          </div>
+          {upcomingActions.length > 0 ? (
+            <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+              {upcomingActions.slice(0, 6).map((application) => {
+                const isOverdue = (application.nextActionDate ?? "") < today;
+                return (
+                  <li key={application.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedApplication(application)}
+                      className="flex w-full items-start gap-3 rounded-lg border border-border bg-background p-3 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <span className={`mt-0.5 rounded-md p-2 ${isOverdue ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>
+                        <Clock3 aria-hidden="true" className="size-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-foreground">{application.nextAction}</span>
+                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{application.jobTitle} · {application.company}</span>
+                        <span className={`mt-1 block text-xs font-medium ${isOverdue ? "text-destructive" : "text-muted-foreground"}`}>
+                          {isOverdue ? "Overdue · " : "Due · "}{formatActionDate(application.nextActionDate ?? "")}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div className="rounded-lg border border-dashed border-border bg-muted/20 px-4 py-4 text-center">
+              <p className="text-sm font-medium text-foreground">No upcoming actions</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Add a follow-up date or next step to an application. This is a planning list, not a notification service.
+              </p>
+            </div>
+          )}
+          {upcomingActions.length > 6 && (
+            <p className="mt-2 text-right text-xs text-muted-foreground">
+              Showing 6 of {upcomingActions.length}. Open an application to review its next step.
+            </p>
           )}
         </section>
 
@@ -344,6 +434,45 @@ export function JobTrackingDashboard() {
                 </div>
               </section>
             )}
+
+            <section className="space-y-3 rounded-xl border border-border bg-muted/20 p-4" aria-labelledby="application-next-action-heading">
+              <div>
+                <h3 id="application-next-action-heading" className="text-sm font-semibold text-foreground">Next action</h3>
+                <p className="mt-0.5 text-xs text-muted-foreground">Record what you plan to do and when. No message or reminder is sent.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="space-y-1.5 text-sm font-medium">
+                  Action
+                  <input
+                    className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    value={selectedApplication.nextAction ?? ""}
+                    onChange={(event) => updateNextAction(selectedApplication.id, event.target.value, selectedApplication.nextActionDate ?? "")}
+                    placeholder="e.g. Follow up with recruiter"
+                  />
+                </label>
+                <label className="space-y-1.5 text-sm font-medium">
+                  Due date
+                  <input
+                    type="date"
+                    className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    value={selectedApplication.nextActionDate ?? ""}
+                    onChange={(event) => updateNextAction(selectedApplication.id, selectedApplication.nextAction ?? "", event.target.value)}
+                  />
+                </label>
+              </div>
+              {(selectedApplication.nextAction || selectedApplication.nextActionDate) && (
+                <div className="flex justify-end">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => updateNextAction(selectedApplication.id, "", "")}
+                  >
+                    Clear next action
+                  </Button>
+                </div>
+              )}
+            </section>
 
             <section className="space-y-3" aria-labelledby="application-history-heading">
               <div className="flex items-center justify-between">
