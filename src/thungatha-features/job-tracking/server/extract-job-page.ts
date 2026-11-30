@@ -15,17 +15,21 @@ export function extractJobPage(html: string, sourceUrl: string) {
   const title =
     structured?.title ||
     metaContent(root, "og:title") ||
-    nodeText(findNode(root, (node) => node.tagName === "title") ?? { nodeName: "" });
+    nodeText(
+      findNode(root, (node) => node.tagName === "title") ?? { nodeName: "" },
+    );
   const descriptionNode = findNode(
     root,
     (node) =>
       node.tagName === "article" ||
       node.tagName === "main" ||
       (node.tagName === "div" &&
-        node.attrs?.some(
-          (attribute) =>
-            attribute.name === "class" &&
-            /job-description|description-content/i.test(attribute.value),
+        Boolean(
+          node.attrs?.some(
+            (attribute) =>
+              attribute.name === "class" &&
+              /job-description|description-content/i.test(attribute.value),
+          ),
         )),
   );
   const description =
@@ -50,7 +54,9 @@ export function extractJobPage(html: string, sourceUrl: string) {
       .replace(/\s*[|–-]\s*(PNet|Careers|Jobs).*$/i, "")
       .slice(0, 200),
     company,
-    location: [location?.addressLocality, location?.addressRegion].filter(Boolean).join(", "),
+    location: [location?.addressLocality, location?.addressRegion]
+      .filter(Boolean)
+      .join(", "),
     source: host.includes("pnet")
       ? "PNet"
       : host.includes("linkedin")
