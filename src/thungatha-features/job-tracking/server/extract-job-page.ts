@@ -4,6 +4,7 @@ import { readStructuredJob } from "./read-structured-job";
 import { readPnetJobTitle } from "./read-pnet-job-title";
 import {
   findNode,
+  jobLocationAddress,
   metaContent,
   nodeText,
   type JobPageNode,
@@ -42,11 +43,7 @@ export function extractJobPage(html: string, sourceUrl: string) {
     metaContent(root, "og:description") ||
     metaContent(root, "description") ||
     "";
-  const location = (
-    Array.isArray(structured?.jobLocation)
-      ? structured.jobLocation[0]
-      : structured?.jobLocation
-  )?.address;
+  const location = jobLocationAddress(structured?.jobLocation);
   const company =
     structured?.hiringOrganization?.name ||
     metaContent(root, "author") ||
