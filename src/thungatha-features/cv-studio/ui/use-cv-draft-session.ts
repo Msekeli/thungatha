@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CvPdfContent } from "./cv-pdf-document";
 import type { CvDraftContent, CvDraftJobContext } from "./cv-draft-content";
 import { createCvDraft } from "./cv-draft-api";
