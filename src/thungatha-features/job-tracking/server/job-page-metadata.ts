@@ -37,11 +37,13 @@ export function metaContent(root: JobPageNode, key: string) {
     root,
     (item) =>
       item.tagName === "meta" &&
-      item.attrs?.some(
-        (attribute) =>
-          ["property", "name"].includes(attribute.name) &&
-          attribute.value.toLowerCase() === key,
-      ) ?? false,
+      Boolean(
+        item.attrs?.some(
+          (attribute) =>
+            ["property", "name"].includes(attribute.name) &&
+            attribute.value.toLowerCase() === key,
+        ),
+      ),
   );
   return node?.attrs?.find((attribute) => attribute.name === "content")?.value;
 }
