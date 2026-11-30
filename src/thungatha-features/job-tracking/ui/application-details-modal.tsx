@@ -10,15 +10,16 @@ type Props = {
   application: ApplicationRecord;
   onClose: () => void;
   onStatusChange: (status: ApplicationStatus) => void;
+  onStatusCorrection: (status: ApplicationStatus, reason: string) => void;
   onNextActionChange: (action: string, date: string) => void;
 };
 
-export function ApplicationDetailsModal({ application, onClose, onStatusChange, onNextActionChange }: Props) {
+export function ApplicationDetailsModal({ application, onClose, onStatusChange, onStatusCorrection, onNextActionChange }: Props) {
   const terminal = application.status === "Rejected" || application.status === "Withdrawn";
   return (
     <Modal title={application.jobTitle} description={application.company} onClose={onClose}>
       <div className="space-y-5">
-        <ApplicationDetailsSummary application={application} onStatusChange={onStatusChange} />
+        <ApplicationDetailsSummary application={application} onStatusChange={onStatusChange} onStatusCorrection={onStatusCorrection} />
         {terminal && <div className="rounded-lg border border-border bg-muted/30 px-3 py-2.5 text-xs leading-5 text-muted-foreground">
           The application is in a terminal status. Its application-specific job-description snapshot has been permanently cleared from active application storage.
         </div>}
