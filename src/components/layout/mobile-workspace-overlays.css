@@ -1,3 +1,5 @@
+@import "./mobile-workspace-account.css";
+
 @media (max-width: 700px) {
   .th-mobile-workspace-menu {
     position: fixed;
@@ -86,4 +88,4 @@
     min-height: 42px;
   }
 }
-@import "./mobile-workspace-account.css";
+
