@@ -1,4 +1,7 @@
 -- M5-C02: durable, user-owned application records and append-only status history.
+create unique index cv_versions_exact_reference_idx
+  on public.cv_versions(user_id, id, version_number);
+
 create table public.job_applications (
   id uuid primary key default gen_random_uuid(),
   user_id text not null references public.profiles(user_id) on delete cascade,
@@ -28,8 +31,9 @@ create table public.job_applications (
     (cv_version_id is null and cv_version_number is null)
     or (cv_version_id is not null and cv_version_number is not null)
   ),
-  constraint job_applications_cv_version_fk foreign key (user_id, cv_version_id)
-    references public.cv_versions(user_id, id)
+  constraint job_applications_cv_version_fk
+    foreign key (user_id, cv_version_id, cv_version_number)
+    references public.cv_versions(user_id, id, version_number)
 );
 
 create index job_applications_user_status_date_idx
