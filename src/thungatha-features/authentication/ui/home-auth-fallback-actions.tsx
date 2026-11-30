@@ -26,7 +26,7 @@ export function HomeAuthFallbackActions({
           }
         >
           <ButtonLink
-            href="/sign-up"
+            href="/?auth=setup"
             variant="primary"
             size={size}
             className={
@@ -38,7 +38,7 @@ export function HomeAuthFallbackActions({
             {signUpLabel}
           </ButtonLink>
           <ButtonLink
-            href="/sign-in"
+            href="/?auth=setup"
             variant={signInVariant}
             size={size}
             className={
