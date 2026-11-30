@@ -13,7 +13,7 @@ export function CvStudioStart({ configured = true }: { configured?: boolean }) {
 
 function AuthenticatedCvStudioStart() {
   const { userId, isLoaded } = useAuth();
-  return <CvStudioStartContent userId={userId} enabled={isLoaded} />;
+  return <CvStudioStartContent userId={userId ?? null} enabled={isLoaded} />;
 }
 
 function CvStudioStartContent({ userId, enabled }: { userId: string | null; enabled: boolean }) {
