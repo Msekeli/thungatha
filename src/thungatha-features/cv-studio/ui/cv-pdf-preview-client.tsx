@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CvPdfDocument, type CvPdfContent } from "./cv-pdf-document";
 import { useCvPdfBlob } from "./use-cv-pdf-blob";
 import { useCvPdfPageRendering } from "./use-cv-pdf-page-rendering";
@@ -17,46 +17,23 @@ export function CvPdfPreviewClient({
   allowDownload?: boolean;
 }) {
   const [containerWidth, setContainerWidth] = useState(0);
-  const [zoomState, setZoomState] = useState({ content, accent, value: 100 });
-  const zoom =
-    zoomState.content === content && zoomState.accent === accent
-      ? zoomState.value
-      : 100;
-  const setZoom: Dispatch<SetStateAction<number>> = (nextZoom) => {
-    setZoomState((current) => {
-      const currentZoom =
-        current.content === content && current.accent === accent
-          ? current.value
-          : 100;
-      return {
-        content,
-        accent,
-        value:
-          typeof nextZoom === "function" ? nextZoom(currentZoom) : nextZoom,
-      };
-    });
-  };
+  const [zoom, setZoom] = useState(100);
   const document = useMemo(
     () => <CvPdfDocument content={content} accent={accent} />,
     [content, accent],
   );
-  const {
+  const { pdfUrl, isPreparing, error: generationError } = useCvPdfBlob(document);
+  const { pageCount, canvases, error: renderingError } = useCvPdfPageRendering(
     pdfUrl,
-    isPreparing,
-    error: generationError,
-  } = useCvPdfBlob(document);
-  const {
-    pageCount,
-    canvases,
-    error: renderingError,
-  } = useCvPdfPageRendering(pdfUrl, containerWidth, zoom);
+    containerWidth,
+    zoom,
+  );
   const pdfError = generationError ?? renderingError;
-  const fileName = `${
-    content.fullName
-      .trim()
-      .replace(/[^a-z0-9]+/gi, "-")
-      .replace(/^-|-$/g, "") || "candidate"
-  }-cv.pdf`;
+  const fileName = `${content.fullName.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "candidate"}-cv.pdf`;
+
+  useEffect(() => {
+    setZoom(100);
+  }, [content, accent]);
 
   function downloadPdf() {
     if (!pdfUrl) return;
