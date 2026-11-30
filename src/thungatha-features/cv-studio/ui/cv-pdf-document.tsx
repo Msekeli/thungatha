@@ -3,6 +3,7 @@
 import { Document, Page, Text, View } from "@react-pdf/renderer";
 import { Section, styles } from "./cv-pdf-document-styles";
 import type { CvPdfContent } from "./cv-pdf-content";
+export type { CvPdfContent } from "./cv-pdf-content";
 
 export function CvPdfDocument({ content, accent = "#0F766E" }: { content: CvPdfContent; accent?: string }) {
   const contact = [content.email, content.phone, content.location].filter(Boolean).join(" · ");
