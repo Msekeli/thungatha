@@ -45,14 +45,16 @@ describe("job advert extraction", () => {
   });
   it("extracts PNet employer and location from its page title when structured data is absent", () => {
     const html =
-      '<html><head><title>Junior - Intermediate FullStack Developer - Job with Elite Search &amp; Selection in Century City</title>' +
-      '<meta name="description" content="Build React and NestJS applications." /></head></html>';
+      '<html><head><title>Junior - Intermediate FullStack Developer - Job with Elite Search &amp; Selection in Century City</title></head>' +
+      '<body><div class="job-description"><p>Build <strong>React</strong> apps.</p>' +
+      '<ul><li>Use NestJS</li></ul></div></body></html>';
 
     expect(extractJobPage(html, "https://www.pnet.co.za/jobs/4313921")).toMatchObject({
       title: "Junior - Intermediate FullStack Developer",
       company: "Elite Search & Selection",
       location: "Century City",
       source: "PNet",
+      jobDescription: "Build React apps.\\n• Use NestJS",
     });
   });
 });
