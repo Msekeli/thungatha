@@ -1,5 +1,5 @@
-import { jobDescriptionToText } from "./job-description-html";
-export { jobDescriptionToText } from "./job-description-html";
+import { jobDescriptionToText } from "@/lib/text/job-description";
+export { jobDescriptionToText } from "@/lib/text/job-description";
 
 const HTML_TAG = /<\/?[a-z][^>]*>/i;
 
