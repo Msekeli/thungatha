@@ -27,11 +27,11 @@ export function CvPdfPreviewClient({
     isPreparing,
     error: generationError,
   } = useCvPdfBlob(document);
-  const { pageCount, canvases, error: renderingError } = useCvPdfPageRendering(
-    pdfUrl,
-    containerWidth,
-    zoom,
-  );
+  const {
+    pageCount,
+    canvases,
+    error: renderingError,
+  } = useCvPdfPageRendering(pdfUrl, containerWidth, zoom);
   const pdfError = generationError ?? renderingError;
   const safeName =
     content.fullName
