@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { z } from "zod";
+import { idSchema } from "./job-route-schemas";
 import {
   getAuthenticatedIdentity,
   hasClerkConfiguration,
@@ -13,7 +13,7 @@ import {
 } from "@/lib/supabase/server";
 import { JOB_AI_ASSESSMENT_VERSION } from "@/thungatha-features/job-discovery/server/job-ai-queue";
 
-const idSchema = z.string().uuid();
+
 
 export async function GET(
   _request: Request,
