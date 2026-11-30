@@ -25,6 +25,12 @@ export const createApplicationSchema = z.object({
   }
 });
 
+export const updateApplicationDetailsSchema = z.object({
+  notes: z.string().max(10000).optional(),
+  nextAction: z.string().trim().max(500).nullable().optional(),
+  nextActionDate: z.string().date().nullable().optional(),
+}).strict().refine((value) => Object.keys(value).length > 0, "At least one field must be supplied");
+
 export const changeApplicationStatusSchema = z.object({
   status: z.enum([
     "Draft", "Submitted", "Under review", "Interview",
