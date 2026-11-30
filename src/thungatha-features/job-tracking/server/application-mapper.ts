@@ -22,7 +22,7 @@ export function mapApplications(rows: ApplicationRow[], history: HistoryRow[]) {
     statusHistory: history.filter((event) => event.application_id === row.id).map((event) => ({
       id: event.id, fromStatus: event.from_status, toStatus: event.to_status,
       changedAt: event.changed_at, actor: "user" as const,
-      eventType: event.event_type === "initial" ? "transition" : event.event_type,
+      eventType: event.event_type,
       reason: event.reason ?? undefined,
     })),
   }));
