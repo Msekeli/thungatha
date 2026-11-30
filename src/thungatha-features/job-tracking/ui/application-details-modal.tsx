@@ -30,9 +30,9 @@ export function ApplicationDetailsModal({ application, onClose, onStatusChange, 
             <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{application.jobDescription}</p>
           </div>
         </section>}
-        <ApplicationNextAction application={application} onSave={onNextActionChange} />
+        <ApplicationNextAction key={application.id} application={application} onSave={onNextActionChange} />
         <ApplicationHistory application={application} />
-        <ApplicationNotes application={application} onSave={onNotesSave} />
+        <ApplicationNotes key={application.id} application={application} onSave={onNotesSave} />
         <div className="flex justify-end border-t border-border pt-4">
           <Button variant="outline" onClick={onClose}>Close details</Button>
         </div>
