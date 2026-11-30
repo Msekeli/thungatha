@@ -2,12 +2,9 @@ import { NextResponse } from "next/server";
 import { apiError, apiFailure } from "@/lib/http/api-response";
 import { createAuthenticatedSupabaseClient } from "@/lib/supabase/server";
 import {
-  enqueueVisibleJobAssessments,
-  getJobAiTaskStatus,
   isUsableJobDescription,
   JOB_AI_ASSESSMENT_VERSION,
   JOB_AI_UNDERSTANDING_VERSION,
-  requeueCompletedJobAiTask,
 } from "@/thungatha-features/job-discovery/server/job-ai-queue";
 import {
   createJobMatchingContext,
@@ -15,6 +12,7 @@ import {
 } from "@/thungatha-features/job-discovery/server/job-ai-queue-eligibility";
 import { resolveEvidenceLinkedAssessment } from "./evidence-resolver";
 import type { AuthIdentity } from "./auth-helper";
+import { getMatchAssessmentQueueResponse } from "./get-match-assessment-queue-response";
 
 export async function getMatchAssessment(id: string, identity: AuthIdentity) {
   try {
@@ -82,28 +80,11 @@ export async function getMatchAssessment(id: string, identity: AuthIdentity) {
       return NextResponse.json({ status: "ready", ...data, assessment });
     }
 
-    const taskInput = {
+    return getMatchAssessmentQueueResponse({
       userId: identity.userId,
       jobId: id,
       profileVersion: profileResult.data.profile_version ?? 1,
       contextHash,
-    };
-    let taskStatus = await getJobAiTaskStatus(taskInput);
-    if (taskStatus === "completed") {
-      const requeued = await requeueCompletedJobAiTask(taskInput);
-      taskStatus = requeued ? "pending" : await getJobAiTaskStatus(taskInput);
-    }
-    if (!taskStatus) {
-      await enqueueVisibleJobAssessments(identity.userId, [id]);
-      taskStatus = "pending";
-    }
-    if (taskStatus === "completed") taskStatus = "failed";
-    if (taskStatus === "unavailable") {
-      return NextResponse.json({ status: "unavailable", assessment: null });
-    }
-    return NextResponse.json({
-      status: taskStatus === "failed" ? "failed" : "pending",
-      assessment: null,
     });
   } catch (error) {
     return apiFailure(error);
