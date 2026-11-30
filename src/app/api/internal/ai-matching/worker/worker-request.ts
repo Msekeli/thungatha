@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
-function isAuthorised(request: Request) {
+export function isAuthorised(request: Request) {
   const expectedSecret = process.env.AI_WORKER_SECRET;
   if (!expectedSecret) return false;
   const authorization = request.headers.get("authorization") ?? "";
