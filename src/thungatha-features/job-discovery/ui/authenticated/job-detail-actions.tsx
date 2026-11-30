@@ -42,7 +42,7 @@ export function JobDetailActions({
             ? "Opens the employer's application page"
             : "No application link is available"
         }
-        data-job-application-trigger
+        data-job-application-trigger={job.id}
         onClick={(event) => onApply(event.currentTarget)}
       >
         <ExternalLink size={16} aria-hidden="true" />
