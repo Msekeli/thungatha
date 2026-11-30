@@ -1,6 +1,6 @@
 # M5 — Job Tracking
 
-**Status:** Not started  
+**Status:** In progress  
 **Outcome:** A complete, user-owned record of actual job applications and their lifecycle.  
 **Design references:** `Job Tracking · Light.png` and `Record an application · Dark.png`  
 **Dependencies:** M1 for optional Discovery links, M2 for Profile context and M4 for CV-version references.
@@ -100,7 +100,7 @@ The following transition matrix is the initial workflow policy for M5-C01. It is
 
 Repeated interviews are recorded as interview activity, not duplicate status transitions. A user correcting an inaccurate status must provide a non-empty reason; the previous event remains in history and the correction is labelled separately. Correcting a Rejected or Withdrawn status never restores the deleted job-description snapshot. The user must provide the advert again if needed.
 
-This is a product workflow decision for review, not a claim that the server currently enforces it. The current lifecycle utility and UI preview enforce the ordinary transition matrix in client-side code. Durable server-side enforcement and correction persistence remain part of M5-C02/C06.
+This is an initial workflow decision implemented in the client lifecycle utility and the database status RPC. The ordinary transition matrix is enforced server-side; reasoned corrections are supported by the RPC and append-only history. The correction UI and user review of this workflow remain outstanding.
 
 ### M5-C02 — Application data model and persistence
 
@@ -243,3 +243,16 @@ This is a product workflow decision for review, not a claim that the server curr
 - Submitted materials and lifecycle history remain reliable.
 - No false claim of application submission is made.
 - Evidence is recorded and the user explicitly accepts M5.
+
+
+## Implementation progress — 2026-11-30
+
+- Added a forward-only lifecycle utility, explicit correction events with required reasons, and unit tests.
+- Added authenticated application list/create/status API routes.
+- Added Supabase application and status-history tables with user-scoped read policies.
+- Added database RPCs that create an application with its initial history event atomically and apply status changes with history in one transaction.
+- Added the submitted CV version ID and version number as a composite user-owned reference; deleting that CV version is restricted while referenced.
+- Rejected and Withdrawn updates clear the current application description field while preserving the compact record and history.
+- Connected the Job Tracking screen to load and create persisted records.
+
+**Outstanding before C01/C02 acceptance:** correction UI; persistence for editing notes and next actions; Discovery/CV Studio selection wiring; integration tests against the authenticated routes and actual Supabase schema; migration dry-run/application; verification of physical deletion, vacuum and backup-retention behaviour for cleared description content. The current SQL update clears the active row value; it does not by itself prove immediate physical erasure from database pages or backups. No migration has been applied to the cloud database in this work.
