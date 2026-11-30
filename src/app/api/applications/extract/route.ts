@@ -11,14 +11,23 @@ const requestSchema = z.object({ url: z.string().url().max(2000) }).strict();
 export async function POST(request: Request) {
   const { identity, response } = await resolveProfileIdentity();
   if (response || !identity) return response;
+
   let body: unknown;
-  try { body = await request.json(); } catch { return apiError("Invalid JSON body", 400); }
+  try {
+    body = await request.json();
+  } catch {
+    return apiError("Invalid JSON body", 400);
+  }
+
   const parsed = requestSchema.safeParse(body);
   if (!parsed.success) return apiError("Enter a valid job advert URL.", 400);
+
   try {
     const page = await fetchJobPage(parsed.data.url);
     return NextResponse.json(extractJobPage(page.html, page.url));
   } catch (error) {
-    return apiError(error instanceof Error ? error.message : "Could not extract this job advert.", 422);
+    const message =
+      error instanceof Error ? error.message : "Could not extract this job advert.";
+    return apiError(message, 422);
   }
 }
