@@ -20,20 +20,7 @@ function isProtectedPath(path: string) {
   );
 }
 
-const clerkHandler = clerkMiddleware(async (auth, request) => {
-  if (isProtectedPath(request.nextUrl.pathname)) {
-    const returnPath = `${request.nextUrl.pathname}${request.nextUrl.search}`;
-
-    // Clerk requires an absolute URL here. Build it from the incoming request
-    // so localhost, preview, and production hosts all resolve correctly.
-    const unauthenticatedUrl = new URL("/sign-in", request.url);
-    unauthenticatedUrl.searchParams.set("redirect_url", returnPath);
-
-    await auth.protect({
-      unauthenticatedUrl: unauthenticatedUrl.toString(),
-    });
-  }
-});
+const clerkHandler = clerkMiddleware();
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
   const path = request.nextUrl.pathname;
@@ -43,9 +30,6 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   );
 
   if (configured === false) {
-    if (isProtectedPath(path)) {
-      return NextResponse.redirect(new URL("/?auth=setup", request.url));
-    }
     return NextResponse.next();
   }
 
