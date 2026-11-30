@@ -1,0 +1,57 @@
+.th-signout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.th-signout-actions .th-btn {
+  min-height: 40px;
+}
+
+.th-signout-close:focus-visible,
+.th-signout-actions .th-btn:focus-visible {
+  outline: 2px solid var(--th-accent-text);
+  outline-offset: 3px;
+}
+
+@keyframes th-signout-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes th-signout-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 460px) {
+  .th-signout-dialog {
+    padding: 24px 20px 20px;
+  }
+
+  .th-signout-actions {
+    flex-direction: column-reverse;
+  }
+
+  .th-signout-actions .th-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-signout-backdrop,
+  .th-signout-dialog {
+    animation: none;
+  }
+}
