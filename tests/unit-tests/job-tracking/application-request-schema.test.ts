@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   changeApplicationStatusSchema,
   createApplicationSchema,
+  updateApplicationDetailsSchema,
 } from "@/thungatha-features/job-tracking/server/application-request-schema";
 
 const valid = {
@@ -26,6 +27,14 @@ describe("application request contracts", () => {
     expect(changeApplicationStatusSchema.safeParse({ status: "Interview" }).success).toBe(true);
     expect(changeApplicationStatusSchema.safeParse({ status: "Interview", correctionReason: " " }).success).toBe(false);
     expect(changeApplicationStatusSchema.safeParse({ status: "Interview", correctionReason: "Wrong entry" }).success).toBe(true);
+  });
+
+  it("validates partial notes and next-action updates", () => {
+    expect(updateApplicationDetailsSchema.safeParse({ notes: "Recruiter called" }).success).toBe(true);
+    expect(updateApplicationDetailsSchema.safeParse({ nextAction: "Follow up", nextActionDate: "2026-12-02" }).success).toBe(true);
+    expect(updateApplicationDetailsSchema.safeParse({ nextActionDate: "" }).success).toBe(false);
+    expect(updateApplicationDetailsSchema.safeParse({}).success).toBe(false);
+    expect(updateApplicationDetailsSchema.safeParse({ ownerId: "other-user" }).success).toBe(false);
   });
 
   it("rejects unsupported initial statuses and unknown properties", () => {
