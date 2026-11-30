@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-async function loadLocalEnv() {
+export async function loadLocalEnv() {
   try {
     const contents = await readFile(".env.local", "utf8");
     for (const line of contents.split(/\r?\n/)) {
@@ -13,7 +13,7 @@ async function loadLocalEnv() {
   } catch {}
 }
 
-function seconds(nanoseconds) {
+export function seconds(nanoseconds) {
   return typeof nanoseconds === "number"
     ? `${(nanoseconds / 1e9).toFixed(2)}s`
     : "not reported";
