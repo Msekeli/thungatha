@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import type { CvSuggestion } from "../server/cv-studio-schema";
 import { CvAiSuggestionContent } from "./cv-ai-suggestion-content";
+import { CvAiSuggestionHeader } from "./cv-ai-suggestion-header";
 import { CvAiSuggestionFooter } from "./cv-ai-suggestion-footer";
 
 export function CvAiSuggestions({
@@ -43,45 +43,14 @@ export function CvAiSuggestions({
 
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-2" aria-live="polite">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h4 className="text-sm font-semibold text-fg">AI suggested update</h4>
-          <span className="text-xs font-medium text-fg-muted">
-            {generating
-              ? "Updating…"
-              : proposal
-                ? "Ready to review"
-                : "No change suggested"}
-          </span>
-        </div>
-        {pending && (
-          <div className="flex shrink-0 gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={disabled || generating}
-              onClick={() => {
-                onReject(pending.id);
-                onOpenChange(false);
-              }}
-            >
-              Reject
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              disabled={disabled || generating}
-              onClick={() => {
-                onAccept(pending.id);
-                onOpenChange(false);
-              }}
-            >
-              Accept and apply
-            </Button>
-          </div>
-        )}
-      </div>
+      <CvAiSuggestionHeader
+        generating={generating}
+        proposal={proposal}
+        pending={pending}
+        disabled={disabled}
+        onAccept={onAccept}
+        onReject={onReject}
+      />
       <CvAiSuggestionContent
         proposal={proposal}
         generating={generating}
