@@ -70,6 +70,12 @@ export function useCvStudioData(
     );
   }, [activeJobId, jobContext, resolveDiscoveryJob, state]);
 
+  const retryDiscoveryJob = useCallback(() => {
+    if (state.status !== "master_cv_ready" || !state.masterCv || !activeJobId)
+      return;
+    void resolveDiscoveryJob(activeJobId, state.masterCv.id);
+  }, [activeJobId, resolveDiscoveryJob, state]);
+
   return {
     state,
     setState,
@@ -85,5 +91,6 @@ export function useCvStudioData(
     setWorkflowBusy,
     load,
     assessContext,
+    retryDiscoveryJob,
   };
 }

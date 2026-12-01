@@ -20,6 +20,7 @@ export function CvDraftEditorShell({ state }: CvDraftEditorShellProps) {
         activeSection={state.activeSection}
         sections={state.reviewSections}
         onSectionChange={state.setActiveSection}
+        onCancel={state.onCancel}
       />
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-3 py-3 sm:px-6 sm:py-4 max-[700px]:flex-none max-[700px]:overflow-visible">
         {state.draft ? (

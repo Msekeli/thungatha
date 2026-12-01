@@ -32,6 +32,7 @@ type CvDraftEditorStateProps = {
   initialContent: unknown;
   startImmediately: boolean;
   onContentChange?: (content: CvPdfContent, accent: string) => void;
+  onCancel: () => void;
 };
 
 export function useCvDraftEditorState(props: CvDraftEditorStateProps) {
@@ -69,5 +70,6 @@ export function useCvDraftEditorState(props: CvDraftEditorStateProps) {
     setActiveExperienceIndex,
     activeIndex,
     reviewSections: cvReviewSections,
+    onCancel: props.onCancel,
   };
 }

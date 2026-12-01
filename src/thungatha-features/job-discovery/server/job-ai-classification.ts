@@ -1,4 +1,5 @@
 import type { JobUnderstanding, MatchAssessmentInput } from "./job-ai-schemas";
+import { validateAssessmentEvidence } from "./job-ai-assessment-evidence";
 
 export type MatchClassification = "match" | "relevant";
 export const MATCH_CLASSIFICATION_POLICY_VERSION = "m3-classification-v3";
@@ -55,37 +56,7 @@ export function validateAndClassifyAssessment(
     );
   }
 
-  const jobReferences = [
-    ...assessment.semanticAlignment.jobEvidenceRefs,
-    ...assessment.requirements.flatMap((item) => item.jobEvidenceRefs),
-    ...assessment.gaps.flatMap((item) => item.jobEvidenceRefs),
-  ];
-  const profileReferences = [
-    ...assessment.semanticAlignment.profileEvidenceRefs,
-    ...assessment.requirements.flatMap((item) => item.profileEvidenceRefs),
-    ...assessment.gaps.flatMap((item) => item.profileEvidenceRefs),
-  ];
-  const invalidJobReferences = [
-    ...new Set(jobReferences.filter((ref) => !allowedJobRefs.has(ref))),
-  ];
-  const invalidProfileReferences = [
-    ...new Set(profileReferences.filter((ref) => !allowedProfileRefs.has(ref))),
-  ];
-  if (invalidJobReferences.length || invalidProfileReferences.length) {
-    const details = [
-      invalidJobReferences.length
-        ? `unknown job evidence IDs: ${invalidJobReferences.join(", ")}`
-        : null,
-      invalidProfileReferences.length
-        ? `unknown Profile evidence IDs: ${invalidProfileReferences.join(", ")}`
-        : null,
-    ]
-      .filter(Boolean)
-      .join("; ");
-    throw new Error(
-      `AI assessment referenced evidence outside the supplied sources (${details}).`,
-    );
-  }
+  validateAssessmentEvidence(assessment, allowedJobRefs, allowedProfileRefs);
 
   if (
     understanding.coverage === "unavailable" ||

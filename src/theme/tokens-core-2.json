@@ -1,0 +1,74 @@
+{
+  "glow": [
+    "0 0 18px rgba(56, 189, 248, 0.5)",
+    "0 2px 8px rgba(3, 105, 161, 0.4)"
+  ],
+  "success": [
+    "#7dd4a3",
+    "#0b4a27"
+  ],
+  "success-bg": [
+    "rgba(125, 212, 163, 0.15)",
+    "#bfe6ce"
+  ],
+  "warn": [
+    "#f0c468",
+    "#6a3705"
+  ],
+  "warn-bg": [
+    "rgba(240, 196, 104, 0.15)",
+    "#f6dca0"
+  ],
+  "tag-bg": [
+    "rgba(255, 255, 255, 0.07)",
+    "#c3d7ec"
+  ],
+  "caution": [
+    "#fb923c",
+    "#9a3412"
+  ],
+  "caution-bg": [
+    "rgba(251, 146, 60, 0.15)",
+    "#fed7aa"
+  ],
+  "danger": [
+    "#f87171",
+    "#991b1b"
+  ],
+  "danger-bg": [
+    "rgba(248, 113, 113, 0.15)",
+    "#fecaca"
+  ],
+  "card": [
+    "#0f1a2e",
+    "#ffffff"
+  ],
+  "card-border": [
+    "var(--th-line)",
+    "#8fb3da"
+  ],
+  "card-hover-border": [
+    "#38bdf8",
+    "#0369a1"
+  ],
+  "band-from": [
+    "#123766",
+    "#08294a"
+  ],
+  "band-to": [
+    "#0c2243",
+    "#0b3a66"
+  ],
+  "band-line": [
+    "#38bdf8",
+    "#38bdf8"
+  ],
+  "on-band": [
+    "#f1f6ff",
+    "#f1f6ff"
+  ],
+  "on-band-muted": [
+    "#b7c8de",
+    "#bbd4ee"
+  ]
+}

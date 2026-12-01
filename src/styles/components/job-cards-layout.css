@@ -1,0 +1,87 @@
+@layer components {
+.th-job-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 218px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--th-public-card-border);
+    border-radius: var(--th-radius-card);
+    background: var(--th-public-card-bg);
+    box-shadow: var(--th-public-card-shadow);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+.th-job-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--th-card-hover-border);
+    box-shadow: var(--th-shadow-card-hover);
+  }
+
+.th-job-card[data-selected="true"] {
+    border-color: var(--th-accent);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--th-accent) 22%, transparent),
+      var(--th-public-card-shadow);
+  }
+
+.th-job-card__select {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+  }
+
+.th-job-card__select:focus-visible {
+    outline: 2px solid var(--th-accent);
+    outline-offset: -4px;
+  }
+
+.th-job-card__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    min-height: 88px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 3px solid var(--th-public-band-border);
+    background: linear-gradient(
+      115deg,
+      var(--th-public-band-from),
+      var(--th-public-band-to)
+    );
+    color: var(--th-on-band);
+    pointer-events: none;
+  }
+
+.th-job-card__logo {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--th-logo-border);
+    border-radius: var(--th-radius-panel);
+    background: var(--th-logo-bg);
+    color: var(--th-logo-fg);
+    object-fit: contain;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+.th-job-card__heading {
+    min-width: 0;
+    flex: 1;
+  }
+}

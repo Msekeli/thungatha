@@ -1,7 +1,8 @@
 "use client";
 import type { RefObject } from "react";
-import { FileText, Upload, X } from "lucide-react";
+import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ProfileCvSelectedFile } from "./profile-cv-selected-file";
 export function ProfileCvDropzone({
   inputRef,
   file,
@@ -61,26 +62,7 @@ export function ProfileCvDropzone({
           onChange={(event) => onSelectFile(event.target.files?.[0] || null)}
         />
       </div>
-      {file && (
-        <div className="mt-2 flex items-center gap-3 rounded-lg border border-border p-3">
-          <FileText className="size-5 shrink-0 text-muted-foreground" />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{file.name}</p>
-            <p className="text-xs text-muted-foreground">
-              {(file.size / 1024 / 1024).toFixed(2)} MB
-            </p>
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Remove selected file"
-            onClick={onCancel}
-          >
-            <X className="size-4" />
-          </Button>
-        </div>
-      )}
+      {file && <ProfileCvSelectedFile file={file} onRemove={onCancel} />}
       {error && (
         <p role="alert" className="mt-2 text-sm text-destructive">
           {error}

@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import { JobDiscoveryDialogs } from "../authenticated/job-discovery-dialogs";
 import { useJobDiscoveryDialogAnchors } from "../hooks/use-job-discovery-dialog-anchors";
 import { useJobDiscoveryState } from "../hooks/use-job-discovery-state";
 import { useJobDiscoveryController } from "../hooks/use-job-discovery-controller";
-import { shown } from "../job-discovery-utils";
 import { JobDiscoveryWorkspace } from "./job-discovery-workspace";
 import { JobDiscoverySearchToolbar } from "./job-discovery-search-toolbar";
+import { JobDiscoveryScreenDialogs } from "./job-discovery-screen-dialogs";
 
 type State = ReturnType<typeof useJobDiscoveryState>;
 type Controller = ReturnType<typeof useJobDiscoveryController>;
@@ -82,29 +81,8 @@ export function JobDiscoveryScreen({
           onPageChange={s.setPage}
         />
       </div>
-      <JobDiscoveryDialogs
-        profileSetupPrompt={s.profileSetupPrompt}
-        setProfileSetupPrompt={s.setProfileSetupPrompt}
-        profileSetupAnchorEl={s.profileSetupAnchorEl}
-        setProfileSetupAnchorEl={s.setProfileSetupAnchorEl}
-        routerPushProfile={routerPushProfile}
-        matchOpen={s.matchOpen}
-        setMatchOpen={s.setMatchOpen}
-        matchAnchorEl={s.matchAnchorEl}
-        matchJobId={s.selectedId}
-        applicationPromptAnchorEl={s.applicationPromptAnchorEl}
-        showApplicationPrompt={c.showApplicationPrompt}
-        stateBusy={s.stateBusy}
-        jobTitle={c.selectedDetail?.title ?? ""}
-        employer={shown(c.selectedDetail?.employer_name)}
-        onCloseApplicationPrompt={c.workspaceActions.dismissAppliedPrompt}
-        onConfirmApplied={() => void c.confirmApplied()}
-        pendingDismissJob={s.pendingDismissJob}
-        onCloseDismissDialog={c.workspaceActions.closeDismissDialog}
-        onConfirmDismiss={(scope) =>
-          void c.workspaceActions.confirmDismissJob(scope)
-        }
-      />
+      <JobDiscoveryScreenDialogs state={s} controller={c} routerPushProfile={routerPushProfile} />
+
     </>
   );
 }

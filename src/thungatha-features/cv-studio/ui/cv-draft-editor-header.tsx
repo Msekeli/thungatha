@@ -10,6 +10,7 @@ type CvDraftEditorHeaderProps = {
   activeSection: ReviewSection["id"];
   sections: readonly ReviewSection[];
   onSectionChange: (section: ReviewSection["id"]) => void;
+  onCancel: () => void;
 };
 
 export function CvDraftEditorHeader({
@@ -17,6 +18,7 @@ export function CvDraftEditorHeader({
   activeSection,
   sections,
   onSectionChange,
+  onCancel,
 }: CvDraftEditorHeaderProps) {
   return (
     <header className="shrink-0 border-b border-line px-3 pb-2 pt-3 sm:px-6 sm:pb-3 sm:pt-4">
@@ -35,9 +37,18 @@ export function CvDraftEditorHeader({
             Review each section and apply the changes you agree with.
           </p>
         </div>
-        <span className="shrink-0 rounded-full border border-accent/30 bg-accent-bg px-2.5 py-1 text-[10px] font-semibold text-accent-text sm:px-3 sm:text-xs">
-          Step {activeIndex + 1} of 4
-        </span>
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-fg-muted hover:bg-panel-2 hover:text-fg"
+          >
+            Exit tailoring
+          </button>
+          <span className="rounded-full border border-accent/30 bg-accent-bg px-2.5 py-1 text-[10px] font-semibold text-accent-text sm:px-3 sm:text-xs">
+            Step {activeIndex + 1} of 4
+          </span>
+        </div>
       </div>
       <nav
         aria-label="CV tailoring steps"

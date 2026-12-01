@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getJobPaginationPages, jobPaginationButtonClasses as btn, activeJobPaginationButtonClasses as activeBtn } from "./job-feed-pagination-utils";
 
 type Props = {
   page: number;
@@ -17,14 +18,9 @@ export function JobFeedPagination({
 }: Props) {
   if (totalPages <= 1) return null;
 
-  const start = Math.max(1, Math.min(page - 2, totalPages - 4));
-  const end = Math.min(totalPages, Math.max(page + 2, 5));
-  const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+  const { start, end, pages } = getJobPaginationPages(page, totalPages);
 
-  const btn =
-    "inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-[var(--th-line)] px-2.5 text-xs font-medium text-[var(--th-fg)] transition-colors hover:bg-[var(--th-bg-muted)] disabled:pointer-events-none disabled:opacity-40 sm:h-9 sm:min-w-9 sm:px-3 sm:text-sm";
-  const activeBtn =
-    "inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-[var(--th-accent)] bg-[var(--th-accent)] px-2.5 text-xs font-semibold text-white sm:h-9 sm:min-w-9 sm:px-3 sm:text-sm";
+
 
   return (
     <nav
