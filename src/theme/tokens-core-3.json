@@ -1,0 +1,66 @@
+{
+  "logo-bg": [
+    "#ffffff",
+    "#ffffff"
+  ],
+  "logo-fg": [
+    "#08192e",
+    "#08192e"
+  ],
+  "logo-border": [
+    "#d5e1f0",
+    "#d5e1f0"
+  ],
+  "shadow-card": [
+    "0 16px 34px -12px rgba(2, 8, 23, 0.95)",
+    "0 18px 36px -12px rgba(11, 58, 102, 0.55), 0 3px 8px rgba(8, 25, 46, 0.14)"
+  ],
+  "shadow-card-hover": [
+    "0 20px 40px -12px rgba(2, 8, 23, 1), 0 0 22px -6px rgba(56, 189, 248, 0.3)",
+    "0 22px 42px -12px rgba(11, 58, 102, 0.65), 0 4px 10px rgba(8, 25, 46, 0.18)"
+  ],
+  "page-gradient": [
+    "linear-gradient(180deg, #050a14 0%, #0b1a30 100%)",
+    "linear-gradient(180deg, #cfe2f6 0%, #e4effb 100%)"
+  ],
+  "hero-from": [
+    "#070d18",
+    "#08294a"
+  ],
+  "hero-to": [
+    "#0b1a30",
+    "#0f4c85"
+  ],
+  "on-hero": [
+    "#f1f6ff",
+    "#f1f6ff"
+  ],
+  "on-hero-muted": [
+    "#b7c8de",
+    "#bbd4ee"
+  ],
+  "accent-on-navy": [
+    "#38bdf8",
+    "#38bdf8"
+  ],
+  "modal": [
+    "var(--th-card)",
+    "#ffffff"
+  ],
+  "modal-footer": [
+    "var(--th-panel)",
+    "#f4f9ff"
+  ],
+  "modal-border": [
+    "var(--th-line)",
+    "#8fb3da"
+  ],
+  "overlay": [
+    "rgba(3, 9, 22, 0.78)",
+    "rgba(8, 25, 46, 0.62)"
+  ],
+  "shadow-modal": [
+    "0 30px 70px -15px rgba(2, 8, 23, 0.85)",
+    "0 30px 70px -15px rgba(8, 25, 46, 0.6)"
+  ]
+}

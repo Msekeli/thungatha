@@ -1,9 +1,7 @@
-// Run: node scripts/generate-tokens.mjs
-// Single source of truth for colour: src/theme/tokens.json.
-// Writes src/styles/tokens.css. Never edit that file by hand.
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
+import { loadTokenPairs } from "./token-source.mjs";
 
-const tokenPairs = JSON.parse(readFileSync("src/theme/tokens.json", "utf8"));
+const tokenPairs = loadTokenPairs();
 const themes = Object.fromEntries(
   ["dark", "light"].map((name, index) => [
     name,

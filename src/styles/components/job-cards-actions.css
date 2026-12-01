@@ -1,0 +1,80 @@
+@layer components {
+.th-job-card__posted {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--th-fg-muted);
+    font-size: var(--text-detail);
+    line-height: var(--text-detail--line-height);
+    white-space: nowrap;
+  }
+
+.th-job-card__posted svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+  }
+
+.th-job-card__actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+.th-job-card__action {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: var(--th-radius-control);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+.th-job-card__action:focus-visible {
+    outline: 2px solid var(--th-accent);
+    outline-offset: 2px;
+  }
+
+.th-job-card__action--save {
+    border-color: var(--th-accent);
+    background: var(--th-accent-bg);
+    color: var(--th-accent-text);
+  }
+
+.th-job-card__action--save:hover,
+  .th-job-card__action--save[aria-pressed="true"] {
+    background: var(--th-accent);
+    color: var(--th-btn-fg);
+  }
+
+.th-job-card__action--hide {
+    border-color: var(--th-danger);
+    background: var(--th-danger-bg);
+    color: var(--th-danger);
+  }
+
+.th-job-card__action--hide:hover {
+    background: var(--th-danger);
+    color: #fff;
+  }
+}

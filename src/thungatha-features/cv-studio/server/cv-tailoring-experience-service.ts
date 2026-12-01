@@ -1,6 +1,7 @@
 import { getOrCreateJobUnderstanding } from "@/thungatha-features/job-discovery/server/job-ai-understanding-cache";
 import { buildJobEvidence } from "@/thungatha-features/job-discovery/server/job-ai-evidence";
 import type { CvContent } from "./cv-studio-schema";
+import { getCvExperienceSource } from "./cv-tailoring-experience-source";
 import { buildCvTailoringEvidence } from "./cv-tailoring-evidence";
 import { selectJobEvidence } from "./cv-tailoring-evidence-selection";
 import { toJobMatchingContext } from "./cv-tailoring-job-context";
@@ -18,17 +19,7 @@ export async function generateCvWorkExperienceSuggestions(
   job: CvTailoringJob,
   experienceSourceId: string,
 ) {
-  const source = masterContent.workExperience.find(
-    (item) => item.sourceId === experienceSourceId,
-  );
-  const draft = draftContent.workExperience.find(
-    (item) => item.sourceId === experienceSourceId,
-  );
-  if (!source || !draft) {
-    throw new Error(
-      "The selected work experience could not be found in this CV.",
-    );
-  }
+  const { source } = getCvExperienceSource(masterContent, draftContent, experienceSourceId);
   const understanding = await getOrCreateJobUnderstanding(
     toJobMatchingContext(job),
   );

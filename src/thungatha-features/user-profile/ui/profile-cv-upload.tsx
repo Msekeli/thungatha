@@ -3,11 +3,12 @@ import { useRef, useState } from "react";
 import { FileText } from "lucide-react";
 import type { ExtractedCvFields } from "./profile-cv-extraction";
 import { ProfileCvDropzone } from "./profile-cv-dropzone";
+import { getProfileCvFileError } from "./profile-cv-file-validation";
+import { uploadProfileCv } from "./profile-cv-upload-request";
 import {
   ProfileCvStagedUpload,
   type UploadedCv,
 } from "./profile-cv-staged-upload";
-const MAX_SIZE = 5 * 1024 * 1024;
 export function ProfileCvUpload({
   hasCurrentCv = false,
   onExtracted,
@@ -28,19 +29,10 @@ export function ProfileCvUpload({
       setFile(null);
       return;
     }
-    if (!/\.pdf$/i.test(next.name)) {
+    const validationError = getProfileCvFileError(next);
+    if (validationError) {
       setFile(null);
-      setError("Choose a PDF file.");
-      return;
-    }
-    if (!next.size) {
-      setFile(null);
-      setError("This file is empty.");
-      return;
-    }
-    if (next.size > MAX_SIZE) {
-      setFile(null);
-      setError("CV files must be 5 MB or smaller.");
+      setError(validationError);
       return;
     }
     setFile(next);
@@ -50,23 +42,10 @@ export function ProfileCvUpload({
     setBusy(true);
     setError("");
     try {
-      const form = new FormData();
-      form.set("file", file);
-      const response = await fetch("/api/profile/cv-upload", {
-        method: "POST",
-        body: form,
-      });
-      const body = await response.json();
-      if (!response.ok)
-        throw new Error(body.error || "Upload failed. Please try again.");
-      setUploaded(body.upload as UploadedCv);
+      setUploaded(await uploadProfileCv(file));
       setFile(null);
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Upload failed. Please try again.",
-      );
+      setError(cause instanceof Error ? cause.message : "Upload failed. Please try again.");
     } finally {
       setBusy(false);
     }

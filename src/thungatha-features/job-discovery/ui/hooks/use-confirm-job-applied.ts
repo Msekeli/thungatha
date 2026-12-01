@@ -41,7 +41,7 @@ export function useConfirmJobApplied(
       setActivity({ jobId: job.id, activity: payload.activity });
       setPrompt(false);
       setDismissedPromptForJobId(null);
-      setMessage("Application confirmation recorded.");
+      setMessage("Application saved to Job Tracking.");
       retryFeed((value) => value + 1);
     } catch {
       setError(

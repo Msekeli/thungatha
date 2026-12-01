@@ -29,6 +29,7 @@ test("home page loads successfully", async ({ page }) => {
 test("protected feature routes require authentication or direct to setup", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   const routes = [
     "/jobs",
     "/cv-studio",

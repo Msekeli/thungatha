@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, type Dispatch, type SetStateAction } from "react";
-import {
-  applyCvSuggestion,
-  undoCvSuggestion,
-} from "../server/apply-cv-suggestion";
+import { applyCvSuggestion } from "../server/apply-cv-suggestion";
 import type { CvSuggestion } from "../server/cv-studio-schema";
 import type { CvDraftContent } from "./cv-draft-content";
 import type { CvDraft } from "./cv-draft-types";
+import { undoCvDraftSuggestion } from "./undo-cv-draft-suggestion";
 
 type SuggestionDecisionProps = {
   draft: CvDraft | null;
@@ -78,32 +76,14 @@ export function useCvDraftSuggestionDecisions({
   }
 
   function undo() {
-    if (!lastApplied || lastApplied.decision !== "pending") return;
-    try {
-      setContent((current) => undoCvSuggestion(current, lastApplied));
-      setDraft((current) =>
-        current
-          ? {
-              ...current,
-              suggestions: current.suggestions.map((item) =>
-                item.id === lastApplied.id
-                  ? { ...item, decision: "rejected" }
-                  : item,
-              ),
-            }
-          : current,
-      );
-      setMessage(
-        "The last accepted change was undone. The original wording is restored in the draft and PDF preview.",
-      );
-      setLastApplied(null);
-    } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "The last change could not be undone.",
-      );
-    }
+    undoCvDraftSuggestion({
+      lastApplied,
+      setLastApplied,
+      setContent,
+      setDraft,
+      setMessage,
+      setError,
+    });
   }
 
   return { lastApplied, decide, undo };

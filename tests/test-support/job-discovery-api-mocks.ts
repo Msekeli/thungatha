@@ -28,6 +28,7 @@ export function createQueryMock(result: unknown) {
     "gte",
     "order",
     "range",
+    "limit",
     "upsert",
     "delete",
   ]) {

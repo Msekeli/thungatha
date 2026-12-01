@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { SignInButton } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
 import { Toast } from "@/components/ui/toast";
 import { JobUndoNotice, type UndoAction } from "./job-undo-notice";
 
@@ -22,7 +23,9 @@ export function JobDiscoveryFeedback(props: Props) {
       {!props.isAuthenticated && (
         <div className="th-jobs-auth-notice" role="status">
           <p>Your session has expired. Sign in again to browse job listings.</p>
-          <Link href="/sign-in">Go to sign in</Link>
+          <SignInButton mode="modal">
+            <Button variant="secondary" size="sm">Sign in</Button>
+          </SignInButton>
         </div>
       )}
       {props.undoAction && (

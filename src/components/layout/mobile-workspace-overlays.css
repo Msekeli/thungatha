@@ -1,3 +1,5 @@
+@import "./mobile-workspace-account.css";
+
 @media (max-width: 700px) {
   .th-mobile-workspace-menu {
     position: fixed;
@@ -85,19 +87,5 @@
     justify-content: flex-start;
     min-height: 42px;
   }
-  .th-mobile-workspace-account {
-    display: grid !important;
-    gap: 8px;
-    margin-top: 8px;
-    padding: 12px 10px 4px;
-    border-top: 1px solid var(--th-line);
-  }
-  .th-mobile-workspace-account-name {
-    color: var(--th-fg);
-    font-size: 12px;
-  }
-  .th-mobile-workspace-account .th-btn {
-    justify-content: flex-start;
-    min-height: 32px;
-  }
 }
+
