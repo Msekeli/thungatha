@@ -23,6 +23,9 @@ export function extractJobPage(html: string, sourceUrl: string) {
   const pnetTitle = readPnetJobTitle(host, documentTitle);
   const title = structured?.title || pnetTitle?.title || rawTitle;
   const descriptionNode =
+    (host.includes("pnet")
+      ? findNode(root, (node) => node.tagName === "main")
+      : undefined) ||
     findNode(
       root,
       (node) =>

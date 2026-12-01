@@ -14,6 +14,25 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   );
 
   if (configured === false) {
+    const protectedPaths = [
+      "/jobs",
+      "/cv-studio",
+      "/applications",
+      "/profile",
+      "/account",
+      "/job-tracking",
+    ];
+    if (
+      protectedPaths.some(
+        (path) =>
+          request.nextUrl.pathname === path ||
+          request.nextUrl.pathname.startsWith(path + "/"),
+      )
+    ) {
+      const setupUrl = new URL("/", request.url);
+      setupUrl.searchParams.set("auth", "setup");
+      return NextResponse.redirect(setupUrl);
+    }
     return NextResponse.next();
   }
 

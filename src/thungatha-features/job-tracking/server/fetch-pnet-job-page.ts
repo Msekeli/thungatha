@@ -27,20 +27,28 @@ export async function fetchPnetJobPage(url: URL) {
     cache: "no-store",
   });
   if (!response.ok) {
-    throw new Error("PNet could not provide this job advert to the reader service.");
+    throw new Error(
+      "PNet could not provide this job advert to the reader service.",
+    );
   }
   const result = (await response.json()) as ReaderResponse;
   const title = result.data?.title?.trim() || "";
   const content = result.data?.content?.trim() || "";
-  if (!title && !content) {
-    throw new Error("PNet did not return readable job details.");
+  if (!title || !content) {
+    throw new Error("PNet returned an incomplete job advert.");
   }
+  const contentArticles = content
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => "<article>" + escapeHtml(paragraph) + "</article>")
+    .join("");
   const html = /<html[\s>]/i.test(content)
     ? content
     : "<html><head><title>" +
       escapeHtml(title) +
-      "</title></head><body><main><article>" +
-      escapeHtml(content) +
-      "</article></main></body></html>";
+      "</title></head><body><main>" +
+      contentArticles +
+      "</main></body></html>";
   return { html, url: result.data?.url || url.toString() };
 }
